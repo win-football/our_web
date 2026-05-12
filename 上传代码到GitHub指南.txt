@@ -1,0 +1,77 @@
+# 代码上传 GitHub 指南
+
+每次修改完 `d:\our_web\code` 里的代码后，按以下步骤上传：
+
+---
+
+## 快速上传（每次只需 3 条命令）
+
+### 第一步：打开终端
+
+在 `d:\our_web` 文件夹空白处，按住 **Shift + 右键**，选择 **"在此处打开 PowerShell 窗口"**（或"在此处打开命令行窗口"）
+
+### 第二步：执行上传命令
+
+在终端中输入以下 3 条命令，每条按回车执行：
+
+```bash
+git add .
+git commit -m "更新代码"
+git push origin main
+```
+
+> 注意：第二条命令里的 `"更新代码"` 可以改成任何描述你本次修改的文字，比如 `"修复了登录bug"` 或 `"新增订单导出功能"`
+
+### 第三步：完成
+
+看到类似下面的输出就说明成功了：
+
+```
+Enumerating objects: xxx, done.
+Writing objects: xxx, done.
+To https://github.com/win-football/our_web.git
+   xxx..xxx  main -> main
+```
+
+---
+
+## 如果推送失败（需要身份验证）
+
+如果出现错误，可能是因为之前保存的 token 过期了。
+
+### 解决方法：重新设置远程仓库地址
+
+在终端执行：
+
+```bash
+git remote set-url origin https://ghp_你的新token@github.com/win-football/our_web.git
+```
+
+把 `ghp_你的新token` 替换成你的新 GitHub Personal Access Token。
+
+### 如何获取新的 Token：
+
+1. 登录 GitHub → Settings → Developer settings
+2. Personal access tokens → Tokens (classic)
+3. Generate new token → 勾选 **repo** 权限 → Generate
+4. 复制生成的 token（格式：`ghp_xxxxxxxxxxxxxxxxxxxx`）
+
+---
+
+## 常见问题
+
+**Q：git 不是内部命令？**
+A：需要安装 Git。下载地址：https://git-scm.com/download/win
+
+**Q：怎么查看当前代码有没有改动？**
+A：执行 `git status`，有改动的文件会显示为红色
+
+**Q：怎么查看提交历史？**
+A：执行 `git log --oneline`
+
+---
+
+## 仓库地址
+
+- GitHub 仓库：https://github.com/win-football/our_web
+- 本地代码：`d:\our_web\code`
