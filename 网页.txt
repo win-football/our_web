@@ -1,0 +1,17 @@
+退出conda环境：conda deactivate
+
+
+激活虚拟环境：venv\Scripts\activate
+
+输入命令：
+cd D:\our_web\code
+uvicorn app:app --reload
+python app.py
+
+然后在浏览器输入 http://localhost:8000 就能看到首页了。
+
+看ip：ipconfig；IPv4 地址
+
+python app.py
+
+python mock_agv.py

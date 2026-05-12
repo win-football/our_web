@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGV物流管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <h1>AGV物流管理系统</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="login.html">登录</a></li>
+                    <li><a href="register.html">注册</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="card">
+            <h2>欢迎使用AGV物流管理系统</h2>
+            <p>本系统为您提供高效的AGV小车物流管理解决方案，支持订单创建、跟踪和管理，帮助您优化物流流程，提高工作效率。</p>
+            <div style="margin-top: 20px;">
+                <a href="login.html" class="btn">立即登录</a>
+                <a href="register.html" class="btn btn-secondary" style="margin-left: 10px;">注册账号</a>
+            </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 30px;">
+            <div class="card">
+                <h3>用户管理</h3>
+                <p>支持用户注册、登录和权限控制，区分普通用户与管理员权限边界。</p>
+            </div>
+            <div class="card">
+                <h3>订单管理</h3>
+                <p>实现订单创建、流程跟踪和多条件查询，支持完整的订单生命周期管理。</p>
+            </div>
+            <div class="card">
+                <h3>AGV通信</h3>
+                <p>预留与AGV小车的通信接口，实现订单数据的存储和模拟发送。</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

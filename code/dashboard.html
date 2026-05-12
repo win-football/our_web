@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仪表盘 - AGV物流管理系统</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <h1>AGV物流管理系统</h1>
+                <ul class="nav-links">
+                    <li><a href="dashboard.html">仪表盘</a></li>
+                    <li><a href="#" id="logout-btn">退出登录</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="dashboard">
+            <div class="sidebar">
+                <h3>用户信息</h3>
+                <div id="user-info">
+                    <p>加载中...</p>
+                </div>
+                <div style="margin-top: 30px;">
+                    <h4>快速操作</h4>
+                    <ul id="nav-menu" style="list-style: none; margin-top: 10px;">
+                        <li style="margin-bottom: 10px;"><a href="#" data-page="order-form" class="nav-link active">创建订单</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" data-page="order-list" class="nav-link">订单列表</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" data-page="profile-update" class="nav-link">修改个人信息</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" data-page="agv-monitor" class="nav-link">实时监控大屏</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" data-page="multi-agv-schedule" class="nav-link">多AGV调度优化</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                
+                <div id="order-form" class="page card">
+                    <h3>创建订单</h3>
+                    <form id="create-order-form">
+                        <div class="form-group">
+                            <label for="product">选择成品</label>
+                            <select id="product" name="product" required>
+                                <option value="">请选择成品</option>
+                            </select>
+                        </div>
+                        <div id="product-info" style="display:none; margin-bottom:15px; padding:12px; background:#f8f9fa; border-radius:5px; font-size:13px;">
+                            <div id="product-bom"></div>
+                            <div id="product-routing"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">下单数量</label>
+                            <input type="number" id="quantity" name="quantity" value="1" min="1" max="1000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="storage-area">成品存放区</label>
+                            <select id="storage-area" name="storage-area" required>
+                                <option value="">请选择存放区</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">创建订单</button>
+                        <div id="order-error" class="error"></div>
+                        <div id="order-success" class="success"></div>
+                    </form>
+                </div>
+                
+                <div id="order-list" class="page card" style="display: none;">
+                    <h3>订单列表</h3>
+                    
+                    <div class="card" id="forecast-section" style="margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; background-color: #fafafa;">
+                        <div class="card-header" style="margin-bottom: 10px;">
+                            <h4 style="margin: 0;">🚀 未来订单需求预测</h4>
+                        </div>
+                        <div class="card-body">
+                            <div style="position: relative; height:280px; width:100%">
+                                <canvas id="orderForecastChart"></canvas>
+                            </div>
+                            <p class="text-muted mt-2" style="font-size: 0.85em; color: #666;">
+                                <small>* 蓝色实线代表历史订单记录，红色虚线代表未来 7 天的预测需求。</small>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="orders-container">
+                        <p>加载中...</p>
+                    </div>
+                </div>
+
+                <div id="profile-update" class="page card" style="display: none;">
+                    <h3>修改个人信息</h3>
+                    <form id="update-profile-form">
+                        <div class="form-group">
+                            <label for="update-username">用户名</label>
+                            <input type="text" id="update-username" name="username">
+                        </div>
+                        <div class="form-group">
+                            <label for="update-email">邮箱</label>
+                            <input type="email" id="update-email" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="update-password">密码（留空则不修改）</label>
+                            <input type="password" id="update-password" name="password">
+                        </div>
+                        <button type="submit" class="btn">保存修改</button>
+                        <div id="profile-error" class="error"></div>
+                        <div id="profile-success" class="success"></div>
+                    </form>
+                </div>
+
+                <div id="agv-monitor" class="page card" style="display: none;">
+                    <h3>AGV 实时位置与状态监控</h3>
+                    <div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 15px; display: flex; gap: 20px;">
+                        <p>⚡ 当前电量: <span id="batteryDisplay" style="color: green; font-weight: bold;">100</span> %</p>
+                        <p>🚀 当前速度: <span id="speedDisplay" style="color: #333; font-weight: bold;">0</span> m/s</p>
+                        <p>🤖 运行状态: <span id="stateDisplay" style="color: blue; font-weight: bold;">待机停车</span></p>
+                    </div>
+                    <canvas id="agvMap" width="685" height="670" 
+                        style="border:2px solid #333; 
+                                background-image: url('map.png'); 
+                                background-size: cover;
+                                margin-top: 15px;">
+                    </canvas>
+                </div>
+
+                <div id="multi-agv-schedule" class="page card" style="display: none;">
+                    <h3>🚛 多AGV调度优化</h3>
+                    <p style="color: #666; margin-bottom: 15px;">基于改进遗传算法(IGA)与粒子群算法(PSO)，优化多台AGV协同配送的最小完工时间(Makespan)</p>
+
+                    <!-- 控制面板 -->
+                    <div class="scheduler-controls">
+                        <div class="control-group">
+                            <label>订单数量</label>
+                            <input type="number" id="sched-num-orders" value="30" min="5" max="200" step="5">
+                        </div>
+                        <div class="control-group">
+                            <label>AGV数量</label>
+                            <input type="number" id="sched-num-agvs" value="5" min="2" max="10">
+                        </div>
+                        <div class="control-group">
+                            <label>算法选择</label>
+                            <select id="sched-algorithm">
+                                <option value="both">全部对比 (推荐)</option>
+                                <option value="iga">IGA 改进遗传算法</option>
+                                <option value="pso">PSO 粒子群算法</option>
+                                <option value="greedy">贪心算法 (基线)</option>
+                            </select>
+                        </div>
+                        <button id="sched-run-btn" class="btn" style="background: #007bff;">▶ 运行优化</button>
+                    </div>
+                    <div id="sched-status" style="margin-top:10px; color:#666;"></div>
+
+                    <!-- 算法对比卡片 -->
+                    <div id="sched-comparison" style="display:none; margin:15px 0;"></div>
+
+                    <!-- 车间地图 -->
+                    <div id="sched-map-section" style="display:none;">
+                        <h4 style="margin-top:15px;">📍 车间调度地图</h4>
+                        <div class="sched-map-legend" id="sched-map-legend"></div>
+                        <canvas id="schedMapCanvas" width="600" height="400"
+                            style="border:2px solid #333; margin-top:10px; background:#f0f0f0;">
+                        </canvas>
+                    </div>
+
+                    <!-- 甘特图 -->
+                    <div id="sched-gantt-section" style="display:none;">
+                        <h4 style="margin-top:15px;">📊 调度甘特图 (最佳方案)</h4>
+                        <div style="position:relative; height:350px;">
+                            <canvas id="schedGanttChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 收敛曲线 -->
+                    <div id="sched-convergence-section" style="display:none;">
+                        <h4 style="margin-top:15px;">📈 算法收敛曲线对比</h4>
+                        <div style="position:relative; height:280px;">
+                            <canvas id="schedConvergenceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 详细数据表 -->
+                    <div id="sched-table-section" style="display:none;">
+                        <h4 style="margin-top:15px;">📋 AGV任务分配明细</h4>
+                        <div id="sched-detail-table" style="overflow-x:auto;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== AI 助手悬浮气泡 ==================== -->
+    <div id="ai-chat-bubble" title="AI助手">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </div>
+
+    <div id="ai-chat-window" class="ai-chat-hidden">
+        <div id="ai-chat-header">
+            <span>🤖 AI 助手</span>
+            <button id="ai-chat-close" title="关闭">&times;</button>
+        </div>
+        <div id="ai-chat-messages">
+            <div class="ai-msg ai-msg-bot">
+                <div class="ai-msg-content">你好！我是AGV物流管理系统的AI助手。你可以用自然语言和我交流，比如：
+                    <br>• "帮我下一个订单"
+                    <br>• "有哪些物品可以选？"
+                    <br>• "查看我的订单"
+                    <br>• "取消订单3"
+                </div>
+            </div>
+        </div>
+        <div id="ai-chat-input-area">
+            <input type="text" id="ai-chat-input" placeholder="输入消息..." autocomplete="off">
+            <button id="ai-chat-send">发送</button>
+        </div>
+    </div>
+    
+    <script>
+        // ======================= 基础与鉴权逻辑 =======================
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+        
+        // 声明预测图表全局实例，防止重复创建
+        let forecastChartInstance = null;
+        
+        // 🌟 页面切换功能 (已修改)
+        function switchPage(pageId) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+            // 显示目标页面
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.style.display = 'block';
+            }
+            // 更新导航状态
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // 🌟 如果切换到了“订单列表”页面，则加载订单及预测数据
+            if (pageId === 'order-list') {
+                loadOrders();
+                loadOrderForecast(); 
+            }
+        }
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.dataset.page;
+                switchPage(pageId);
+            });
+        });
+        
+        document.getElementById('logout-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('token');
+            window.location.href = 'login.html';
+        });
+        
+        // ======================= 数据交互逻辑 =======================
+        
+        async function getUserInfo() {
+            try {
+                const response = await fetch('http://localhost:8000/api/users/me', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    const user = await response.json();
+                    document.getElementById('user-info').innerHTML = `
+                        <p><strong>用户名:</strong> ${user.username}</p>
+                        <p><strong>邮箱:</strong> ${user.email}</p>
+                        <p><strong>角色:</strong> ${user.is_admin ? '管理员' : '普通用户'}</p>
+                    `;
+                    document.getElementById('update-username').value = user.username;
+                    document.getElementById('update-email').value = user.email;
+                } else {
+                    localStorage.removeItem('token');
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                console.error('获取用户信息失败:', error);
+            }
+        }
+        
+        document.getElementById('update-profile-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('update-username').value;
+            const email = document.getElementById('update-email').value;
+            const password = document.getElementById('update-password').value;
+            const errorElement = document.getElementById('profile-error');
+            const successElement = document.getElementById('profile-success');
+            
+            errorElement.textContent = '';
+            successElement.textContent = '';
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/users/me', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        username: username || undefined,
+                        email: email || undefined,
+                        password: password ? password : undefined
+                    })
+                });
+                
+                if (response.ok) {
+                    const updatedUser = await response.json();
+                    successElement.textContent = '个人信息修改成功';
+                    document.getElementById('user-info').innerHTML = `
+                        <p><strong>用户名:</strong> ${updatedUser.username}</p>
+                        <p><strong>邮箱:</strong> ${updatedUser.email}</p>
+                        <p><strong>角色:</strong> ${updatedUser.is_admin ? '管理员' : '普通用户'}</p>
+                    `;
+                    document.getElementById('update-password').value = '';
+                } else {
+                    const errorData = await response.json();
+                    errorElement.textContent = errorData.detail || '修改失败';
+                }
+            } catch (error) {
+                errorElement.textContent = '网络错误，请稍后重试';
+            }
+        });
+        
+        let productsCache = [];  // 缓存成品数据用于显示BOM/工艺
+
+        async function loadOptions() {
+            try {
+                // 加载成品列表
+                const productsResponse = await fetch('http://localhost:8000/api/products');
+                if (productsResponse.ok) {
+                    const products = await productsResponse.json();
+                    productsCache = products;
+                    const productSelect = document.getElementById('product');
+                    productSelect.innerHTML = '<option value="">请选择成品</option>';
+                    products.forEach(p => {
+                        productSelect.appendChild(new Option(p.name, p.id));
+                    });
+                }
+
+                // 加载存放区列表
+                const storageResponse = await fetch('http://localhost:8000/api/storage-areas');
+                if (storageResponse.ok) {
+                    const storageAreas = await storageResponse.json();
+                    const storageSelect = document.getElementById('storage-area');
+                    storageSelect.innerHTML = '<option value="">请选择存放区</option>';
+                    storageAreas.forEach(area => {
+                        storageSelect.appendChild(new Option(area.name + ' (' + area.location + ')', area.id));
+                    });
+                }
+            } catch (error) {
+                console.error('加载选项失败:', error);
+            }
+        }
+
+        // 选择成品时显示BOM和工艺路线
+        document.getElementById('product').addEventListener('change', function() {
+            const productId = parseInt(this.value);
+            const infoDiv = document.getElementById('product-info');
+            const bomDiv = document.getElementById('product-bom');
+            const routingDiv = document.getElementById('product-routing');
+
+            if (!productId) {
+                infoDiv.style.display = 'none';
+                return;
+            }
+
+            const product = productsCache.find(p => p.id === productId);
+            if (!product) return;
+
+            let bomHtml = '<strong>📦 所需原材料:</strong> ';
+            if (product.materials && product.materials.length > 0) {
+                bomHtml += product.materials.map(m =>
+                    m.material_name + ' ×' + m.quantity + m.unit
+                ).join(', ');
+            } else {
+                bomHtml += '无';
+            }
+
+            let routingHtml = '<strong>🔧 工艺路线:</strong> ';
+            if (product.processes && product.processes.length > 0) {
+                routingHtml += product.processes
+                    .sort((a, b) => a.step_order - b.step_order)
+                    .map(p => '第' + p.step_order + '步: ' + p.processing_area_name + '(' + p.process_type + ')')
+                    .join(' → ');
+            } else {
+                routingHtml += '无';
+            }
+
+            bomDiv.innerHTML = bomHtml;
+            routingDiv.innerHTML = routingHtml;
+            infoDiv.style.display = 'block';
+        });
+        
+        async function loadOrders() {
+            try {
+                const response = await fetch('http://localhost:8000/api/orders', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    const orders = await response.json();
+                    const ordersContainer = document.getElementById('orders-container');
+
+                    if (orders.length === 0) {
+                        ordersContainer.innerHTML = '<p>暂无订单</p>';
+                        return;
+                    }
+
+                    // 获取当前用户是否为管理员
+                    const userResp = await fetch('http://localhost:8000/api/users/me', {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const userData = await userResp.json();
+                    const isAdmin = userData.is_admin;
+
+                    let html = '';
+                    orders.forEach(order => {
+                        const product = order.product || {};
+                        const materials = product.materials || [];
+                        const processes = (product.processes || []).sort((a, b) => a.step_order - b.step_order);
+                        const totalSteps = processes.length;
+                        const statusClass = 'status-' + order.status;
+                        const currentStepName = processes.find(p => p.step_order === order.current_step);
+
+                        html += `<div class="order-card" style="border:1px solid #ddd; border-radius:8px; padding:16px; margin-bottom:12px; background:#fff;">`;
+                        html += `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">`;
+                        html += `<div>`;
+                        html += `<strong style="font-size:16px;">#${order.id} ${product.name || '未知成品'}</strong>`;
+                        html += ` <span style="color:#666;">×${order.quantity}</span>`;
+                        html += ` <span class="${statusClass}" style="padding:2px 8px; border-radius:3px; font-size:12px;">${getStatusText(order.status)}</span>`;
+                        html += `</div>`;
+                        html += `<div style="display:flex; gap:8px; align-items:center;">`;
+                        if (isAdmin) {
+                            html += `<select onchange="changeOrderStatus(${order.id}, this.value)" style="padding:4px 8px; font-size:12px;">
+                                <option value="">变更状态</option>
+                                <option value="pending">待处理</option>
+                                <option value="processing">处理中</option>
+                                <option value="completed">已完成</option>
+                                <option value="cancelled">已取消</option>
+                            </select>`;
+                            if (order.status === 'processing' && order.current_step < totalSteps) {
+                                html += `<button class="btn btn-sm" onclick="advanceStep(${order.id})" style="padding:4px 10px; font-size:12px; background:#27ae60;">推进工序</button>`;
+                            }
+                            if (order.status === 'processing' && order.current_step >= totalSteps) {
+                                html += `<button class="btn btn-sm" onclick="completeOrder(${order.id})" style="padding:4px 10px; font-size:12px; background:#27ae60;">完成订单</button>`;
+                            }
+                            html += `<button class="btn btn-sm btn-danger" onclick="deleteOrder(${order.id})" style="padding:4px 10px; font-size:12px;">删除</button>`;
+                        }
+                        html += `</div></div>`;
+
+                        // 进度条
+                        html += `<div style="margin-top:10px;">`;
+                        html += `<div style="font-size:12px; color:#666; margin-bottom:3px;">工序进度: ${order.current_step}/${totalSteps}`;
+                        if (currentStepName) {
+                            html += ` — 当前: ${currentStepName.processing_area_name}(${currentStepName.process_type})`;
+                        }
+                        html += `</div>`;
+                        html += `<div style="background:#eee; border-radius:4px; height:6px; overflow:hidden;">`;
+                        const pct = totalSteps > 0 ? Math.round(order.current_step / totalSteps * 100) : 0;
+                        html += `<div style="background:#3498db; height:100%; width:${pct}%;"></div>`;
+                        html += `</div></div>`;
+
+                        // BOM + 工艺路线
+                        html += `<div style="margin-top:8px; font-size:12px; color:#555; display:flex; gap:20px; flex-wrap:wrap;">`;
+                        html += `<span>📦 原材料: `;
+                        if (materials.length > 0) {
+                            html += materials.map(m => m.material_name + '×' + (m.quantity * order.quantity) + m.unit).join(', ');
+                        } else { html += '无'; }
+                        html += `</span>`;
+                        html += `<span>🔧 工艺: `;
+                        if (processes.length > 0) {
+                            html += processes.map(p => '第' + p.step_order + '步:' + p.processing_area_name).join(' → ');
+                        } else { html += '无'; }
+                        html += `</span>`;
+                        html += `<span>📬 存放区: ${order.storage_area ? order.storage_area.name : '-'}</span>`;
+                        html += `<span>🕐 ${new Date(order.created_at).toLocaleString()}</span>`;
+                        html += `</div></div>`;
+                    });
+
+                    ordersContainer.innerHTML = html;
+                }
+            } catch (error) {
+                console.error('加载订单失败:', error);
+            }
+        }
+
+        // 🌟 新增：专门请求并渲染图表的函数
+        async function loadOrderForecast() {
+            try {
+                const response = await fetch('http://localhost:8000/api/orders/forecast', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!response.ok) return;
+                
+                const data = await response.json();
+                
+                // 兼容处理：获取历史和预测数据
+                const historyData = data.history || [];
+                // 如果你的接口支持了 forecast_results.linear 就取它，否则用默认的 data.forecast
+                const forecastData = data.forecast || (data.forecast_results ? data.forecast_results.linear : []); 
+
+                const ctx = document.getElementById('orderForecastChart');
+                if (!ctx) return;
+
+                // 销毁旧图表防止重叠
+                if (forecastChartInstance) {
+                    forecastChartInstance.destroy();
+                }
+
+                const totalDays = historyData.length + forecastData.length;
+                const labels = Array.from({length: totalDays}, (_, i) => `Day ${i+1}`);
+                
+                // 为了让图表连续不断开，给预测数据前面补 null，最后一个 null 用历史数据的最后一个点代替
+                const paddedForecast = Array(historyData.length > 0 ? historyData.length - 1 : 0).fill(null);
+                if (historyData.length > 0) {
+                    paddedForecast.push(historyData[historyData.length - 1]);
+                }
+                paddedForecast.push(...forecastData);
+
+                forecastChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: '历史订单量',
+                                data: historyData,
+                                borderColor: 'rgba(0, 123, 255, 1)',
+                                backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                                borderWidth: 2,
+                                fill: true,
+                                tension: 0.2
+                            },
+                            {
+                                label: '预测订单量',
+                                data: paddedForecast,
+                                borderColor: 'rgba(220, 53, 69, 1)',
+                                borderDash: [5, 5],
+                                borderWidth: 2,
+                                fill: false,
+                                tension: 0.2
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { stepSize: 1 } // 以整数间隔显示
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('加载预测数据失败:', error);
+            }
+        }
+        
+        function getStatusText(status) {
+            const statusMap = {
+                'pending': '待处理',
+                'processing': '处理中',
+                'completed': '已完成',
+                'cancelled': '已取消'
+            };
+            return statusMap[status] || status;
+        }
+        
+        document.getElementById('create-order-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const productId = document.getElementById('product').value;
+            const quantity = document.getElementById('quantity').value;
+            const storageAreaId = document.getElementById('storage-area').value;
+            const errorElement = document.getElementById('order-error');
+            const successElement = document.getElementById('order-success');
+
+            errorElement.textContent = '';
+            successElement.textContent = '';
+
+            try {
+                const response = await fetch('http://localhost:8000/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        product_id: parseInt(productId),
+                        quantity: parseInt(quantity),
+                        storage_area_id: parseInt(storageAreaId)
+                    })
+                });
+
+                if (response.ok) {
+                    successElement.textContent = '订单创建成功！';
+                    document.getElementById('create-order-form').reset();
+                    document.getElementById('product-info').style.display = 'none';
+                } else {
+                    const errorData = await response.json();
+                    errorElement.textContent = errorData.detail || '订单创建失败';
+                }
+            } catch (error) {
+                errorElement.textContent = '网络错误，请稍后重试';
+            }
+        });
+        
+        async function deleteOrder(orderId) {
+            if (confirm('确定要删除这个订单吗？')) {
+                try {
+                    const response = await fetch(`http://localhost:8000/api/orders/${orderId}`, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+
+                    if (response.ok) {
+                        alert('订单删除成功');
+                        await loadOrders();
+                        await loadOrderForecast();
+                    } else {
+                        const errorData = await response.json();
+                        alert('删除失败: ' + (errorData.detail || '未知错误'));
+                    }
+                } catch (error) {
+                    console.error('删除订单失败:', error);
+                    alert('网络错误，请稍后重试');
+                }
+            }
+        }
+
+        async function changeOrderStatus(orderId, newStatus) {
+            if (!newStatus) return;
+            try {
+                const response = await fetch(`http://localhost:8000/api/orders/${orderId}/status?status=${newStatus}`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    await loadOrders();
+                } else {
+                    const err = await response.json();
+                    alert('状态更新失败: ' + (err.detail || '未知错误'));
+                }
+            } catch (error) {
+                alert('网络错误');
+            }
+        }
+
+        async function advanceStep(orderId) {
+            try {
+                const response = await fetch(`http://localhost:8000/api/orders/${orderId}/advance-step`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    await loadOrders();
+                } else {
+                    const err = await response.json();
+                    alert('工序推进失败: ' + (err.detail || '未知错误'));
+                }
+            } catch (error) {
+                alert('网络错误');
+            }
+        }
+
+        async function completeOrder(orderId) {
+            try {
+                const response = await fetch(`http://localhost:8000/api/orders/${orderId}/status?status=completed`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    await loadOrders();
+                } else {
+                    const err = await response.json();
+                    alert('完成订单失败: ' + (err.detail || '未知错误'));
+                }
+            } catch (error) {
+                alert('网络错误');
+            }
+        }
+        
+        async function init() {
+            await getUserInfo();
+            await loadOptions();
+        }
+        
+        init();
+
+        // ======================= AGV WebSocket 与画图逻辑 =======================
+        const canvas = document.getElementById('agvMap');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        
+        const speedDisplay = document.getElementById('speedDisplay');
+        const batteryDisplay = document.getElementById('batteryDisplay');
+        const stateDisplay = document.getElementById('stateDisplay');
+
+        let trajectoryHistory = [];
+        const MAX_POINTS = 50; 
+
+        const ws = new WebSocket("ws://localhost:8000/ws/agv_status");
+
+        ws.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+            
+            // 1. 更新面板状态
+            if(speedDisplay) speedDisplay.innerText = data.speed;
+            if(batteryDisplay) {
+                batteryDisplay.innerText = data.battery;
+                batteryDisplay.style.color = data.battery < 20 ? 'red' : 'green';
+            }
+            if(stateDisplay) {
+                stateDisplay.innerText = data.state;
+                if(data.state === '避障减速') stateDisplay.style.color = 'orange';
+                else if(data.state === '待机停车') stateDisplay.style.color = 'gray';
+                else stateDisplay.style.color = 'blue';
+            }
+
+            // 2. 更新地图
+            if(ctx) {
+                trajectoryHistory.push({x: data.x, y: data.y});
+                if (trajectoryHistory.length > MAX_POINTS) {
+                    trajectoryHistory.shift(); 
+                }
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // 绘制规划好的未来路径（绿色虚线）
+                if (data.path && data.path.length > 1) {
+                    ctx.save(); 
+                    ctx.beginPath();
+                    ctx.setLineDash([5, 8]); 
+                    ctx.moveTo(data.path[0].x, data.path[0].y);
+                    for (let i = 1; i < data.path.length; i++) {
+                        ctx.lineTo(data.path[i].x, data.path[i].y);
+                    }
+                    ctx.strokeStyle = "rgba(40, 167, 69, 0.8)"; 
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    ctx.restore(); 
+                }
+
+                // 🌟 绘制历史轨迹连线 (科技蓝) (修复了代码重复的问题)
+                if (trajectoryHistory.length > 1) {
+                    ctx.beginPath();
+                    ctx.moveTo(trajectoryHistory[0].x, trajectoryHistory[0].y);
+                    for (let i = 1; i < trajectoryHistory.length; i++) {
+                        ctx.lineTo(trajectoryHistory[i].x, trajectoryHistory[i].y);
+                    }
+                    ctx.strokeStyle = "rgba(0, 150, 255, 0.7)"; 
+                    ctx.lineWidth = 3;       
+                    ctx.lineJoin = "round";  
+                    ctx.stroke();
+                }
+
+                // 在最新位置画红点
+                ctx.beginPath();
+                ctx.arc(data.x, data.y, 8, 0, 2 * Math.PI); 
+                ctx.fillStyle = "red";
+                ctx.fill();
+            }
+        };
+
+        // ======================= 多AGV调度优化 =======================
+        let schedResultCache = null;
+        let schedGanttChartInst = null;
+        let schedConvChartInst = null;
+        const schedColors = ['#e74c3c','#3498db','#2ecc71','#f39c12','#9b59b6','#1abc9c','#e67e22','#2980b9','#c0392b','#16a085'];
+
+        document.getElementById('sched-run-btn').addEventListener('click', async () => {
+            const statusEl = document.getElementById('sched-status');
+            statusEl.textContent = '⏳ 正在运行优化算法，请稍候...';
+            statusEl.style.color = '#e67e22';
+            document.getElementById('sched-run-btn').disabled = true;
+
+            const numOrders = parseInt(document.getElementById('sched-num-orders').value) || 30;
+            const numAgvs = parseInt(document.getElementById('sched-num-agvs').value) || 5;
+            const algorithm = document.getElementById('sched-algorithm').value;
+
+            try {
+                const resp = await fetch('http://localhost:8000/api/multi-agv/optimize', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        num_orders: numOrders, num_agvs: numAgvs, algorithm: algorithm,
+                        population_size: 60, generations: 120
+                    })
+                });
+                if (!resp.ok) { statusEl.textContent = '❌ 优化请求失败: HTTP ' + resp.status; statusEl.style.color = 'red'; return; }
+                schedResultCache = await resp.json();
+
+                statusEl.textContent = '✅ 优化完成！各算法结果已生成。';
+                statusEl.style.color = '#27ae60';
+                renderSchedulerResults(schedResultCache);
+            } catch (e) {
+                console.error(e);
+                statusEl.textContent = '❌ 网络错误，请确认后端服务已启动';
+                statusEl.style.color = 'red';
+            } finally {
+                document.getElementById('sched-run-btn').disabled = false;
+            }
+        });
+
+        function renderSchedulerResults(data) {
+            renderComparisonCards(data);
+            renderMap(data);
+            renderGantt(data);
+            renderConvergence(data);
+            renderDetailTable(data);
+            document.getElementById('sched-map-section').style.display = 'block';
+            document.getElementById('sched-gantt-section').style.display = 'block';
+            document.getElementById('sched-convergence-section').style.display = 'block';
+            document.getElementById('sched-table-section').style.display = 'block';
+        }
+
+        function renderComparisonCards(data) {
+            const div = document.getElementById('sched-comparison');
+            div.style.display = 'flex';
+            let cards = '';
+            const labels = { greedy: '贪心基线', iga: 'IGA 遗传算法', pso: 'PSO 粒子群' };
+            const icons = { greedy: '📏', iga: '🧬', pso: '🐦' };
+            for (const key of ['iga','pso','greedy']) {
+                const r = data[key];
+                if (!r) continue;
+                cards += `<div class="sched-card">
+                    <div class="sched-card-title">${icons[key]||''} ${labels[key]||key}</div>
+                    <div class="sched-card-value">${r.makespan}s</div>
+                    <div class="sched-card-sub">总行程: ${r.total_distance}m</div>
+                </div>`;
+            }
+            if (data.comparison) {
+                cards += `<div class="sched-card" style="background:#eafaf1;">
+                    <div class="sched-card-title">📈 优化提升</div>
+                    <div class="sched-card-value" style="color:#27ae60;">IGA ${data.comparison.iga_vs_greedy}%</div>
+                    <div class="sched-card-sub">PSO ${data.comparison.pso_vs_greedy}% vs贪婪</div>
+                </div>`;
+            }
+            div.innerHTML = cards;
+        }
+
+        function renderMap(data) {
+            const canvas = document.getElementById('schedMapCanvas');
+            const ctx = canvas.getContext('2d');
+            const cfg = data.config;
+            const W = cfg.grid_width, H = cfg.grid_height;
+            const scaleX = canvas.width / W, scaleY = canvas.height / H;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 网格
+            ctx.strokeStyle = '#ddd';
+            ctx.lineWidth = 0.5;
+            for (let x = 0; x <= W; x++) {
+                ctx.beginPath(); ctx.moveTo(x*scaleX, 0); ctx.lineTo(x*scaleX, canvas.height); ctx.stroke();
+            }
+            for (let y = 0; y <= H; y++) {
+                ctx.beginPath(); ctx.moveTo(0, y*scaleY); ctx.lineTo(canvas.width, y*scaleY); ctx.stroke();
+            }
+
+            // 取料站 (蓝色方块)
+            for (const s of cfg.stations.pickup) {
+                ctx.fillStyle = '#3498db';
+                ctx.fillRect(s.x*scaleX-6, s.y*scaleY-6, 12, 12);
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 10px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(s.name.slice(-1), s.x*scaleX, s.y*scaleY+4);
+            }
+            // 卸料站 (绿色三角)
+            for (const s of cfg.stations.delivery) {
+                ctx.fillStyle = '#2ecc71';
+                ctx.beginPath();
+                ctx.moveTo(s.x*scaleX, s.y*scaleY-7);
+                ctx.lineTo(s.x*scaleX-7, s.y*scaleY+5);
+                ctx.lineTo(s.x*scaleX+7, s.y*scaleY+5);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 9px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(s.name.slice(-1), s.x*scaleX, s.y*scaleY+2);
+            }
+
+            // 绘制最佳方案路线 (默认展示IGA)
+            const bestKey = data.iga ? 'iga' : (data.pso ? 'pso' : 'greedy');
+            const routes = data[bestKey]?.agv_routes;
+
+            // 图例
+            const legendEl = document.getElementById('sched-map-legend');
+            let legendHTML = `<span style="font-weight:bold;">${bestKey.toUpperCase()} 路线: </span>`;
+            for (let a = 0; a < cfg.num_agvs; a++) {
+                legendHTML += `<span style="color:${cfg.agv_colors[a]};margin-right:12px;">■ AGV-${a+1}</span>`;
+            }
+            legendEl.innerHTML = legendHTML;
+
+            if (routes) {
+                for (const [agvId, segments] of Object.entries(routes)) {
+                    const color = cfg.agv_colors[parseInt(agvId)];
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 2.5;
+                    ctx.globalAlpha = 0.7;
+                    for (const seg of segments) {
+                        // 空载虚线: 起始→取料站
+                        ctx.setLineDash([4, 4]);
+                        ctx.beginPath();
+                        ctx.moveTo(seg.from[0]*scaleX, seg.from[1]*scaleY);
+                        ctx.lineTo(seg.pickup[0]*scaleX, seg.pickup[1]*scaleY);
+                        ctx.stroke();
+                        // 满载实线: 取料站→卸料站
+                        ctx.setLineDash([]);
+                        ctx.beginPath();
+                        ctx.moveTo(seg.pickup[0]*scaleX, seg.pickup[1]*scaleY);
+                        ctx.lineTo(seg.delivery[0]*scaleX, seg.delivery[1]*scaleY);
+                        ctx.stroke();
+                    }
+                    ctx.globalAlpha = 1;
+
+                    // 标记AGV初始位置
+                    const agvPos = data.config.stations;
+                    // 使用默认位置
+                    const defaultPositions = [[8,6],[10,6],[12,6],[9,8],[11,8]];
+                    if (defaultPositions[parseInt(agvId)]) {
+                        const [ax, ay] = defaultPositions[parseInt(agvId)];
+                        ctx.fillStyle = color;
+                        ctx.beginPath();
+                        ctx.arc(ax*scaleX, ay*scaleY, 8, 0, 2*Math.PI);
+                        ctx.fill();
+                        ctx.fillStyle = '#fff';
+                        ctx.font = 'bold 9px Arial';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('A'+(parseInt(agvId)+1), ax*scaleX, ay*scaleY+3);
+                    }
+                }
+            }
+        }
+
+        function renderGantt(data) {
+            const bestKey = data.iga ? 'iga' : (data.pso ? 'pso' : 'greedy');
+            const gantt = data[bestKey]?.gantt || [];
+            const cfg = data.config;
+            const ctx = document.getElementById('schedGanttChart');
+            if (schedGanttChartInst) schedGanttChartInst.destroy();
+
+            const agvLabels = [...Array(cfg.num_agvs)].map((_,i) => 'AGV-'+(i+1));
+            const maxTime = Math.max(...gantt.map(g=>g.end_time), 1);
+
+            const datasets = [];
+            for (const g of gantt) {
+                datasets.push({
+                    label: `订单${g.order_id} (${g.pickup_name}→${g.delivery_name})`,
+                    data: [{ x: [g.start_time, g.end_time], y: 'AGV-'+(g.agv_id+1) }],
+                    backgroundColor: cfg.agv_colors[g.agv_id]+'cc',
+                    borderColor: cfg.agv_colors[g.agv_id],
+                    borderWidth: 1,
+                    barPercentage: 0.6,
+                });
+            }
+
+            schedGanttChartInst = new Chart(ctx, {
+                type: 'bar',
+                data: { labels: agvLabels, datasets: datasets },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw.x[0]}s - ${ctx.raw.x[1]}s` } }
+                    },
+                    scales: {
+                        x: { title: { display: true, text: '时间 (秒)' }, stacked: false, min: 0, ticks: { stepSize: 10 } },
+                        y: { stacked: false }
+                    }
+                }
+            });
+        }
+
+        function renderConvergence(data) {
+            const ctx = document.getElementById('schedConvergenceChart');
+            if (schedConvChartInst) schedConvChartInst.destroy();
+
+            const datasets = [];
+            const colors = { iga: '#3498db', pso: '#e74c3c' };
+            for (const key of ['iga','pso']) {
+                if (data[key]?.convergence) {
+                    datasets.push({
+                        label: key.toUpperCase(),
+                        data: data[key].convergence,
+                        borderColor: colors[key],
+                        backgroundColor: 'transparent',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        pointRadius: 0,
+                    });
+                }
+            }
+            if (datasets.length === 0) return;
+
+            const maxGen = Math.max(...datasets.map(d => d.data.length));
+            schedConvChartInst = new Chart(ctx, {
+                type: 'line',
+                data: { labels: Array.from({length: maxGen}, (_,i)=>i+1), datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top' } },
+                    scales: {
+                        x: { title: { display: true, text: '迭代代数' } },
+                        y: { title: { display: true, text: 'Makespan (秒)' }, beginAtZero: false }
+                    }
+                }
+            });
+        }
+
+        function renderDetailTable(data) {
+            const div = document.getElementById('sched-detail-table');
+            const bestKey = data.iga ? 'iga' : (data.pso ? 'pso' : 'greedy');
+            const r = data[bestKey];
+            if (!r) { div.innerHTML = ''; return; }
+
+            // 按AGV分组展示
+            const cfg = data.config;
+            let html = '<table style="width:100%;border-collapse:collapse;font-size:13px;">';
+            html += '<tr style="background:#f0f0f0;"><th>AGV</th><th>分配订单数</th><th>总耗时</th><th>订单详情(取料→卸料)</th></tr>';
+            for (let a = 0; a < cfg.num_agvs; a++) {
+                const agvGantt = (r.gantt||[]).filter(g=>g.agv_id===a).sort((x,y)=>x.start_time-y.start_time);
+                const totalTime = agvGantt.length>0 ? agvGantt[agvGantt.length-1].end_time : 0;
+                const detail = agvGantt.map(g=>`#${g.order_id}:${g.pickup_name}→${g.delivery_name}(${g.start_time}s-${g.end_time}s)`).join('<br>');
+                html += `<tr>
+                    <td style="color:${cfg.agv_colors[a]};font-weight:bold;">AGV-${a+1}</td>
+                    <td>${agvGantt.length}</td>
+                    <td>${totalTime}s</td>
+                    <td style="font-size:12px;">${detail||'-'}</td>
+                </tr>`;
+            }
+            html += '</table>';
+            div.innerHTML = html;
+        }
+
+        // 切换到调度页面时自动触发一次优化
+        const origSwitchPage = switchPage;
+        switchPage = function(pageId) {
+            origSwitchPage(pageId);
+            if (pageId === 'multi-agv-schedule' && !schedResultCache) {
+                document.getElementById('sched-run-btn').click();
+            }
+        };
+
+        // ======================= AI 助手聊天逻辑 =======================
+        const aiBubble = document.getElementById('ai-chat-bubble');
+        const aiWindow = document.getElementById('ai-chat-window');
+        const aiClose = document.getElementById('ai-chat-close');
+        const aiInput = document.getElementById('ai-chat-input');
+        const aiSend = document.getElementById('ai-chat-send');
+        const aiMessages = document.getElementById('ai-chat-messages');
+
+        let aiChatHistory = [];
+        let aiIsSending = false;
+
+        aiBubble.addEventListener('click', () => {
+            aiWindow.classList.remove('ai-chat-hidden');
+            aiWindow.classList.add('ai-chat-visible');
+            aiBubble.style.display = 'none';
+            aiInput.focus();
+        });
+
+        aiClose.addEventListener('click', () => {
+            aiWindow.classList.remove('ai-chat-visible');
+            aiWindow.classList.add('ai-chat-hidden');
+            aiBubble.style.display = 'flex';
+        });
+
+        function appendAiMessage(content, isUser) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = isUser ? 'ai-msg ai-msg-user' : 'ai-msg ai-msg-bot';
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'ai-msg-content';
+            contentDiv.innerHTML = content;
+            msgDiv.appendChild(contentDiv);
+            aiMessages.appendChild(msgDiv);
+            aiMessages.scrollTop = aiMessages.scrollHeight;
+            return contentDiv;
+        }
+
+        async function sendAiMessage() {
+            if (aiIsSending) return;
+            const text = aiInput.value.trim();
+            if (!text) return;
+
+            aiIsSending = true;
+            aiInput.value = '';
+            aiSend.disabled = true;
+
+            appendAiMessage(text, true);
+            aiChatHistory.push({ role: 'user', content: text });
+
+            const botContentDiv = appendAiMessage('思考中...', false);
+            botContentDiv.classList.add('ai-typing');
+
+            try {
+                const response = await fetch('http://localhost:8000/api/ai/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ messages: aiChatHistory })
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json().catch(() => ({}));
+                    botContentDiv.innerHTML = '请求失败: ' + (errData.detail || response.statusText);
+                    botContentDiv.classList.remove('ai-typing');
+                    aiChatHistory.pop();
+                    aiIsSending = false;
+                    aiSend.disabled = false;
+                    return;
+                }
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let fullText = '';
+                botContentDiv.innerHTML = '';
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+
+                    const chunk = decoder.decode(value, { stream: true });
+                    const lines = chunk.split('\n');
+
+                    for (const line of lines) {
+                        if (!line.startsWith('data: ')) continue;
+                        const jsonStr = line.slice(6).trim();
+                        if (!jsonStr) continue;
+
+                        try {
+                            const data = JSON.parse(jsonStr);
+                            if (data.token) {
+                                fullText += data.token;
+                                botContentDiv.innerHTML = fullText;
+                                aiMessages.scrollTop = aiMessages.scrollHeight;
+                            } else if (data.error) {
+                                fullText += '\n[错误: ' + data.error + ']';
+                                botContentDiv.innerHTML = fullText;
+                            }
+                        } catch (e) {}
+                    }
+                }
+
+                botContentDiv.classList.remove('ai-typing');
+                aiChatHistory.push({ role: 'assistant', content: fullText });
+
+            } catch (error) {
+                botContentDiv.innerHTML = '网络错误，请检查后端是否启动';
+                botContentDiv.classList.remove('ai-typing');
+            }
+
+            aiIsSending = false;
+            aiSend.disabled = false;
+            aiInput.focus();
+        }
+
+        aiSend.addEventListener('click', sendAiMessage);
+        aiInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendAiMessage();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+# Environment variables (contains API keys)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test files
+test_*.py
+*_test.py
+
+# Local test files
+test_map.html
+test_ws.py
+testai.py
+
+# Byte-compiled / optimized / DLL files
+*.so
+*.dll
+*.pyd
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
