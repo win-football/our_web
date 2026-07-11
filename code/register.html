@@ -3,14 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>注册 - AGV物流管理系统</title>
+    <title>创建身份 // AGV</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: var(--cyber-bg-deep);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .register-bg {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .register-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 60% 30%, rgba(255,42,109,0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 70%, rgba(0,240,255,0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .form-container {
+            position: relative;
+            z-index: 2;
+        }
+        .form-footer {
+            text-align: center;
+            margin-top: 16px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--cyber-text-dim);
+        }
+        .form-footer a {
+            color: var(--cyber-neon-cyan);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .form-footer a:hover {
+            color: var(--cyber-neon-magenta);
+            text-shadow: 0 0 6px rgba(255,42,109,0.4);
+        }
+        .form-container .btn {
+            width: 100%;
+            margin-top: 8px;
+        }
+    </style>
 </head>
 <body>
     <header>
         <div class="container">
             <nav>
-                <h1>AGV物流管理系统</h1>
+                <h1>夜城物流系统</h1>
                 <ul class="nav-links">
                     <li><a href="index.html">首页</a></li>
                     <li><a href="login.html">登录</a></li>
@@ -19,26 +67,29 @@
         </div>
     </header>
     
-    <div class="container">
+    <div class="register-bg">
         <div class="form-container">
-            <h2>用户注册</h2>
+            <h2>创建身份</h2>
             <form id="register-form">
                 <div class="form-group">
                     <label for="username">用户名</label>
-                    <input type="text" id="username" name="username" required>
+                    <input type="text" id="username" name="username" placeholder="设定用户名" required>
                 </div>
                 <div class="form-group">
                     <label for="email">邮箱</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" placeholder="输入邮箱地址" required>
                 </div>
                 <div class="form-group">
                     <label for="password">密码</label>
-                    <input type="password" id="password" name="password" required>
+                    <input type="password" id="password" name="password" placeholder="设定访问密码" required>
                 </div>
-                <button type="submit" class="btn">注册</button>
+                <button type="submit" class="btn btn-secondary">创建身份</button>
                 <div id="error-message" class="error"></div>
                 <div id="success-message" class="success"></div>
             </form>
+            <div class="form-footer">
+                已有身份? <a href="login.html">验证登录</a>
+            </div>
         </div>
     </div>
     
@@ -65,16 +116,16 @@
                 });
                 
                 if (response.ok) {
-                    successMessage.textContent = '注册成功，正在跳转到登录页面...';
+                    successMessage.textContent = '身份创建成功，正在跳转至验证页面...';
                     setTimeout(() => {
                         window.location.href = 'login.html';
                     }, 1000);
                 } else {
                     const errorData = await response.json();
-                    errorMessage.textContent = errorData.detail || '注册失败';
+                    errorMessage.textContent = errorData.detail || '创建失败';
                 }
             } catch (error) {
-                errorMessage.textContent = '网络错误，请稍后重试';
+                errorMessage.textContent = '网络连接异常，请稍后重试';
             }
         });
     </script>

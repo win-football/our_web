@@ -1,46 +1,47 @@
-<!DOCTYPE html>
+﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>仪表盘 - AGV物流管理系统</title>
+    <title>物流管理系统 // 控制面板</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230a0a16'/><text x='16' y='23' text-anchor='middle' font-size='20' fill='%2300f0ff'>A</text></svg>">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <header>
         <div class="container">
             <nav>
-                <h1>AGV物流管理系统</h1>
+                <h1>夜城物流系统</h1>
                 <ul class="nav-links">
-                    <li><a href="dashboard.html">仪表盘</a></li>
-                    <li><a href="#" id="logout-btn">退出登录</a></li>
+                    <li><a href="dashboard.html">控制面板</a></li>
+                    <li><a href="#" id="logout-btn">断开连接</a></li>
                 </ul>
             </nav>
         </div>
     </header>
-    
+
     <div class="container">
         <div class="dashboard">
             <div class="sidebar">
-                <h3>用户信息</h3>
-                <div id="user-info">
-                    <p>加载中...</p>
+                <h3>操作员信息</h3>
+                <div id="user-info" class="user-info-panel">
+                    <p>数据加载中...</p>
                 </div>
                 <div style="margin-top: 30px;">
-                    <h4>快速操作</h4>
+                    <h4>功能导航</h4>
                     <ul id="nav-menu" style="list-style: none; margin-top: 10px;">
                         <li style="margin-bottom: 10px;"><a href="#" data-page="order-form" class="nav-link active">创建订单</a></li>
                         <li style="margin-bottom: 10px;"><a href="#" data-page="order-list" class="nav-link">订单列表</a></li>
-                        <li style="margin-bottom: 10px;"><a href="#" data-page="profile-update" class="nav-link">修改个人信息</a></li>
-                        <li style="margin-bottom: 10px;"><a href="#" data-page="agv-monitor" class="nav-link">实时监控大屏</a></li>
-                        <li style="margin-bottom: 10px;"><a href="#" data-page="multi-agv-schedule" class="nav-link">多AGV调度优化</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" data-page="agv-monitor" class="nav-link">实时监控</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" data-page="multi-agv-schedule" class="nav-link">多AGV调度</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" data-page="robot-control" class="nav-link">// 机械臂3D控制</a></li>
                     </ul>
                 </div>
             </div>
-            
+
             <div class="main-content">
-                
+
                 <div id="order-form" class="page card">
                     <h3>创建订单</h3>
                     <form id="create-order-form">
@@ -50,7 +51,7 @@
                                 <option value="">请选择成品</option>
                             </select>
                         </div>
-                        <div id="product-info" style="display:none; margin-bottom:15px; padding:12px; background:#f8f9fa; border-radius:5px; font-size:13px;">
+                        <div id="product-info" style="display:none; margin-bottom:15px; padding:12px; font-size:13px;">
                             <div id="product-bom"></div>
                             <div id="product-routing"></div>
                         </div>
@@ -64,36 +65,36 @@
                                 <option value="">请选择存放区</option>
                             </select>
                         </div>
-                        <button type="submit" class="btn">创建订单</button>
+                        <button type="submit" class="btn">提交订单</button>
                         <div id="order-error" class="error"></div>
                         <div id="order-success" class="success"></div>
                     </form>
                 </div>
-                
+
                 <div id="order-list" class="page card" style="display: none;">
                     <h3>订单列表</h3>
-                    
-                    <div class="card" id="forecast-section" style="margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; background-color: #fafafa;">
+
+                    <div id="forecast-section" style="margin: 20px 0; padding: 15px; border: 1px solid var(--cyber-border); border-radius: 4px; background: var(--cyber-bg-card);">
                         <div class="card-header" style="margin-bottom: 10px;">
-                            <h4 style="margin: 0;">🚀 未来订单需求预测</h4>
+                            <h4 style="margin: 0; font-family: var(--font-display); font-size: 12px; color: var(--cyber-neon-yellow); letter-spacing: 2px; text-transform: uppercase;">需求预测</h4>
                         </div>
                         <div class="card-body">
                             <div style="position: relative; height:280px; width:100%">
                                 <canvas id="orderForecastChart"></canvas>
                             </div>
-                            <p class="text-muted mt-2" style="font-size: 0.85em; color: #666;">
-                                <small>* 蓝色实线代表历史订单记录，红色虚线代表未来 7 天的预测需求。</small>
+                            <p style="font-size: 0.85em; color: var(--cyber-text-dim); margin-top: 8px; font-family: var(--font-mono);">
+                                <small>* 青色实线 = 历史订单 / 品红虚线 = 未来7天预测</small>
                             </p>
                         </div>
                     </div>
 
                     <div id="orders-container">
-                        <p>加载中...</p>
+                        <p>数据加载中...</p>
                     </div>
                 </div>
 
                 <div id="profile-update" class="page card" style="display: none;">
-                    <h3>修改个人信息</h3>
+                    <h3>个人信息</h3>
                     <form id="update-profile-form">
                         <div class="form-group">
                             <label for="update-username">用户名</label>
@@ -114,33 +115,195 @@
                 </div>
 
                 <div id="agv-monitor" class="page card" style="display: none;">
-                    <h3>AGV 实时位置与状态监控</h3>
-                    <div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 15px; display: flex; gap: 20px;">
-                        <p>⚡ 当前电量: <span id="batteryDisplay" style="color: green; font-weight: bold;">100</span> %</p>
-                        <p>🚀 当前速度: <span id="speedDisplay" style="color: #333; font-weight: bold;">0</span> m/s</p>
-                        <p>🤖 运行状态: <span id="stateDisplay" style="color: blue; font-weight: bold;">待机停车</span></p>
+                    <h3>AGV 实时监控</h3>
+                    <div class="agv-stats-bar">
+                        <p><span class="cyber-icon cyber-icon-mat">PWR</span> 电量: <span id="batteryDisplay" style="color: var(--cyber-neon-green); font-weight: bold;">100</span>%</p>
+                        <p><span class="cyber-icon cyber-icon-proc">SPD</span> 速度: <span id="speedDisplay" style="color: var(--cyber-neon-cyan); font-weight: bold;">0</span> m/s</p>
+                        <p><span class="cyber-icon cyber-icon-loc">STA</span> 状态: <span id="stateDisplay" style="color: var(--cyber-neon-yellow); font-weight: bold;">待机停车</span></p>
+                        <span id="mapTooltip" style="margin-left:auto; font-family:monospace; font-size:11px; color:rgba(0,240,255,0.5);"></span>
                     </div>
-                    <canvas id="agvMap" width="685" height="670" 
-                        style="border:2px solid #333; 
-                                background-image: url('map.png'); 
-                                background-size: cover;
-                                margin-top: 15px;">
-                    </canvas>
+                    <!-- 地图工具栏 -->
+                    <div class="map-toolbar">
+                        <button class="maptool-btn active" data-mode="pan" id="tbPan" title="平移/拖拽地图">平移</button>
+                        <button class="maptool-btn" data-mode="estimate" id="tbEstimate" title="2D Pose Estimate - 点击设定当前位置 + 拖拽设朝向">2D Estimate</button>
+                        <button class="maptool-btn" data-mode="goal" id="tbGoal" title="2D Goal Pose - 点击设定导航目标 + 拖拽设朝向">2D Goal Pose</button>
+                        <button class="maptool-btn" data-mode="multi" id="tbMulti" title="多点导航 - 点击依次添加航点">Multi-Nav</button>
+                    </div>
+                    <div class="monitor-container">
+                        <canvas id="agvMap" width="780" height="547"
+                            style="border:1px solid var(--cyber-border);
+                                    border-radius: 2px;
+                                    flex-shrink: 0;">
+                        </canvas>
+                        <div class="rdk-side-panel">
+                            <div class="rdk-panel-title">// 运动控制</div>
+                            <!-- 连接状态 -->
+                            <div class="rdk-status-row">
+                                <div class="rdk-dot offline" id="rdkDot"></div>
+                                <span id="rdkStatusText">未连接</span>
+                                <span class="rdk-state-badge idle" id="rdkStateBadge" style="display:none"></span>
+                            </div>
+                            <!-- Nav2 控制 -->
+                            <div class="rdk-nav2-row">
+                                <div class="rdk-nav2-left">
+                                    <div class="rdk-dot offline" id="rdkNav2Dot"></div>
+                                    <span id="rdkNav2Text">Nav2 未启动</span>
+                                </div>
+                                <div class="rdk-nav2-btns">
+                                    <button class="rdk-btn-nav2-start" id="rdkBtnLaunchNav2" onclick="rdkLaunchNav2()">启动</button>
+                                    <button class="rdk-btn-nav2-stop" id="rdkBtnStopNav2" onclick="rdkStopNav2()" style="display:none">停止</button>
+                                </div>
+                            </div>
+                            <!-- 坐标输入 -->
+                            <div class="rdk-coords">
+                                <div class="rdk-field">
+                                    <label>X (m)</label>
+                                    <input type="number" id="rdkX" value="0.0" step="0.1">
+                                </div>
+                                <div class="rdk-field">
+                                    <label>Y (m)</label>
+                                    <input type="number" id="rdkY" value="0.0" step="0.1">
+                                </div>
+                                <div class="rdk-field">
+                                    <label>朝向</label>
+                                    <input type="number" id="rdkTheta" value="0.0" step="0.1">
+                                </div>
+                                <div class="rdk-field">
+                                    <label>速度</label>
+                                    <input type="number" id="rdkSpeed" value="0.5" step="0.1" min="0.1" max="2.0">
+                                </div>
+                            </div>
+                            <!-- 操作按钮 -->
+                            <div class="rdk-actions">
+                                <button class="rdk-btn-go" onclick="rdkMove()">导航到目标</button>
+                                <button class="rdk-btn-stop" onclick="rdkStop()">急停</button>
+                                <button class="rdk-btn-refresh" onclick="rdkRefresh()">刷新</button>
+                            </div>
+                            <!-- 快捷点 -->
+                            <div class="rdk-quick-btns">
+                                <button onclick="rdkQuickGo(0,0)">原点</button>
+                                <button onclick="rdkQuickGo(2,0)">(2,0)</button>
+                                <button onclick="rdkQuickGo(0,2)">(0,2)</button>
+                                <button onclick="rdkQuickGo(2,2)">(2,2)</button>
+                                <button onclick="rdkQuickGo(-2,0)">(-2,0)</button>
+                                <button onclick="rdkQuickGo(0,-2)">(0,-2)</button>
+                            </div>
+                            <!-- 多点导航航点列表 -->
+                            <div class="rdk-wp-section" id="rdkWpSection">
+                                <div class="rdk-wp-header">
+                                    <span class="rdk-wp-title">航点列表 (<span id="rdkWpCount">0</span>)</span>
+                                    <button class="rdk-wp-clear" onclick="rdkWpClear()" title="清空">清空</button>
+                                </div>
+                                <div class="rdk-wp-list" id="rdkWpList"><em style="color:#444">点击地图 Multi-Nav 添加</em></div>
+                                <div class="rdk-wp-actions">
+                                    <button class="rdk-wp-go" id="rdkWpGo" onclick="rdkWpExecute()" disabled>执行路径</button>
+                                </div>
+                            </div>
+                            <!-- 日志 -->
+                            <div class="rdk-log-box" id="rdkLogBox">
+                                <div class="rdk-log-title">// 操作日志</div>
+                                <div id="rdkLog"><em style="color:#555">等待指令...</em></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="robot-control" class="page card" style="display: none;">
+                    <iframe id="robot-frame" style="width:100%; height:75vh; border:1px solid var(--cyber-border); border-radius:2px;"
+                            allow="autoplay; xr-spatial-tracking" loading="lazy"></iframe>
+                </div>
+
+                <div id="rdk-control" class="page card" style="display: none;">
+                    <iframe id="rdk-frame" src="rdk_control.html" style="width:100%; height:75vh; border:1px solid var(--cyber-border); border-radius:2px;"
+                            loading="lazy"></iframe>
                 </div>
 
                 <div id="multi-agv-schedule" class="page card" style="display: none;">
-                    <h3>🚛 多AGV调度优化</h3>
-                    <p style="color: #666; margin-bottom: 15px;">基于改进遗传算法(IGA)与粒子群算法(PSO)，优化多台AGV协同配送的最小完工时间(Makespan)</p>
+                    <h3>多AGV调度器</h3>
+                    <p style="color: var(--cyber-text-secondary); margin-bottom: 15px; font-size: 14px;">基于改进遗传算法(IGA)与粒子群算法(PSO)，优化多台AGV协同配送的最小完工时间</p>
 
-                    <!-- 控制面板 -->
+                    <!-- 新手引导：可折叠讲解面板 -->
+                    <div class="sched-help-toggle" id="sched-help-toggle" role="button" tabindex="0">
+                        <span class="sched-help-toggle-icon">//</span>
+                        <span>新手引导：看不懂术语？点我展开大白话讲解</span>
+                        <span class="sched-help-toggle-arrow">▾</span>
+                    </div>
+                    <div class="sched-help-panel" id="sched-help-panel" style="display:none;">
+                        <div class="sched-help-section">
+                            <div class="sched-help-q">这个板块在解决什么问题？</div>
+                            <div class="sched-help-a">
+                                一个车间里有多台 AGV（自动搬运小车）和多张生产订单。每张订单需要的物料要从原料仓取出来，依次经过切割、焊接、组装、喷涂等加工区，最后送到存放区。
+                                <b>难点在于</b>：订单分给哪台 AGV、每台按什么顺序执行，才能让所有订单尽快全部完成、又不超载、又不延误交货。
+                                这属于"组合优化"问题——可能的分配方案数量随订单数爆炸式增长，不可能穷举，所以要用智能算法去"搜"出一个足够好的方案。
+                            </div>
+                        </div>
+
+                        <div class="sched-help-section">
+                            <div class="sched-help-q">三种算法分别是什么？（通俗版）</div>
+                            <div class="sched-help-a">
+                                <b>贪心基线（Greedy）</b>：最简单的"走一步看一步"。每次挑当前能最快完成的 AGV 来接单。优点是算得快，缺点是只顾眼前、容易顾此失彼，作为"及格线"来参考。<br>
+                                <b>IGA 改进遗传算法</b>：模仿生物进化。先随机生成一堆方案（种群），让好的方案"交配繁殖"产生后代、偶尔"变异"，再"优胜劣汰"反复迭代很多代，逐步进化出更优方案——就像很多代之后留下最适应环境的物种。<br>
+                                <b>PSO 粒子群算法</b>：模仿鸟群觅食。把每个方案想象成一只鸟，每只鸟既记住自己飞过的最好位置，又参考邻居的最好位置，群体互相学习着朝更优的区域移动。
+                            </div>
+                        </div>
+
+                        <div class="sched-help-section">
+                            <div class="sched-help-q">结果卡片里的几个数字怎么看？</div>
+                            <div class="sched-help-a">
+                                <b>完工时间（makespan，秒）</b>：所有 AGV 中最晚收工的时间——越小越好，是核心效率指标。<br>
+                                <b>适应度（fitness）</b>：把多个目标综合成一个分数，越小代表方案越优，可直接横向对比三种算法高低。<br>
+                                <b>超时（tardiness）</b>：订单延误交货的加权惩罚，越小越准时。<br>
+                                <b>失衡（imbalance）</b>：各台 AGV 工作量分配得均不均匀，越小越均衡（避免有人累死有人闲着）。<br>
+                                <b>超限（violations）</b>：超过 AGV 载重上限的订单数，正常应为 0。<br>
+                                <span style="color:var(--cyber-neon-green)">绿色"提升 +X%"</span>：表示智能算法相对贪心基线提升了多少百分比。
+                            </div>
+                        </div>
+
+                        <div class="sched-help-section">
+                            <div class="sched-help-q">两种调度模式有什么区别？</div>
+                            <div class="sched-help-a">
+                                <b>一单到底（one_order）</b>：同一张订单的所有工序（取料->切割->焊接->...->存放）都由同一台AGV完成。编码简单，但AGV必须等上一道工序做完才能继续，灵活性较低。<br>
+                                <b>FJSP穿插（fjsp）</b>：任务级调度，同一台AGV送订单A到焊接站后不用干等焊接完成，可以转身去送订单B去切割站，等A焊接好了再回来送下一道工序。这样AGV的等待空闲被充分利用，整体完工时间更短。但搜索空间也急剧膨胀（从 M^K 增长到 M^N，N约为K的3~4倍），对算法要求更高。
+                            </div>
+                        </div>
+
+                        <div class="sched-help-section">
+                            <div class="sched-help-q">下面几块内容分别怎么看？</div>
+                            <div class="sched-help-a">
+                                <b>算法对比卡片</b>：三张卡片并排，一眼对比贪心/IGA/PSO的完工时间、超时、失衡等指标，绿色"提升 +X%"表示智能算法相对贪心基线的改善幅度。<br>
+                                <b>结果展示选择器</b>：卡片下方的下拉菜单。车间地图、甘特图、任务详情默认显示最优算法（IGA），你也可以手动切换查看贪心或PSO的结果。收敛曲线始终展示全部算法做对比，不受选择器影响。<br>
+                                <b>车间地图</b>：俯瞰整个车间的平面图。橙色圆点=原料仓（钢/铝/塑料），青色方块=加工区（切割/焊接/组装/喷涂），绿色菱形=存放区，黄色矩形=充电区（每台AGV有固定车位）。彩色线条是 AGV 的行驶路线——虚线=空载去取料，实线=载货去送达。点击上方的 AGV 按钮可以单独查看某台或某几台 AGV 的路线（可多选）。<br>
+                                <b>甘特图</b>：每台 AGV 一行，横条表示它何时在执行哪个任务。鼠标悬停横条可看到订单号、路线、时间等详情，一眼看出哪台最忙、哪台有空闲。<br>
+                                <b>收敛曲线</b>：横轴是迭代代数、纵轴是完工时间。曲线起点（第0代）是贪心基线值——因为贪心解在种群初始化时被作为种子注入，未进化前即为种群最优。曲线下降说明算法在不断找到更好的方案，曲线越早变平说明收敛越快。<br>
+                                <b>任务详情卡片</b>：每台AGV一个卡片，显示任务数、总耗时、负载、利用率（工作时长/总时长）和空闲时间。点击上方AGV按钮可筛选查看单台或多台（可多选）。卡片内逐条列出该AGV的任务明细：订单号、路线（取料点->卸料点）、产品、时间段和耗时。黄色背景的行是空车返回充电区的路段。
+                            </div>
+                        </div>
+
+                        <div class="sched-help-section">
+                            <div class="sched-help-q">我该怎么上手操作？</div>
+                            <div class="sched-help-a">
+                                ① 选<b>场景规模</b>（建议先用"小规模"看明白）；② 选<b>调度模式</b>（一单到底简单直观，FJSP穿插优化空间大）；③ 算法选<b>全部对比</b>（一次跑三种好比较）；④ 勾选<b>容量约束</b>和<b>优先级/交货期</b>让问题更真实；⑤ 点<b>运行优化</b>，等几秒出结果；⑥ 先看对比卡片比算法高低，用结果展示选择器切换查看不同算法的地图/甘特图/详情，最后看收敛曲线判断算法稳定性。
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="scheduler-controls">
                         <div class="control-group">
-                            <label>订单数量</label>
-                            <input type="number" id="sched-num-orders" value="30" min="5" max="200" step="5">
+                            <label>场景规模</label>
+                            <select id="sched-scale">
+                                <option value="small">小规模 (5订单 / 3AGV)</option>
+                                <option value="medium" selected>中规模 (20订单 / 5AGV)</option>
+                                <option value="large">大规模 (50订单 / 10AGV)</option>
+                                <option value="custom">自定义 ...</option>
+                            </select>
                         </div>
-                        <div class="control-group">
+                        <div class="control-group" id="sched-custom-group" style="display:none;">
+                            <label>订单数量</label>
+                            <input type="number" id="sched-custom-orders" value="30" min="3" max="200" step="1">
+                        </div>
+                        <div class="control-group" id="sched-custom-agv-group" style="display:none;">
                             <label>AGV数量</label>
-                            <input type="number" id="sched-num-agvs" value="5" min="2" max="10">
+                            <input type="number" id="sched-custom-agvs" value="5" min="2" max="20" step="1">
                         </div>
                         <div class="control-group">
                             <label>算法选择</label>
@@ -148,45 +311,114 @@
                                 <option value="both">全部对比 (推荐)</option>
                                 <option value="iga">IGA 改进遗传算法</option>
                                 <option value="pso">PSO 粒子群算法</option>
-                                <option value="greedy">贪心算法 (基线)</option>
+                                <option value="greedy">贪心基线</option>
                             </select>
                         </div>
-                        <button id="sched-run-btn" class="btn" style="background: #007bff;">▶ 运行优化</button>
+                        <div class="control-group">
+                            <label>调度模式</label>
+                            <select id="sched-mode">
+                                <option value="one_order" selected>一单到底（订单级）</option>
+                                <option value="fjsp">FJSP 柔性穿插（任务级）</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>订单构成</label>
+                            <select id="sched-order-mode">
+                                <option value="random" selected>系统随机</option>
+                                <option value="custom">自定义构成</option>
+                            </select>
+                        </div>
+                        <div class="control-group" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <input type="checkbox" id="sched-use-capacity" checked>
+                            <label for="sched-use-capacity" style="margin:0;font-size:13px;width:auto;">容量约束</label>
+                            <input type="checkbox" id="sched-use-priority" checked>
+                            <label for="sched-use-priority" style="margin:0;font-size:13px;width:auto;">优先级/交货期</label>
+                        </div>
+                        <button id="sched-run-btn" class="btn" style="margin:0;">运行优化</button>
                     </div>
-                    <div id="sched-status" style="margin-top:10px; color:#666;"></div>
+                    <!-- 自定义订单构成：订单总数=当前规模预设，仅分配每种产品的份数 -->
+                    <div id="sched-product-counts-group" style="display:none; margin-top:12px; padding:14px 16px; background:var(--cyber-bg-card); border:1px solid var(--cyber-border); border-radius:4px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+                            <div style="font-size:11px; color:var(--cyber-neon-cyan); font-family:var(--font-ui); letter-spacing:1px;">分配每种产品的订单份数（每份的下单数量/优先级/交货期仍随机）</div>
+                            <div style="font-family:var(--font-mono); font-size:12px; color:var(--cyber-text-secondary);">
+                                订单总数: <span id="sched-pc-target" style="color:var(--cyber-neon-cyan); font-weight:bold;">20</span> 份
+                                &nbsp;|&nbsp; 剩余: <span id="sched-pc-remaining" style="font-weight:bold;">20</span> 份
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:end;">
+                            <div class="control-group">
+                                <label>机箱外壳</label>
+                                <input type="number" id="sched-pc-机箱外壳" value="0" min="0" max="20" step="1">
+                            </div>
+                            <div class="control-group">
+                                <label>散热器</label>
+                                <input type="number" id="sched-pc-散热器" value="0" min="0" max="20" step="1">
+                            </div>
+                            <div class="control-group">
+                                <label>控制面板</label>
+                                <input type="number" id="sched-pc-控制面板" value="0" min="0" max="20" step="1">
+                            </div>
+                            <div class="control-group">
+                                <label>支架</label>
+                                <input type="number" id="sched-pc-支架" value="0" min="0" max="20" step="1">
+                            </div>
+                            <div class="control-group">
+                                <label>防护罩</label>
+                                <input type="number" id="sched-pc-防护罩" value="0" min="0" max="20" step="1">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="sched-status" style="margin-top:10px; color:var(--cyber-text-secondary); font-family:var(--font-mono); font-size:12px;"></div>
 
-                    <!-- 算法对比卡片 -->
                     <div id="sched-comparison" style="display:none; margin:15px 0;"></div>
 
-                    <!-- 车间地图 -->
+                    <div id="sched-algo-display-wrap" style="display:none; margin:10px 0; padding:10px 14px; background:var(--cyber-bg-card); border:1px solid var(--cyber-border); border-radius:4px; display:none; align-items:center; gap:12px; flex-wrap:wrap;">
+                        <label style="font-family:var(--font-display); font-size:12px; color:var(--cyber-neon-yellow); letter-spacing:1px; margin:0; text-transform:uppercase;">▼ 结果展示</label>
+                        <select id="sched-algo-display" style="padding:6px 12px; background:var(--cyber-bg-input); border:1px solid var(--cyber-border-light); color:var(--cyber-text-primary); font-family:var(--font-ui); font-size:13px; border-radius:2px; cursor:pointer; min-width:160px;">
+                            <option value="auto" selected>自动（最优算法）</option>
+                        </select>
+                        <span style="font:11px var(--font-mono); color:var(--cyber-text-dim);">（选择查看哪个算法的路线/甘特图/任务详情，收敛曲线始终对比全部）</span>
+                    </div>
+
                     <div id="sched-map-section" style="display:none;">
-                        <h4 style="margin-top:15px;">📍 车间调度地图</h4>
+                        <h4 style="margin-top:15px; font-family:var(--font-display); font-size:12px; color:var(--cyber-neon-cyan); letter-spacing:2px;">车间地图 <span id="sched-map-algo-tag" style="font-size:10px; color:var(--cyber-neon-yellow); margin-left:8px; padding:1px 6px; border:1px solid var(--cyber-neon-yellow); border-radius:2px;"></span></h4>
+                        <div class="sched-section-caption">俯瞰车间平面图：站点位置 + AGV行驶路线（虚线=空载取料，实线=载货送达）</div>
+                        <div id="sched-map-station-legend" style="display:flex;gap:14px;margin:8px 0 4px;font:11px var(--font-mono);color:var(--cyber-text-dim);flex-wrap:wrap;align-items:center;">
+                            <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:50%;background:#ff9f43;display:inline-block;"></span>原料仓</span>
+                            <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:#00f0ff;display:inline-block;"></span>加工区</span>
+                            <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:#05d9a6;display:inline-block;transform:rotate(45deg);"></span>存放区</span>
+                            <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:50%;background:#f1c40f;display:inline-block;"></span>充电区</span>
+                            <span style="color:var(--cyber-text-dim);margin-left:8px;">|</span>
+                            <span style="display:flex;align-items:center;gap:4px;"><span style="width:16px;border-top:2px dashed var(--cyber-text-dim);display:inline-block;"></span>空载</span>
+                            <span style="display:flex;align-items:center;gap:4px;"><span style="width:16px;border-top:2px solid var(--cyber-text-dim);display:inline-block;"></span>载货</span>
+                        </div>
                         <div class="sched-map-legend" id="sched-map-legend"></div>
-                        <canvas id="schedMapCanvas" width="600" height="400"
-                            style="border:2px solid #333; margin-top:10px; background:#f0f0f0;">
+                        <canvas id="schedMapCanvas" width="1000" height="650"
+                            style="border:1px solid var(--cyber-border); margin-top:10px; background:var(--cyber-bg-deep); border-radius:2px; width:100%; height:auto;">
                         </canvas>
                     </div>
 
-                    <!-- 甘特图 -->
                     <div id="sched-gantt-section" style="display:none;">
-                        <h4 style="margin-top:15px;">📊 调度甘特图 (最佳方案)</h4>
+                        <h4 style="margin-top:15px; font-family:var(--font-display); font-size:12px; color:var(--cyber-neon-cyan); letter-spacing:2px;">甘特图 <span id="sched-gantt-algo-tag" style="font-size:10px; color:var(--cyber-neon-yellow); margin-left:8px; padding:1px 6px; border:1px solid var(--cyber-neon-yellow); border-radius:2px;"></span></h4>
+                        <div class="sched-section-caption">每台AGV一行，横条=任务时间段，一眼看出谁忙谁闲、任务如何穿插</div>
                         <div style="position:relative; height:350px;">
                             <canvas id="schedGanttChart"></canvas>
                         </div>
                     </div>
 
-                    <!-- 收敛曲线 -->
                     <div id="sched-convergence-section" style="display:none;">
-                        <h4 style="margin-top:15px;">📈 算法收敛曲线对比</h4>
+                        <h4 style="margin-top:15px; font-family:var(--font-display); font-size:12px; color:var(--cyber-neon-cyan); letter-spacing:2px;">收敛曲线</h4>
+                        <div class="sched-section-caption">算法逐代优化的过程：曲线下降=方案变好，变平=收敛稳定，越快变平越好</div>
                         <div style="position:relative; height:280px;">
                             <canvas id="schedConvergenceChart"></canvas>
                         </div>
                     </div>
 
-                    <!-- 详细数据表 -->
                     <div id="sched-table-section" style="display:none;">
-                        <h4 style="margin-top:15px;">📋 AGV任务分配明细</h4>
-                        <div id="sched-detail-table" style="overflow-x:auto;"></div>
+                        <h4 style="margin-top:15px; font-family:var(--font-display); font-size:12px; color:var(--cyber-neon-cyan); letter-spacing:2px;">AGV 任务详情 <span id="sched-table-algo-tag" style="font-size:10px; color:var(--cyber-neon-yellow); margin-left:8px; padding:1px 6px; border:1px solid var(--cyber-neon-yellow); border-radius:2px;"></span></h4>
+                        <div class="sched-section-caption">每台AGV分到的订单数、总耗时、累计负载与逐条任务明细</div>
+                        <div id="sched-detail-filter" style="margin:10px 0;"></div>
+                        <div id="sched-detail-table"></div>
                     </div>
                 </div>
 
@@ -194,56 +426,209 @@
         </div>
     </div>
 
-    <!-- ==================== AI 助手悬浮气泡 ==================== -->
     <div id="ai-chat-bubble" title="AI助手">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        </svg>
+        <div class="cyber-pet" id="cyber-pet">
+            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="pet-body-grad" cx="50%" cy="35%" r="55%">
+                        <stop offset="0%" stop-color="#3a2a1a"/>
+                        <stop offset="50%" stop-color="#2a1c10"/>
+                        <stop offset="100%" stop-color="#1a1008"/>
+                    </radialGradient>
+                    <radialGradient id="pet-face-grad" cx="50%" cy="40%" r="50%">
+                        <stop offset="0%" stop-color="#f5d6a8"/>
+                        <stop offset="60%" stop-color="#d4a56a"/>
+                        <stop offset="100%" stop-color="#b8864a"/>
+                    </radialGradient>
+                    <radialGradient id="pet-eye-grad" cx="40%" cy="35%" r="50%">
+                        <stop offset="0%" stop-color="#ff9f43"/>
+                        <stop offset="60%" stop-color="#ee7a20"/>
+                        <stop offset="100%" stop-color="#c45e10"/>
+                    </radialGradient>
+                    <radialGradient id="pet-cheek-grad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ff6b6b" stop-opacity="0.4"/>
+                        <stop offset="100%" stop-color="#ff6b6b" stop-opacity="0"/>
+                    </radialGradient>
+                    <filter id="pet-glow">
+                        <feGaussianBlur stdDeviation="2" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                <g class="pet-body-group">
+                    <!-- Shadow -->
+                    <ellipse cx="40" cy="62" rx="18" ry="6" fill="#0d0d1a" opacity="0.3"/>
+                    <!-- Main bun body -->
+                    <ellipse cx="40" cy="44" rx="24" ry="22" fill="url(#pet-face-grad)" stroke="#ff9f43" stroke-width="0.6" opacity="0.95"/>
+                    <!-- Bun fold lines at top -->
+                    <path d="M 28 26 Q 34 22 40 24" stroke="#c4884a" stroke-width="0.8" fill="none" opacity="0.5"/>
+                    <path d="M 40 24 Q 46 22 52 26" stroke="#c4884a" stroke-width="0.8" fill="none" opacity="0.5"/>
+                    <path d="M 32 24 Q 36 20 40 22" stroke="#c4884a" stroke-width="0.6" fill="none" opacity="0.35"/>
+                    <path d="M 40 22 Q 44 20 48 24" stroke="#c4884a" stroke-width="0.6" fill="none" opacity="0.35"/>
+                    <!-- Top knot / bun tip glow -->
+                    <circle class="pet-antenna-glow" cx="40" cy="22" r="3.5" fill="#ff9f43" filter="url(#pet-glow)"/>
+                    <!-- Outer glow ring -->
+                    <ellipse cx="40" cy="44" rx="24" ry="22" fill="none" stroke="#ff9f43" stroke-width="0.3" opacity="0.3" stroke-dasharray="2 3"/>
+                    <!-- Eyes -->
+                    <ellipse class="pet-eye-left" cx="33" cy="40" rx="4.5" ry="5" fill="url(#pet-eye-grad)" filter="url(#pet-glow)"/>
+                    <ellipse cx="31.8" cy="38.5" rx="1.5" ry="1.8" fill="#ffffff" opacity="0.85"/>
+                    <ellipse class="pet-eye-right" cx="47" cy="40" rx="4.5" ry="5" fill="url(#pet-eye-grad)" filter="url(#pet-glow)"/>
+                    <ellipse cx="45.8" cy="38.5" rx="1.5" ry="1.8" fill="#ffffff" opacity="0.85"/>
+                    <!-- Mouth - cute smile -->
+                    <path class="pet-mouth" d="M 36 50 Q 40 54 44 50" stroke="#ff9f43" stroke-width="1" fill="none" opacity="0.7"/>
+                    <!-- Cheeks -->
+                    <ellipse cx="27" cy="46" rx="5" ry="3" fill="url(#pet-cheek-grad)"/>
+                    <ellipse cx="53" cy="46" rx="5" ry="3" fill="url(#pet-cheek-grad)"/>
+                    <!-- Whisker-like decorative lines -->
+                    <line x1="17" y1="44" x2="23" y2="42" stroke="#ff9f43" stroke-width="0.4" opacity="0.3"/>
+                    <line x1="57" y1="42" x2="63" y2="44" stroke="#ff9f43" stroke-width="0.4" opacity="0.3"/>
+                </g>
+                <g class="pet-particles">
+                    <circle class="pet-particle" cx="24" cy="32" r="1.2" fill="#ff9f43" opacity="0"/>
+                    <circle class="pet-particle" cx="56" cy="30" r="1" fill="#ff6b6b" opacity="0"/>
+                    <circle class="pet-particle" cx="40" cy="24" r="0.8" fill="#f7e018" opacity="0"/>
+                </g>
+            </svg>
+            <div class="pet-ring"></div>
+            <div class="pet-status-indicator" id="pet-status-indicator"></div>
+        </div>
+    </div>
+
+    <div class="pet-tooltip" id="pet-tooltip">// AI 助手在线</div>
+    <div id="ai-welcome-bubble" class="ai-welcome-bubble-hidden">
+        <div class="ai-welcome-content">
+            <span id="ai-welcome-text"></span>
+        </div>
+        <div class="ai-welcome-arrow"></div>
     </div>
 
     <div id="ai-chat-window" class="ai-chat-hidden">
+        <div class="ai-chat-resize-handle" id="ai-chat-resize-handle" title="拖拽缩放"></div>
         <div id="ai-chat-header">
-            <span>🤖 AI 助手</span>
-            <button id="ai-chat-close" title="关闭">&times;</button>
+            <span class="header-title">
+                <svg class="header-pet-mini" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="mini-face-grad" cx="50%" cy="40%" r="50%">
+                            <stop offset="0%" stop-color="#f5d6a8"/>
+                            <stop offset="100%" stop-color="#b8864a"/>
+                        </radialGradient>
+                        <radialGradient id="mini-eye-grad" cx="40%" cy="35%" r="50%">
+                            <stop offset="0%" stop-color="#ff9f43"/>
+                            <stop offset="100%" stop-color="#c45e10"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="40" cy="44" rx="24" ry="22" fill="url(#mini-face-grad)" stroke="#ff9f43" stroke-width="0.6"/>
+                    <circle cx="40" cy="22" r="3.5" fill="#ff9f43"/>
+                    <ellipse cx="33" cy="40" rx="4.5" ry="5" fill="url(#mini-eye-grad)"/>
+                    <ellipse cx="31.8" cy="38.5" rx="1.5" ry="1.8" fill="#ffffff" opacity="0.85"/>
+                    <ellipse cx="47" cy="40" rx="4.5" ry="5" fill="url(#mini-eye-grad)"/>
+                    <ellipse cx="45.8" cy="38.5" rx="1.5" ry="1.8" fill="#ffffff" opacity="0.85"/>
+                    <path d="M 36 50 Q 40 54 44 50" stroke="#ff9f43" stroke-width="1" fill="none" opacity="0.7"/>
+                </svg>
+                AI 助手
+            </span>
+            <div class="ai-header-controls">
+                <label class="tts-toggle" title="自动朗读AI回复">
+                    <input type="checkbox" id="tts-auto-toggle">
+                    <span class="tts-toggle-slider"></span>
+                    <svg class="tts-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </label>
+                <select id="tts-provider-select" class="tts-provider-select" title="切换语音引擎">
+                    <option value="volc">豆包</option>
+                    <option value="mimo">MiMo</option>
+                </select>
+                <button id="ai-chat-fullscreen" title="全屏切换" style="background:none;border:none;color:var(--cyber-neon-cyan);cursor:pointer;font-size:14px;padding:2px 6px;opacity:0.7;">⤢</button>
+                <button id="ai-chat-close" title="关闭">&times;</button>
+            </div>
         </div>
         <div id="ai-chat-messages">
             <div class="ai-msg ai-msg-bot">
-                <div class="ai-msg-content">你好！我是AGV物流管理系统的AI助手。你可以用自然语言和我交流，比如：
-                    <br>• "帮我下一个订单"
-                    <br>• "有哪些物品可以选？"
-                    <br>• "查看我的订单"
-                    <br>• "取消订单3"
+                <svg class="ai-msg-avatar" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="ava-face-grad" cx="50%" cy="40%" r="50%">
+                            <stop offset="0%" stop-color="#f5d6a8"/>
+                            <stop offset="100%" stop-color="#b8864a"/>
+                        </radialGradient>
+                        <radialGradient id="ava-eye-grad" cx="40%" cy="35%" r="50%">
+                            <stop offset="0%" stop-color="#ff9f43"/>
+                            <stop offset="100%" stop-color="#c45e10"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="40" cy="44" rx="24" ry="22" fill="url(#ava-face-grad)" stroke="#ff9f43" stroke-width="0.6"/>
+                    <circle cx="40" cy="22" r="3.5" fill="#ff9f43"/>
+                    <ellipse cx="33" cy="40" rx="4.5" ry="5" fill="url(#ava-eye-grad)"/>
+                    <ellipse cx="31.8" cy="38.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.85"/>
+                    <ellipse cx="47" cy="40" rx="4.5" ry="5" fill="url(#ava-eye-grad)"/>
+                    <ellipse cx="45.8" cy="38.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.85"/>
+                    <path d="M 36 50 Q 40 54 44 50" stroke="#ff9f43" stroke-width="1" fill="none" opacity="0.7"/>
+                </svg>
+                <div class="ai-msg-content">你好！我是豆包，AGV物流管理系统的AI助手。你可以用自然语言和我交流，比如：
+                    <br>// "帮我下一个订单"
+                    <br>// "有哪些物品可以选？"
+                    <br>// "查看我的订单"
+                    <br>// "取消订单3"
                 </div>
             </div>
         </div>
         <div id="ai-chat-input-area">
-            <input type="text" id="ai-chat-input" placeholder="输入消息..." autocomplete="off">
+            <div id="mimo-style-row" class="mimo-style-row" style="display:none;">
+                <div class="mimo-style-top">
+                    <div class="mimo-voice-dropdown" id="mimo-voice-dropdown" title="选择音色">
+                        <div class="mimo-voice-trigger" id="mimo-voice-trigger">冰糖 ▾</div>
+                        <div class="mimo-voice-panel" id="mimo-voice-panel" style="display:none;">
+                            <div class="mimo-voice-group-label">女声</div>
+                            <div class="mimo-voice-option" data-value="冰糖">冰糖</div>
+                            <div class="mimo-voice-option" data-value="茉莉">茉莉</div>
+                            <div class="mimo-voice-option" data-value="Mia">Mia</div>
+                            <div class="mimo-voice-option" data-value="Chloe">Chloe</div>
+                            <div class="mimo-voice-group-label">男声</div>
+                            <div class="mimo-voice-option" data-value="苏打">苏打</div>
+                            <div class="mimo-voice-option" data-value="白桦">白桦</div>
+                            <div class="mimo-voice-option" data-value="Milo">Milo</div>
+                            <div class="mimo-voice-option" data-value="Dean">Dean</div>
+                            <div class="mimo-voice-group-label">自定义</div>
+                            <div class="mimo-voice-option mimo-voice-clone" data-value="__clone__">🎤 自定义复刻</div>
+                        </div>
+                    </div>
+                    <div class="mimo-clone-area" id="mimo-clone-area" style="display:none;">
+                        <label class="mimo-clone-upload-btn">
+                            选择音频
+                            <input type="file" id="mimo-clone-file" accept="audio/mp3,audio/wav,audio/mpeg">
+                        </label>
+                        <span class="mimo-clone-status" id="mimo-clone-status"></span>
+                        <button class="mimo-clone-clear" id="mimo-clone-clear" title="清除复刻音色" style="display:none;">✕</button>
+                    </div>
+                    <span class="mimo-hint">风格控制（可选）</span>
+                    <span class="mimo-help" title="支持三种方式：&#10;1. 音频标签：(唐三)、(高冷)、(东北话)、(粤语)&#10;2. 自然语言：用沉稳坚定的青年男性嗓音朗读&#10;3. 导演模式：粘贴角色+场景+指导的长文本">?</span>
+                </div>
+                <textarea id="mimo-style-input" class="mimo-style-input" rows="2" placeholder="如 (唐三)、(高冷) 或 用温柔的语气朗读" autocomplete="off"></textarea>
+            </div>
+            <input type="text" id="ai-chat-input" placeholder="输入指令..." autocomplete="off">
+            <button id="ai-voice-btn" class="ai-voice-btn" title="按住说话">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="currentColor" fill-opacity="0.35"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
             <button id="ai-chat-send">发送</button>
         </div>
     </div>
-    
+
     <script>
-        // ======================= 基础与鉴权逻辑 =======================
         const token = localStorage.getItem('token');
         if (!token) {
             window.location.href = 'login.html';
         }
-        
-        // 声明预测图表全局实例，防止重复创建
+
         let forecastChartInstance = null;
-        
-        // 🌟 页面切换功能 (已修改)
+
         function switchPage(pageId) {
-            // 隐藏所有页面
             document.querySelectorAll('.page').forEach(page => {
                 page.style.display = 'none';
             });
-            // 显示目标页面
             const targetPage = document.getElementById(pageId);
             if (targetPage) {
                 targetPage.style.display = 'block';
             }
-            // 更新导航状态
             document.querySelectorAll('.nav-link').forEach(link => {
                 link.classList.remove('active');
                 if (link.dataset.page === pageId) {
@@ -251,13 +636,19 @@
                 }
             });
 
-            // 🌟 如果切换到了“订单列表”页面，则加载订单及预测数据
+            if (pageId === 'robot-control') {
+                const frame = document.getElementById('robot-frame');
+                if (frame && !frame.src) {
+                    frame.src = 'robot_viewer.html';
+                }
+            }
+
             if (pageId === 'order-list') {
                 loadOrders();
-                loadOrderForecast(); 
+                loadOrderForecast();
             }
         }
-        
+
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -265,15 +656,13 @@
                 switchPage(pageId);
             });
         });
-        
+
         document.getElementById('logout-btn').addEventListener('click', (e) => {
             e.preventDefault();
             localStorage.removeItem('token');
             window.location.href = 'login.html';
         });
-        
-        // ======================= 数据交互逻辑 =======================
-        
+
         async function getUserInfo() {
             try {
                 const response = await fetch('http://localhost:8000/api/users/me', {
@@ -281,10 +670,18 @@
                 });
                 if (response.ok) {
                     const user = await response.json();
+                    const roleBadge = user.is_admin
+                        ? '<span class="cyber-badge-admin">管理员</span>'
+                        : '<span class="cyber-badge-user">普通用户</span>';
                     document.getElementById('user-info').innerHTML = `
-                        <p><strong>用户名:</strong> ${user.username}</p>
-                        <p><strong>邮箱:</strong> ${user.email}</p>
-                        <p><strong>角色:</strong> ${user.is_admin ? '管理员' : '普通用户'}</p>
+                        <div class="user-name-row">
+                            <p class="user-name-trigger"><strong>用户名:</strong> ${user.username}</p>
+                            <button class="btn-edit-profile" onclick="switchPage('profile-update')">修改信息</button>
+                        </div>
+                        <div class="user-detail-dropdown">
+                            <p><strong>邮箱:</strong> ${user.email}</p>
+                            <p><strong>角色:</strong> ${roleBadge} ${user.is_admin ? '管理员' : '普通用户'}</p>
+                        </div>
                     `;
                     document.getElementById('update-username').value = user.username;
                     document.getElementById('update-email').value = user.email;
@@ -296,7 +693,7 @@
                 console.error('获取用户信息失败:', error);
             }
         }
-        
+
         document.getElementById('update-profile-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const username = document.getElementById('update-username').value;
@@ -304,10 +701,10 @@
             const password = document.getElementById('update-password').value;
             const errorElement = document.getElementById('profile-error');
             const successElement = document.getElementById('profile-success');
-            
+
             errorElement.textContent = '';
             successElement.textContent = '';
-            
+
             try {
                 const response = await fetch('http://localhost:8000/api/users/me', {
                     method: 'PUT',
@@ -321,14 +718,22 @@
                         password: password ? password : undefined
                     })
                 });
-                
+
                 if (response.ok) {
                     const updatedUser = await response.json();
                     successElement.textContent = '个人信息修改成功';
+                    const roleBadge = updatedUser.is_admin
+                        ? '<span class="cyber-badge-admin">管理员</span>'
+                        : '<span class="cyber-badge-user">普通用户</span>';
                     document.getElementById('user-info').innerHTML = `
-                        <p><strong>用户名:</strong> ${updatedUser.username}</p>
-                        <p><strong>邮箱:</strong> ${updatedUser.email}</p>
-                        <p><strong>角色:</strong> ${updatedUser.is_admin ? '管理员' : '普通用户'}</p>
+                        <div class="user-name-row">
+                            <p class="user-name-trigger"><strong>用户名:</strong> ${updatedUser.username}</p>
+                            <button class="btn-edit-profile" onclick="switchPage('profile-update')">修改信息</button>
+                        </div>
+                        <div class="user-detail-dropdown">
+                            <p><strong>邮箱:</strong> ${updatedUser.email}</p>
+                            <p><strong>角色:</strong> ${roleBadge} ${updatedUser.is_admin ? '管理员' : '普通用户'}</p>
+                        </div>
                     `;
                     document.getElementById('update-password').value = '';
                 } else {
@@ -339,12 +744,11 @@
                 errorElement.textContent = '网络错误，请稍后重试';
             }
         });
-        
-        let productsCache = [];  // 缓存成品数据用于显示BOM/工艺
+
+        let productsCache = [];
 
         async function loadOptions() {
             try {
-                // 加载成品列表
                 const productsResponse = await fetch('http://localhost:8000/api/products');
                 if (productsResponse.ok) {
                     const products = await productsResponse.json();
@@ -356,7 +760,6 @@
                     });
                 }
 
-                // 加载存放区列表
                 const storageResponse = await fetch('http://localhost:8000/api/storage-areas');
                 if (storageResponse.ok) {
                     const storageAreas = await storageResponse.json();
@@ -371,7 +774,6 @@
             }
         }
 
-        // 选择成品时显示BOM和工艺路线
         document.getElementById('product').addEventListener('change', function() {
             const productId = parseInt(this.value);
             const infoDiv = document.getElementById('product-info');
@@ -386,21 +788,21 @@
             const product = productsCache.find(p => p.id === productId);
             if (!product) return;
 
-            let bomHtml = '<strong>📦 所需原材料:</strong> ';
+            let bomHtml = '<span class="cyber-icon cyber-icon-mat">MAT</span> <strong>所需原材料:</strong> ';
             if (product.materials && product.materials.length > 0) {
                 bomHtml += product.materials.map(m =>
-                    m.material_name + ' ×' + m.quantity + m.unit
+                    m.material_name + ' x' + m.quantity + m.unit
                 ).join(', ');
             } else {
                 bomHtml += '无';
             }
 
-            let routingHtml = '<strong>🔧 工艺路线:</strong> ';
+            let routingHtml = '<span class="cyber-icon cyber-icon-proc">PRC</span> <strong>工艺路线:</strong> ';
             if (product.processes && product.processes.length > 0) {
                 routingHtml += product.processes
                     .sort((a, b) => a.step_order - b.step_order)
                     .map(p => '第' + p.step_order + '步: ' + p.processing_area_name + '(' + p.process_type + ')')
-                    .join(' → ');
+                    .join(' &rarr; ');
             } else {
                 routingHtml += '无';
             }
@@ -409,7 +811,7 @@
             routingDiv.innerHTML = routingHtml;
             infoDiv.style.display = 'block';
         });
-        
+
         async function loadOrders() {
             try {
                 const response = await fetch('http://localhost:8000/api/orders', {
@@ -420,11 +822,10 @@
                     const ordersContainer = document.getElementById('orders-container');
 
                     if (orders.length === 0) {
-                        ordersContainer.innerHTML = '<p>暂无订单</p>';
+                        ordersContainer.innerHTML = '<p style="color:var(--cyber-text-dim); font-family:var(--font-mono);">// 暂无订单数据</p>';
                         return;
                     }
 
-                    // 获取当前用户是否为管理员
                     const userResp = await fetch('http://localhost:8000/api/users/me', {
                         headers: { 'Authorization': `Bearer ${token}` }
                     });
@@ -440,16 +841,17 @@
                         const statusClass = 'status-' + order.status;
                         const currentStepName = processes.find(p => p.step_order === order.current_step);
 
-                        html += `<div class="order-card" style="border:1px solid #ddd; border-radius:8px; padding:16px; margin-bottom:12px; background:#fff;">`;
+                        html += `<div class="order-card">`;
+
                         html += `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">`;
                         html += `<div>`;
-                        html += `<strong style="font-size:16px;">#${order.id} ${product.name || '未知成品'}</strong>`;
-                        html += ` <span style="color:#666;">×${order.quantity}</span>`;
-                        html += ` <span class="${statusClass}" style="padding:2px 8px; border-radius:3px; font-size:12px;">${getStatusText(order.status)}</span>`;
+                        html += `<strong style="font-size:15px; color:var(--cyber-text-primary);">#${order.id} ${product.name || '未知成品'}</strong>`;
+                        html += ` <span style="color:var(--cyber-text-secondary);">x${order.quantity}</span>`;
+                        html += ` <span class="${statusClass}" style="padding:2px 8px; border-radius:2px; font-size:11px; font-family:var(--font-mono);">${getStatusText(order.status)}</span>`;
                         html += `</div>`;
                         html += `<div style="display:flex; gap:8px; align-items:center;">`;
                         if (isAdmin) {
-                            html += `<select onchange="changeOrderStatus(${order.id}, this.value)" style="padding:4px 8px; font-size:12px;">
+                            html += `<select onchange="changeOrderStatus(${order.id}, this.value)" style="padding:4px 8px; font-size:12px; background:var(--cyber-bg-input); color:var(--cyber-text-primary); border:1px solid var(--cyber-border); border-radius:2px; font-family:var(--font-ui);">
                                 <option value="">变更状态</option>
                                 <option value="pending">待处理</option>
                                 <option value="processing">处理中</option>
@@ -457,41 +859,52 @@
                                 <option value="cancelled">已取消</option>
                             </select>`;
                             if (order.status === 'processing' && order.current_step < totalSteps) {
-                                html += `<button class="btn btn-sm" onclick="advanceStep(${order.id})" style="padding:4px 10px; font-size:12px; background:#27ae60;">推进工序</button>`;
+                                html += `<button class="btn btn-sm btn-success" onclick="advanceStep(${order.id})" style="padding:4px 10px; font-size:12px;">推进工序</button>`;
                             }
                             if (order.status === 'processing' && order.current_step >= totalSteps) {
-                                html += `<button class="btn btn-sm" onclick="completeOrder(${order.id})" style="padding:4px 10px; font-size:12px; background:#27ae60;">完成订单</button>`;
+                                html += `<button class="btn btn-sm btn-success" onclick="completeOrder(${order.id})" style="padding:4px 10px; font-size:12px;">完成订单</button>`;
                             }
                             html += `<button class="btn btn-sm btn-danger" onclick="deleteOrder(${order.id})" style="padding:4px 10px; font-size:12px;">删除</button>`;
                         }
                         html += `</div></div>`;
 
-                        // 进度条
-                        html += `<div style="margin-top:10px;">`;
-                        html += `<div style="font-size:12px; color:#666; margin-bottom:3px;">工序进度: ${order.current_step}/${totalSteps}`;
-                        if (currentStepName) {
-                            html += ` — 当前: ${currentStepName.processing_area_name}(${currentStepName.process_type})`;
+                        html += `<div style="display:flex; align-items:center; gap:8px; margin-top:8px; padding:6px 10px; background:rgba(0,240,255,0.03); border:1px solid var(--cyber-border); border-radius:2px;">`;
+                        html += `<span class="cyber-icon cyber-icon-user">USR</span>`;
+                        if (order.user) {
+                            const userRoleBadge = order.user.is_admin
+                                ? '<span class="cyber-badge-admin">管理员</span>'
+                                : '<span class="cyber-badge-user">普通用户</span>';
+                            html += `<span style="color:var(--cyber-text-primary); font-size:13px;">${order.user.username || '未知'}</span>`;
+                            html += ` ${userRoleBadge}`;
+                        } else {
+                            html += `<span style="color:var(--cyber-text-dim); font-size:13px;">未知用户</span>`;
                         }
                         html += `</div>`;
-                        html += `<div style="background:#eee; border-radius:4px; height:6px; overflow:hidden;">`;
+
+                        html += `<div style="margin-top:10px;">`;
+                        html += `<div style="font-size:12px; color:var(--cyber-text-secondary); margin-bottom:3px; font-family:var(--font-mono);">工序进度: ${order.current_step}/${totalSteps}`;
+                        if (currentStepName) {
+                            html += ` &mdash; 当前: ${currentStepName.processing_area_name}(${currentStepName.process_type})`;
+                        }
+                        html += `</div>`;
+                        html += `<div class="cyber-progress">`;
                         const pct = totalSteps > 0 ? Math.round(order.current_step / totalSteps * 100) : 0;
-                        html += `<div style="background:#3498db; height:100%; width:${pct}%;"></div>`;
+                        html += `<div class="cyber-progress-bar" style="width:${pct}%;"></div>`;
                         html += `</div></div>`;
 
-                        // BOM + 工艺路线
-                        html += `<div style="margin-top:8px; font-size:12px; color:#555; display:flex; gap:20px; flex-wrap:wrap;">`;
-                        html += `<span>📦 原材料: `;
+                        html += `<div style="margin-top:8px; font-size:12px; color:var(--cyber-text-secondary); display:flex; gap:20px; flex-wrap:wrap;">`;
+                        html += `<span><span class="cyber-icon cyber-icon-mat">MAT</span> 原材料: `;
                         if (materials.length > 0) {
-                            html += materials.map(m => m.material_name + '×' + (m.quantity * order.quantity) + m.unit).join(', ');
+                            html += materials.map(m => m.material_name + 'x' + (m.quantity * order.quantity) + m.unit).join(', ');
                         } else { html += '无'; }
                         html += `</span>`;
-                        html += `<span>🔧 工艺: `;
+                        html += `<span><span class="cyber-icon cyber-icon-proc">PRC</span> 工艺: `;
                         if (processes.length > 0) {
-                            html += processes.map(p => '第' + p.step_order + '步:' + p.processing_area_name).join(' → ');
+                            html += processes.map(p => '第' + p.step_order + '步:' + p.processing_area_name).join(' &rarr; ');
                         } else { html += '无'; }
                         html += `</span>`;
-                        html += `<span>📬 存放区: ${order.storage_area ? order.storage_area.name : '-'}</span>`;
-                        html += `<span>🕐 ${new Date(order.created_at).toLocaleString()}</span>`;
+                        html += `<span><span class="cyber-icon cyber-icon-loc">LOC</span> 存放区: ${order.storage_area ? order.storage_area.name : '-'}</span>`;
+                        html += `<span><span class="cyber-icon cyber-icon-time">TIM</span> ${new Date(order.created_at).toLocaleString()}</span>`;
                         html += `</div></div>`;
                     });
 
@@ -502,33 +915,28 @@
             }
         }
 
-        // 🌟 新增：专门请求并渲染图表的函数
         async function loadOrderForecast() {
             try {
                 const response = await fetch('http://localhost:8000/api/orders/forecast', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 if (!response.ok) return;
-                
+
                 const data = await response.json();
-                
-                // 兼容处理：获取历史和预测数据
+
                 const historyData = data.history || [];
-                // 如果你的接口支持了 forecast_results.linear 就取它，否则用默认的 data.forecast
-                const forecastData = data.forecast || (data.forecast_results ? data.forecast_results.linear : []); 
+                const forecastData = data.forecast || (data.forecast_results ? data.forecast_results.linear : []);
 
                 const ctx = document.getElementById('orderForecastChart');
                 if (!ctx) return;
 
-                // 销毁旧图表防止重叠
                 if (forecastChartInstance) {
                     forecastChartInstance.destroy();
                 }
 
                 const totalDays = historyData.length + forecastData.length;
                 const labels = Array.from({length: totalDays}, (_, i) => `Day ${i+1}`);
-                
-                // 为了让图表连续不断开，给预测数据前面补 null，最后一个 null 用历史数据的最后一个点代替
+
                 const paddedForecast = Array(historyData.length > 0 ? historyData.length - 1 : 0).fill(null);
                 if (historyData.length > 0) {
                     paddedForecast.push(historyData[historyData.length - 1]);
@@ -543,8 +951,8 @@
                             {
                                 label: '历史订单量',
                                 data: historyData,
-                                borderColor: 'rgba(0, 123, 255, 1)',
-                                backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                                borderColor: 'rgba(0, 240, 255, 1)',
+                                backgroundColor: 'rgba(0, 240, 255, 0.1)',
                                 borderWidth: 2,
                                 fill: true,
                                 tension: 0.2
@@ -552,7 +960,7 @@
                             {
                                 label: '预测订单量',
                                 data: paddedForecast,
-                                borderColor: 'rgba(220, 53, 69, 1)',
+                                borderColor: 'rgba(255, 42, 109, 1)',
                                 borderDash: [5, 5],
                                 borderWidth: 2,
                                 fill: false,
@@ -563,10 +971,30 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: '#6a7a9b',
+                                    font: { family: "'Rajdhani','Microsoft YaHei',sans-serif" }
+                                }
+                            }
+                        },
                         scales: {
                             y: {
                                 beginAtZero: true,
-                                ticks: { stepSize: 1 } // 以整数间隔显示
+                                ticks: {
+                                    stepSize: 1,
+                                    color: '#6a7a9b',
+                                    font: { family: "'Share Tech Mono','Consolas',monospace" }
+                                },
+                                grid: { color: 'rgba(26,26,62,0.5)' }
+                            },
+                            x: {
+                                ticks: {
+                                    color: '#6a7a9b',
+                                    font: { family: "'Share Tech Mono','Consolas',monospace" }
+                                },
+                                grid: { color: 'rgba(26,26,62,0.5)' }
                             }
                         }
                     }
@@ -575,7 +1003,7 @@
                 console.error('加载预测数据失败:', error);
             }
         }
-        
+
         function getStatusText(status) {
             const statusMap = {
                 'pending': '待处理',
@@ -585,7 +1013,7 @@
             };
             return statusMap[status] || status;
         }
-        
+
         document.getElementById('create-order-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const productId = document.getElementById('product').value;
@@ -612,7 +1040,7 @@
                 });
 
                 if (response.ok) {
-                    successElement.textContent = '订单创建成功！';
+                    successElement.textContent = '订单创建成功';
                     document.getElementById('create-order-form').reset();
                     document.getElementById('product-info').style.display = 'none';
                 } else {
@@ -623,7 +1051,7 @@
                 errorElement.textContent = '网络错误，请稍后重试';
             }
         });
-        
+
         async function deleteOrder(orderId) {
             if (confirm('确定要删除这个订单吗？')) {
                 try {
@@ -698,130 +1126,737 @@
                 alert('网络错误');
             }
         }
-        
+
         async function init() {
             await getUserInfo();
             await loadOptions();
         }
-        
+
         init();
 
-        // ======================= AGV WebSocket 与画图逻辑 =======================
         const canvas = document.getElementById('agvMap');
         const ctx = canvas ? canvas.getContext('2d') : null;
-        
+
         const speedDisplay = document.getElementById('speedDisplay');
         const batteryDisplay = document.getElementById('batteryDisplay');
         const stateDisplay = document.getElementById('stateDisplay');
 
         let trajectoryHistory = [];
-        const MAX_POINTS = 50; 
+        const MAX_POINTS = 50;
 
+        // ==================== 地图缩放与拖拽 ====================
+        const MAP_W = 1824, MAP_H = 1280;
+        const mapImage = new Image();
+
+        let viewScale = 1;
+        let viewOffsetX = 0;
+        let viewOffsetY = 0;
+        let latestAgvData = null;
+
+        // 平移状态
+        let isPanning = false;
+        let panStartX = 0, panStartY = 0;
+        let panStartOffsetX = 0, panStartOffsetY = 0;
+
+        // 初始化视图: 地图居中适配 canvas
+        if (canvas && ctx) {
+            const fitScale = Math.min(canvas.width / MAP_W, canvas.height / MAP_H);
+            viewScale = fitScale;
+            viewOffsetX = (canvas.width - MAP_W * fitScale) / 2;
+            viewOffsetY = (canvas.height - MAP_H * fitScale) / 2;
+            const minScale = fitScale;
+
+            mapImage.src = 'map.png';
+
+            // ==================== 地图交互模式 ====================
+            let mapMode = 'pan';
+            let hoverPx = 0, hoverPy = 0;
+            let placingPx = 0, placingPy = 0;
+            let isPlacing = false;
+
+            const MAP_RES = 0.05;
+            const MAP_ORIGIN_X = -27.6;
+            const MAP_ORIGIN_Y = -27.6;
+
+            function canvasToWorld(cx, cy) {
+                var px = (cx - viewOffsetX) / viewScale;
+                var py = (cy - viewOffsetY) / viewScale;
+                return {
+                    x: MAP_ORIGIN_X + px * MAP_RES,
+                    y: MAP_ORIGIN_Y + (MAP_H - py) * MAP_RES,
+                    theta: 0
+                };
+            }
+
+            function worldCoordsAt(e) {
+                var rect = canvas.getBoundingClientRect();
+                return canvasToWorld(e.clientX - rect.left, e.clientY - rect.top);
+            }
+
+            // 工具栏按钮
+            document.querySelectorAll('.maptool-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    mapMode = btn.dataset.mode;
+                    document.querySelectorAll('.maptool-btn').forEach(function(b) { b.className = 'maptool-btn'; });
+                    if (mapMode === 'goal') {
+                        btn.className = 'maptool-btn goal-active';
+                        canvas.style.cursor = 'crosshair';
+                    } else if (mapMode === 'estimate') {
+                        btn.className = 'maptool-btn active';
+                        canvas.style.cursor = 'crosshair';
+                    } else if (mapMode === 'multi') {
+                        btn.className = 'maptool-btn goal-active';
+                        canvas.style.cursor = 'crosshair';
+                    } else {
+                        btn.className = 'maptool-btn active';
+                        canvas.style.cursor = 'grab';
+                    }
+                    isPlacing = false;
+                    render();
+                });
+            });
+
+            // 滚轮缩放
+            canvas.addEventListener('wheel', function(e) {
+                e.preventDefault();
+                const rect = canvas.getBoundingClientRect();
+                const mx = e.clientX - rect.left;
+                const my = e.clientY - rect.top;
+                const worldX = (mx - viewOffsetX) / viewScale;
+                const worldY = (my - viewOffsetY) / viewScale;
+                const zoom = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+                viewScale = Math.min(Math.max(viewScale * zoom, minScale), 8);
+                viewOffsetX = mx - worldX * viewScale;
+                viewOffsetY = my - worldY * viewScale;
+                render();
+            }, { passive: false });
+
+            // 鼠标按下
+            canvas.addEventListener('mousedown', function(e) {
+                if (mapMode === 'pan') {
+                    isPanning = true;
+                    panStartX = e.clientX;
+                    panStartY = e.clientY;
+                    panStartOffsetX = viewOffsetX;
+                    panStartOffsetY = viewOffsetY;
+                    canvas.style.cursor = 'grabbing';
+                    return;
+                }
+                isPlacing = true;
+                var rect = canvas.getBoundingClientRect();
+                var cx = e.clientX - rect.left;
+                var cy = e.clientY - rect.top;
+                placingPx = (cx - viewOffsetX) / viewScale;
+                placingPy = (cy - viewOffsetY) / viewScale;
+                hoverPx = placingPx;
+                hoverPy = placingPy;
+                render();
+            });
+
+            // 鼠标移动
+            window.addEventListener('mousemove', function(e) {
+                if (isPanning && mapMode === 'pan') {
+                    viewOffsetX = panStartOffsetX + (e.clientX - panStartX);
+                    viewOffsetY = panStartOffsetY + (e.clientY - panStartY);
+                    render();
+                    return;
+                }
+                if (!isPlacing) {
+                    var w = worldCoordsAt(e);
+                    var tip = document.getElementById('mapTooltip');
+                    if (tip) tip.textContent = '(' + w.x.toFixed(2) + ', ' + w.y.toFixed(2) + ')';
+                }
+                if (isPlacing && (mapMode === 'estimate' || mapMode === 'goal' || mapMode === 'multi')) {
+                    var rect = canvas.getBoundingClientRect();
+                    var cx = e.clientX - rect.left;
+                    var cy = e.clientY - rect.top;
+                    hoverPx = (cx - viewOffsetX) / viewScale;
+                    hoverPy = (cy - viewOffsetY) / viewScale;
+                    render();
+                }
+            });
+
+            // 鼠标松开: 发送指令 / 添加航点
+            window.addEventListener('mouseup', function() {
+                if (isPanning && mapMode === 'pan') {
+                    isPanning = false;
+                    canvas.style.cursor = 'grab';
+                    return;
+                }
+                if (!isPlacing) return;
+                isPlacing = false;
+
+                var wp = canvasToWorld(
+                    viewOffsetX + placingPx * viewScale,
+                    viewOffsetY + placingPy * viewScale
+                );
+                var theta = Math.atan2(hoverPy - placingPy, placingPx - hoverPx);
+
+                if (mapMode === 'estimate') {
+                    rdkSendInitialPose(wp.x, wp.y, theta);
+                } else if (mapMode === 'goal') {
+                    rdkSendGoal(wp.x, wp.y, theta);
+                } else if (mapMode === 'multi') {
+                    rdkWpAdd(wp.x, wp.y, theta);
+                }
+                render();
+            });
+
+            // ==================== 多点导航数据 ====================
+            window.rdkWaypoints = [];
+
+            window.rdkWpAdd = function(x, y, theta) {
+                window.rdkWaypoints.push({x: x, y: y, theta: theta});
+                rdkWpRefreshList();
+                rdkLog('添加航点 #' + window.rdkWaypoints.length + ': (' + x.toFixed(2) + ', ' + y.toFixed(2) + ')', 'ok');
+            };
+
+            window.rdkWpClear = function() {
+                window.rdkWaypoints = [];
+                rdkWpRefreshList();
+                rdkLog('航点已清空', 'warn');
+                render();
+            };
+
+            window.rdkWpRemove = function(idx) {
+                var wp = window.rdkWaypoints[idx];
+                window.rdkWaypoints.splice(idx, 1);
+                rdkWpRefreshList();
+                rdkLog('移除航点 #' + (idx+1) + ': (' + wp.x.toFixed(2) + ', ' + wp.y.toFixed(2) + ')', 'warn');
+                render();
+            };
+
+            window.rdkWpRefreshList = function() {
+                var list = document.getElementById('rdkWpList');
+                var count = document.getElementById('rdkWpCount');
+                var btn = document.getElementById('rdkWpGo');
+                var n = window.rdkWaypoints.length;
+                count.textContent = n;
+                btn.disabled = n === 0;
+                if (n === 0) { list.innerHTML = '<em style="color:#444">点击地图 Multi-Nav 添加</em>'; return; }
+                var html = '';
+                for (var i = 0; i < n; i++) {
+                    var w = window.rdkWaypoints[i];
+                    html += '<div class="rdk-wp-row"><span><span class="rdk-wp-idx">' + (i+1) + '</span>(' + w.x.toFixed(2) + ', ' + w.y.toFixed(2) + ') θ=' + w.theta.toFixed(2) + '</span><span class="rdk-wp-del" onclick="rdkWpRemove(' + i + ')">✕</span></div>';
+                }
+                list.innerHTML = html;
+            };
+
+            window.rdkWpExecute = async function() {
+                var wps = window.rdkWaypoints;
+                if (wps.length === 0) return;
+                rdkLog('下发 ' + wps.length + ' 个航点...', 'info');
+                try {
+                    var r = await fetch('/api/rdk/execute_waypoints', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({waypoints: wps}) });
+                    if (r.ok) {
+                        rdkLog(wps.length + ' 个航点已下发', 'ok');
+                        window.rdkWaypoints = [];
+                        rdkWpRefreshList();
+                    } else {
+                        var d = await r.json().catch(function(){return {};});
+                        rdkLog('下发失败: ' + (d.detail || r.status), 'err');
+                    }
+                } catch(e) { rdkLog('网络错误: ' + e.message, 'err'); }
+                render();
+            };
+
+            canvas.style.cursor = 'grab';
+        }
+
+        function render() {
+            if (!ctx || !mapImage.complete) return;
+            const w = canvas.width, h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // 绘制地图
+            ctx.drawImage(mapImage,
+                viewOffsetX, viewOffsetY,
+                MAP_W * viewScale, MAP_H * viewScale);
+
+            // 世界坐标 → 屏幕坐标
+            function txPx(px) { return viewOffsetX + px * viewScale; }
+            function tyPx(py) { return viewOffsetY + py * viewScale; }
+            // 世界米 → 屏幕(原点之前用固定参数算像素)
+            function sx(wx) { return viewOffsetX + (wx - MAP_ORIGIN_X) / MAP_RES * viewScale; }
+            function sy(wy) { return viewOffsetY + (MAP_H - (wy - MAP_ORIGIN_Y) / MAP_RES) * viewScale; }
+            const lineW = Math.max(1, 2 * viewScale);
+            const dotR  = Math.max(3, 8 * viewScale);
+
+            ctx.save();
+
+            // ─── 原点 + X/Y 方向指示 ───
+            var ox = sx(0), oy = sy(0);
+            var axisLen = Math.max(20, 40 * viewScale);
+            // X 轴 (红色)
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(ox + axisLen, oy);
+            ctx.strokeStyle = 'rgba(255,42,109,0.8)';
+            ctx.lineWidth = Math.max(1, 2 * viewScale);
+            ctx.stroke();
+            drawArrow(ox + axisLen, oy, 0, Math.max(4, 8 * viewScale), 'rgba(255,42,109,0.8)');
+            // Y 轴 (蓝色)
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(ox, oy - axisLen);
+            ctx.strokeStyle = 'rgba(0,180,255,0.8)';
+            ctx.lineWidth = Math.max(1, 2 * viewScale);
+            ctx.stroke();
+            drawArrow(ox, oy - axisLen, -Math.PI/2, Math.max(4, 8 * viewScale), 'rgba(0,180,255,0.8)');
+            // 原点十字
+            var crossR = Math.max(3, 6 * viewScale);
+            ctx.beginPath();
+            ctx.moveTo(ox - crossR, oy); ctx.lineTo(ox + crossR, oy);
+            ctx.moveTo(ox, oy - crossR); ctx.lineTo(ox, oy + crossR);
+            ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+            ctx.lineWidth = Math.max(0.8, 1.2 * viewScale);
+            ctx.stroke();
+            // 标签
+            ctx.fillStyle = 'rgba(255,255,255,0.5)';
+            var fs = Math.max(8, 11 * viewScale);
+            ctx.font = fs + 'px monospace';
+            ctx.fillText('X', ox + axisLen + 4, oy + 4);
+            ctx.fillText('Y', ox + 4, oy - axisLen - 4);
+
+            // ─── 多点导航航点 ───
+            if (window.rdkWaypoints && window.rdkWaypoints.length > 0) {
+                var wps = window.rdkWaypoints;
+                // 连线
+                ctx.beginPath();
+                ctx.setLineDash([4 * viewScale, 3 * viewScale]);
+                var wpsx = sx(wps[0].x), wpsy = sy(wps[0].y);
+                ctx.moveTo(wpsx, wpsy);
+                for (var i = 1; i < wps.length; i++) {
+                    wpsx = sx(wps[i].x); wpsy = sy(wps[i].y);
+                    ctx.lineTo(wpsx, wpsy);
+                }
+                ctx.strokeStyle = 'rgba(247,224,24,0.6)';
+                ctx.lineWidth = Math.max(1, 1.5 * viewScale);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                // 航点标记
+                for (var i = 0; i < wps.length; i++) {
+                    wpsx = sx(wps[i].x); wpsy = sy(wps[i].y);
+                    ctx.beginPath();
+                    ctx.arc(wpsx, wpsy, dotR, 0, 2 * Math.PI);
+                    ctx.fillStyle = 'rgba(247,224,24,0.7)';
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(247,224,24,0.4)';
+                    ctx.lineWidth = lineW;
+                    ctx.stroke();
+                    // 编号
+                    ctx.fillStyle = '#000';
+                    ctx.font = 'bold ' + Math.max(7, 9 * viewScale) + 'px monospace';
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText(i + 1, wpsx, wpsy);
+                    ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+                    // 朝向箭头
+                    var th = wps[i].theta;
+                    var arrEndX = wpsx + dotR * 1.8 * Math.cos(th);
+                    var arrEndY = wpsy - dotR * 1.8 * Math.sin(th);
+                    drawArrow(arrEndX, arrEndY, -th, Math.max(3, 5 * viewScale), 'rgba(247,224,24,0.8)');
+                }
+            }
+
+            if (!latestAgvData) { ctx.restore(); return; }
+            const data = latestAgvData;
+
+            // 规划路径
+            if (data.path && data.path.length > 1) {
+                ctx.beginPath();
+                ctx.setLineDash([5 * viewScale, 8 * viewScale]);
+                ctx.moveTo(txPx(data.path[0].x), tyPx(data.path[0].y));
+                for (let i = 1; i < data.path.length; i++) {
+                    ctx.lineTo(txPx(data.path[i].x), tyPx(data.path[i].y));
+                }
+                ctx.strokeStyle = "rgba(5, 217, 166, 0.8)";
+                ctx.lineWidth = lineW;
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            // 历史轨迹
+            if (trajectoryHistory.length > 1) {
+                ctx.beginPath();
+                ctx.moveTo(txPx(trajectoryHistory[0].x), tyPx(trajectoryHistory[0].y));
+                for (let i = 1; i < trajectoryHistory.length; i++) {
+                    ctx.lineTo(txPx(trajectoryHistory[i].x), tyPx(trajectoryHistory[i].y));
+                }
+                ctx.strokeStyle = "rgba(0, 240, 255, 0.7)";
+                ctx.lineWidth = Math.max(1.5, 3 * viewScale);
+                ctx.lineJoin = "round";
+                ctx.stroke();
+            }
+
+            // AGV 位置圆点
+            var agvSX = txPx(data.x), agvSY = tyPx(data.y);
+            ctx.beginPath();
+            ctx.arc(agvSX, agvSY, dotR, 0, 2 * Math.PI);
+            ctx.fillStyle = "#ff2a6d";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(255,42,109,0.6)";
+            ctx.lineWidth = lineW;
+            ctx.stroke();
+
+            // ─── AGV 朝向箭头 (yaw) ───
+            if (data.yaw !== undefined) {
+                var arrLen = Math.max(8, 16 * viewScale);
+                var arrX = agvSX + arrLen * Math.cos(data.yaw);
+                // yaw 是绕Z轴: 在canvas中 y轴向下，所以可视化时需取反
+                var arrY = agvSY - arrLen * Math.sin(data.yaw);
+                ctx.beginPath();
+                ctx.moveTo(agvSX, agvSY);
+                ctx.lineTo(arrX, arrY);
+                ctx.strokeStyle = "rgba(255,255,255,0.8)";
+                ctx.lineWidth = Math.max(1.5, 2 * viewScale);
+                ctx.stroke();
+                drawArrow(arrX, arrY, -data.yaw, Math.max(4, 7 * viewScale), "rgba(255,255,255,0.8)");
+            }
+
+            // 放置指示器 (Estimate / Goal / Multi 拖拽设朝向)
+            if (isPlacing && (mapMode === 'estimate' || mapMode === 'goal' || mapMode === 'multi')) {
+                var pSX = txPx(placingPx), pSY = tyPx(placingPy);
+                var hSX = txPx(hoverPx), hSY = tyPx(hoverPy);
+                var pColor = (mapMode === 'goal' || mapMode === 'multi') ? '#05d9a6' : '#00f0ff';
+
+                ctx.beginPath();
+                ctx.arc(pSX, pSY, dotR, 0, 2 * Math.PI);
+                ctx.fillStyle = pColor;
+                ctx.globalAlpha = 0.7;
+                ctx.fill();
+                ctx.strokeStyle = pColor;
+                ctx.lineWidth = lineW;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(pSX, pSY);
+                ctx.lineTo(hSX, hSY);
+                ctx.strokeStyle = pColor;
+                ctx.lineWidth = Math.max(1.5, 2.5 * viewScale);
+                ctx.setLineDash([4 * viewScale, 4 * viewScale]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                var ang = Math.atan2(hSY - pSY, hSX - pSX);
+                drawArrow(hSX, hSY, ang, Math.max(6, 12 * viewScale), pColor);
+                ctx.globalAlpha = 1;
+            }
+
+            ctx.restore();
+        }
+
+        function drawArrow(x, y, angle, size, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-size, -size * 0.5);
+            ctx.lineTo(-size, size * 0.5);
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // ==================== WebSocket ====================
         const ws = new WebSocket("ws://localhost:8000/ws/agv_status");
 
         ws.onmessage = function(event) {
             const data = JSON.parse(event.data);
-            
-            // 1. 更新面板状态
+
             if(speedDisplay) speedDisplay.innerText = data.speed;
             if(batteryDisplay) {
                 batteryDisplay.innerText = data.battery;
-                batteryDisplay.style.color = data.battery < 20 ? 'red' : 'green';
+                batteryDisplay.style.color = data.battery < 20 ? 'var(--cyber-neon-red)' : 'var(--cyber-neon-green)';
             }
             if(stateDisplay) {
                 stateDisplay.innerText = data.state;
-                if(data.state === '避障减速') stateDisplay.style.color = 'orange';
-                else if(data.state === '待机停车') stateDisplay.style.color = 'gray';
-                else stateDisplay.style.color = 'blue';
+                if(data.state === '避障减速') stateDisplay.style.color = 'var(--cyber-neon-yellow)';
+                else if(data.state === '待机停车') stateDisplay.style.color = 'var(--cyber-text-dim)';
+                else stateDisplay.style.color = 'var(--cyber-neon-cyan)';
             }
 
-            // 2. 更新地图
-            if(ctx) {
+            if (data.x !== undefined) {
                 trajectoryHistory.push({x: data.x, y: data.y});
-                if (trajectoryHistory.length > MAX_POINTS) {
-                    trajectoryHistory.shift(); 
-                }
-
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                // 绘制规划好的未来路径（绿色虚线）
-                if (data.path && data.path.length > 1) {
-                    ctx.save(); 
-                    ctx.beginPath();
-                    ctx.setLineDash([5, 8]); 
-                    ctx.moveTo(data.path[0].x, data.path[0].y);
-                    for (let i = 1; i < data.path.length; i++) {
-                        ctx.lineTo(data.path[i].x, data.path[i].y);
-                    }
-                    ctx.strokeStyle = "rgba(40, 167, 69, 0.8)"; 
-                    ctx.lineWidth = 2;
-                    ctx.stroke();
-                    ctx.restore(); 
-                }
-
-                // 🌟 绘制历史轨迹连线 (科技蓝) (修复了代码重复的问题)
-                if (trajectoryHistory.length > 1) {
-                    ctx.beginPath();
-                    ctx.moveTo(trajectoryHistory[0].x, trajectoryHistory[0].y);
-                    for (let i = 1; i < trajectoryHistory.length; i++) {
-                        ctx.lineTo(trajectoryHistory[i].x, trajectoryHistory[i].y);
-                    }
-                    ctx.strokeStyle = "rgba(0, 150, 255, 0.7)"; 
-                    ctx.lineWidth = 3;       
-                    ctx.lineJoin = "round";  
-                    ctx.stroke();
-                }
-
-                // 在最新位置画红点
-                ctx.beginPath();
-                ctx.arc(data.x, data.y, 8, 0, 2 * Math.PI); 
-                ctx.fillStyle = "red";
-                ctx.fill();
+                if (trajectoryHistory.length > MAX_POINTS) trajectoryHistory.shift();
             }
+
+            latestAgvData = data;
+            render();
         };
 
-        // ======================= 多AGV调度优化 =======================
-        let schedResultCache = null;
+        // ==================== RDK 运动控制 ====================
+        var _rdkLastState = '';
+
+        function rdkLog(msg, type) {
+            var logEl = document.getElementById('rdkLog');
+            if (!logEl) return;
+            if (logEl.querySelector('em')) logEl.innerHTML = '';
+            var d = document.createElement('div');
+            d.className = 'rdk-log-line ' + (type || 'info');
+            var t = new Date().toLocaleTimeString();
+            d.innerHTML = '<span class="ts">' + t + '</span>' + msg;
+            logEl.appendChild(d);
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function rdkStateLabel(s) {
+            var map = { 'idle':'待机', 'navigating':'导航中', 'stopped':'已停止', 'nav_failed':'导航失败', 'following_waypoints':'航点导航', 'goal_rejected':'目标被拒' };
+            return map[s] || s;
+        }
+
+        function rdkUpdateNav2(running, launching) {
+            var dot = document.getElementById('rdkNav2Dot'), txt = document.getElementById('rdkNav2Text');
+            var btnL = document.getElementById('rdkBtnLaunchNav2'), btnS = document.getElementById('rdkBtnStopNav2');
+            if (!dot) return;
+            if (launching) { dot.className='rdk-dot online'; dot.style.background='#f0c040'; dot.style.boxShadow='0 0 8px #f0c040'; txt.textContent='Nav2 启动中...'; btnL.style.display='none'; btnS.style.display=''; }
+            else if (running) { dot.className='rdk-dot online'; dot.style.background=''; dot.style.boxShadow=''; txt.textContent='Nav2 运行中'; btnL.style.display='none'; btnS.style.display=''; }
+            else { dot.className='rdk-dot offline'; dot.style.background=''; dot.style.boxShadow=''; txt.textContent='Nav2 未启动'; btnL.style.display=''; btnS.style.display='none'; }
+        }
+
+        async function rdkRefresh() {
+            try {
+                var r = await fetch('/api/rdk/status');
+                var d = await r.json();
+                document.getElementById('rdkDot').className = 'rdk-dot online';
+                document.getElementById('rdkStatusText').textContent = '在线 | 电量:' + d.battery + '%';
+                var badge = document.getElementById('rdkStateBadge');
+                badge.style.display = 'inline-block'; badge.textContent = rdkStateLabel(d.state); badge.className = 'rdk-state-badge ' + d.state;
+                if (d.state !== _rdkLastState && _rdkLastState !== '') {
+                    if (d.state === 'idle') rdkLog('导航完成', 'ok');
+                    else if (d.state === 'stopped') rdkLog('小车已停止', 'warn');
+                    else if (d.state === 'nav_failed') rdkLog('导航失败', 'err');
+                }
+                _rdkLastState = d.state;
+                rdkUpdateNav2(d.nav2_running, d.nav2_launching);
+            } catch (e) {
+                document.getElementById('rdkDot').className = 'rdk-dot offline';
+                document.getElementById('rdkStatusText').textContent = '连接失败';
+                document.getElementById('rdkStateBadge').style.display = 'none';
+            }
+        }
+
+        async function rdkMove() {
+            var x = parseFloat(document.getElementById('rdkX').value);
+            var y = parseFloat(document.getElementById('rdkY').value);
+            var theta = parseFloat(document.getElementById('rdkTheta').value);
+            var speed = parseFloat(document.getElementById('rdkSpeed').value);
+            rdkLog('下发导航: ('+x+', '+y+') theta='+theta+' v='+speed, 'info');
+            try {
+                var r = await fetch('/api/rdk/move_to', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({x:x,y:y,theta:theta,speed:speed}) });
+                var d = await r.json();
+                if (r.ok) rdkLog('导航指令已下发', 'ok'); else rdkLog('失败: '+(d.detail||r.status), 'err');
+            } catch(e) { rdkLog('网络错误: '+e.message, 'err'); }
+        }
+
+        async function rdkStop() {
+            rdkLog('下发急停指令', 'warn');
+            try {
+                var r = await fetch('/api/rdk/stop', {method:'POST'});
+                if (r.ok) rdkLog('急停指令已下发', 'ok'); else rdkLog('急停失败', 'err');
+            } catch(e) { rdkLog('网络错误: '+e.message, 'err'); }
+        }
+
+        function rdkQuickGo(x, y) {
+            document.getElementById('rdkX').value = x;
+            document.getElementById('rdkY').value = y;
+            rdkMove();
+        }
+
+        async function rdkLaunchNav2() {
+            rdkLog('正在远程启动 Nav2...', 'info');
+            try { var r = await fetch('/api/rdk/launch_nav2',{method:'POST'}); if(r.ok) rdkLog('启动指令已发送', 'ok'); else rdkLog('启动失败', 'err'); } catch(e) { rdkLog('网络错误: '+e.message, 'err'); }
+        }
+
+        async function rdkStopNav2() {
+            rdkLog('正在停止 Nav2...', 'warn');
+            try { var r = await fetch('/api/rdk/stop_nav2',{method:'POST'}); if(r.ok) rdkLog('停止指令已发送', 'ok'); else rdkLog('停止失败', 'err'); } catch(e) { rdkLog('网络错误: '+e.message, 'err'); }
+        }
+
+        // 从地图点击发起的 API 调用
+        async function rdkSendInitialPose(x, y, theta) {
+            rdkLog('2D Estimate: (' + x.toFixed(2) + ', ' + y.toFixed(2) + ') \u03b8=' + theta.toFixed(2), 'info');
+            try {
+                var r = await fetch('/api/rdk/initial_pose', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({x:x, y:y, theta:theta}) });
+                if (r.ok) rdkLog('初始位姿已下发', 'ok'); else rdkLog('失败', 'err');
+            } catch(e) { rdkLog('网络错误: '+e.message, 'err'); }
+        }
+
+        async function rdkSendGoal(x, y, theta) {
+            rdkLog('2D Goal: (' + x.toFixed(2) + ', ' + y.toFixed(2) + ') \u03b8=' + theta.toFixed(2), 'info');
+            try {
+                var r = await fetch('/api/rdk/move_to', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({x:x, y:y, theta:theta, speed:0.5}) });
+                if (r.ok) rdkLog('导航目标已下发', 'ok'); else rdkLog('失败', 'err');
+            } catch(e) { rdkLog('网络错误: '+e.message, 'err'); }
+        }
+
+        setInterval(rdkRefresh, 3000);
+        rdkRefresh();
+
+        // ==================== 多AGV调度 ====================
         let schedGanttChartInst = null;
         let schedConvChartInst = null;
-        const schedColors = ['#e74c3c','#3498db','#2ecc71','#f39c12','#9b59b6','#1abc9c','#e67e22','#2980b9','#c0392b','#16a085'];
+        let schedResultCache = null;
+        const schedColors = ['#ff2a6d','#00f0ff','#05d9a6','#f7e018','#9b59b6','#1abc9c','#e67e22','#0080ff','#ff0040','#16a085'];
+
+        
+        document.getElementById('sched-scale').addEventListener('change', function() {
+            const isCustom = this.value === 'custom';
+            document.getElementById('sched-custom-group').style.display = isCustom ? '' : 'none';
+            document.getElementById('sched-custom-agv-group').style.display = isCustom ? '' : 'none';
+            // 切规模时同步更新自定义构成的目标数（如有展开）+ 重置输入框
+            if (document.getElementById('sched-order-mode').value === 'custom') {
+                resetPcInputs();
+                updatePcTarget();
+            }
+        });
+
+        // 订单构成模式切换 + 规模联动
+        const PC_NAMES = ['机箱外壳','散热器','控制面板','支架','防护罩'];
+        const SCALE_TOTALS = { small: 5, medium: 20, large: 50 };
+
+        function getScaleTotal() {
+            const s = document.getElementById('sched-scale').value;
+            if (SCALE_TOTALS[s] !== undefined) return SCALE_TOTALS[s];
+            // 自定义规模时读自定义输入框
+            return parseInt(document.getElementById('sched-custom-orders').value) || 30;
+        }
+
+        // 更新目标总数 + 每个输入框的 max 值 + 剩余指示器
+        function updatePcTarget() {
+            const total = getScaleTotal();
+            document.getElementById('sched-pc-target').textContent = total;
+            // 每个输入框 max 不超过总数，同时强制重算 max 为 remaining + current
+            let used = 0;
+            for (const n of PC_NAMES) {
+                const el = document.getElementById('sched-pc-' + n);
+                el.max = total;  // HTML 原生上限
+                used += parseInt(el.value) || 0;
+            }
+            const remaining = Math.max(0, total - used);
+            const remEl = document.getElementById('sched-pc-remaining');
+            remEl.textContent = remaining;
+            remEl.style.color = remaining === 0 ? 'var(--cyber-neon-green)' :
+                                remaining < total * 0.3 ? 'var(--cyber-neon-yellow)' : 'var(--cyber-neon-cyan)';
+            return { total, remaining };
+        }
+
+        // 重置所有产品输入框为0
+        function resetPcInputs() {
+            for (const n of PC_NAMES) {
+                document.getElementById('sched-pc-' + n).value = 0;
+            }
+        }
+
+        document.getElementById('sched-order-mode').addEventListener('change', function() {
+            const isCustom = this.value === 'custom';
+            document.getElementById('sched-product-counts-group').style.display = isCustom ? 'block' : 'none';
+            if (isCustom) {
+                resetPcInputs();
+                updatePcTarget();
+            }
+        });
+        for (const n of PC_NAMES) {
+            document.getElementById('sched-pc-' + n).addEventListener('input', function() {
+                // 钳制：每个输入框的值不能超过「目标总数 - 其他框的总和」
+                const total = getScaleTotal();
+                let othersSum = 0;
+                for (const m of PC_NAMES) {
+                    if (m !== n) othersSum += parseInt(document.getElementById('sched-pc-' + m).value) || 0;
+                }
+                const maxAllowed = Math.max(0, total - othersSum);
+                let v = parseInt(this.value) || 0;
+                if (v > maxAllowed) { this.value = maxAllowed; v = maxAllowed; }
+                if (v < 0) { this.value = 0; v = 0; }
+                updatePcTarget();
+            });
+        }
+
+        // 新手引导面板：展开/收起
+        (function() {
+            const toggle = document.getElementById('sched-help-toggle');
+            const panel = document.getElementById('sched-help-panel');
+            if (!toggle || !panel) return;
+            const flip = () => {
+                const open = panel.style.display === 'none';
+                panel.style.display = open ? 'block' : 'none';
+                toggle.classList.toggle('open', open);
+            };
+            toggle.addEventListener('click', flip);
+            toggle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+        })();
 
         document.getElementById('sched-run-btn').addEventListener('click', async () => {
             const statusEl = document.getElementById('sched-status');
-            statusEl.textContent = '⏳ 正在运行优化算法，请稍候...';
-            statusEl.style.color = '#e67e22';
+            statusEl.textContent = '// 正在运行优化算法...';
+            statusEl.style.color = 'var(--cyber-neon-yellow)';
             document.getElementById('sched-run-btn').disabled = true;
 
-            const numOrders = parseInt(document.getElementById('sched-num-orders').value) || 30;
-            const numAgvs = parseInt(document.getElementById('sched-num-agvs').value) || 5;
+            const scaleEl = document.getElementById('sched-scale');
+            const scale = scaleEl.value;
             const algorithm = document.getElementById('sched-algorithm').value;
+            const useCapacity = document.getElementById('sched-use-capacity').checked;
+            const usePriority = document.getElementById('sched-use-priority').checked;
+            const customOrders = scale === 'custom' ? parseInt(document.getElementById('sched-custom-orders').value) || 30 : null;
+            const customAgvs = scale === 'custom' ? parseInt(document.getElementById('sched-custom-agvs').value) || 5 : null;
+            const orderMode = document.getElementById('sched-order-mode').value;
+            const schedMode = document.getElementById('sched-mode').value;
+            let productCounts = null;
+            if (orderMode === 'custom') {
+                const { total: scaleTotal, remaining } = updatePcTarget();
+                if (remaining > 0) {
+                    statusEl.textContent = `// 自定义构成：请分配完全部 ${scaleTotal} 份订单（当前还剩 ${remaining} 份未分配）`;
+                    statusEl.style.color = 'var(--cyber-neon-red)';
+                    document.getElementById('sched-run-btn').disabled = false;
+                    return;
+                }
+                productCounts = {};
+                for (const n of PC_NAMES) {
+                    const v = parseInt(document.getElementById('sched-pc-' + n).value) || 0;
+                    if (v > 0) productCounts[n] = v;
+                }
+            }
 
             try {
                 const resp = await fetch('http://localhost:8000/api/multi-agv/optimize', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        num_orders: numOrders, num_agvs: numAgvs, algorithm: algorithm,
-                        population_size: 60, generations: 120
+                        scale: scale, algorithm: algorithm,
+                        use_capacity: useCapacity, use_priority: usePriority,
+                        custom_orders: customOrders, custom_agvs: customAgvs,
+                        order_mode: orderMode, product_counts: productCounts,
+                        population_size: 60, generations: 120,
+                        mode: schedMode
                     })
                 });
-                if (!resp.ok) { statusEl.textContent = '❌ 优化请求失败: HTTP ' + resp.status; statusEl.style.color = 'red'; return; }
+                if (!resp.ok) { statusEl.textContent = '// 优化请求失败: HTTP ' + resp.status; statusEl.style.color = 'var(--cyber-neon-red)'; return; }
                 schedResultCache = await resp.json();
 
-                statusEl.textContent = '✅ 优化完成！各算法结果已生成。';
-                statusEl.style.color = '#27ae60';
+                statusEl.textContent = '// 优化完成！各算法结果已生成。';
+                const cfg = schedResultCache.config;
+                const prodInfo = cfg.product_distribution ? Object.entries(cfg.product_distribution).map(([k,v])=>k+'x'+v).join(', ') : '';
+                const infoEl = document.createElement('div');
+                infoEl.style.cssText = 'margin-top:5px;font-size:11px;color:var(--cyber-text-secondary);';
+                infoEl.textContent = `场景: ${cfg.scale} | 订单: ${cfg.num_orders} | AGV: ${cfg.num_agvs} | 产品: ${prodInfo}`;
+                statusEl.after(infoEl);
+                statusEl.style.color = 'var(--cyber-neon-green)';
                 renderSchedulerResults(schedResultCache);
             } catch (e) {
                 console.error(e);
-                statusEl.textContent = '❌ 网络错误，请确认后端服务已启动';
-                statusEl.style.color = 'red';
+                statusEl.textContent = '// 网络错误，请确认后端服务已启动';
+                statusEl.style.color = 'var(--cyber-neon-red)';
             } finally {
                 document.getElementById('sched-run-btn').disabled = false;
             }
         });
 
         function renderSchedulerResults(data) {
+            window._schedMapData = data;   // 供AGV筛选重绘用
+            if (!window._schedMapFilter) window._schedMapFilter = new Set();  // 空Set=全部
             renderComparisonCards(data);
+            updateAlgoDisplaySelector(data);
             renderMap(data);
             renderGantt(data);
             renderConvergence(data);
@@ -832,29 +1867,89 @@
             document.getElementById('sched-table-section').style.display = 'block';
         }
 
+        // 更新结果展示选择器的可选项
+        function updateAlgoDisplaySelector(data) {
+            const sel = document.getElementById('sched-algo-display');
+            const wrap = document.getElementById('sched-algo-display-wrap');
+            const labels = { greedy: '贪心基线', iga: 'IGA 遗传算法', pso: 'PSO 粒子群' };
+            const availKeys = ['greedy','iga','pso'].filter(k => data[k]);
+            if (availKeys.length <= 1) {
+                wrap.style.display = 'none';
+                return;
+            }
+            wrap.style.display = 'flex';
+            // 保留之前的选择
+            const prevVal = sel.dataset.prev || 'auto';
+            sel.innerHTML = '<option value="auto"' + (prevVal==='auto'?' selected':'') + '>自动（最优算法）</option>';
+            for (const k of availKeys) {
+                const opt = document.createElement('option');
+                opt.value = k;
+                opt.textContent = labels[k] || k;
+                if (prevVal === k) opt.selected = true;
+                sel.appendChild(opt);
+            }
+        }
+
+        // 获取当前选择展示的算法key
+        function getDisplayAlgoKey(data) {
+            const sel = document.getElementById('sched-algo-display');
+            if (!sel) return data.iga ? 'iga' : (data.pso ? 'pso' : 'greedy');
+            const val = sel.value;
+            if (val === 'auto' || !data[val]) {
+                return data.iga ? 'iga' : (data.pso ? 'pso' : 'greedy');
+            }
+            return val;
+        }
+
+        // 结果展示选择器变化时重新渲染
+        document.getElementById('sched-algo-display').addEventListener('change', function() {
+            this.dataset.prev = this.value;
+            if (window._schedMapData) {
+                renderMap(window._schedMapData);
+                renderGantt(window._schedMapData);
+                renderDetailTable(window._schedMapData);
+            }
+        });
+
         function renderComparisonCards(data) {
             const div = document.getElementById('sched-comparison');
             div.style.display = 'flex';
+            div.style.flexWrap = 'wrap';
             let cards = '';
             const labels = { greedy: '贪心基线', iga: 'IGA 遗传算法', pso: 'PSO 粒子群' };
-            const icons = { greedy: '📏', iga: '🧬', pso: '🐦' };
-            for (const key of ['iga','pso','greedy']) {
+            const icons = { greedy: 'BAS', iga: 'IGA', pso: 'PSO' };
+            for (const key of ['greedy','iga','pso']) {
                 const r = data[key];
                 if (!r) continue;
+                const fitVal = r.fitness !== undefined ? r.fitness.toFixed(1) : '-';
+                const tardVal = r.tardiness !== undefined ? r.tardiness.toFixed(1) : '-';
+                const imbVal = r.load_imbalance !== undefined ? r.load_imbalance.toFixed(1) : '-';
+                const violVal = r.capacity_violations !== undefined ? r.capacity_violations : '-';
                 cards += `<div class="sched-card">
-                    <div class="sched-card-title">${icons[key]||''} ${labels[key]||key}</div>
+                    <div class="sched-card-title">[${icons[key]||''}] ${labels[key]||key}</div>
                     <div class="sched-card-value">${r.makespan}s</div>
-                    <div class="sched-card-sub">总行程: ${r.total_distance}m</div>
+                    <div class="sched-card-sub">
+                        适应度: ${fitVal} | 超时: ${tardVal} | 失衡: ${imbVal}
+                        ${violVal > 0 ? ' | <span style="color:#ff2a6d">超限:'+violVal+'</span>' : ''}
+                    </div>
                 </div>`;
             }
             if (data.comparison) {
-                cards += `<div class="sched-card" style="background:#eafaf1;">
-                    <div class="sched-card-title">📈 优化提升</div>
-                    <div class="sched-card-value" style="color:#27ae60;">IGA ${data.comparison.iga_vs_greedy}%</div>
-                    <div class="sched-card-sub">PSO ${data.comparison.pso_vs_greedy}% vs贪婪</div>
+                const impIga = data.comparison.iga_makespan_improve_pct || data.comparison.iga_vs_greedy_pct || 0;
+                const impPso = data.comparison.pso_makespan_improve_pct || data.comparison.pso_vs_greedy_pct || 0;
+                cards += `<div class="sched-card" style="border-color:var(--cyber-neon-green);">
+                    <div class="sched-card-title">OPTIMIZATION</div>
+                    <div class="sched-card-value" style="color:var(--cyber-neon-green);">IGA +${impIga}%</div>
+                    <div class="sched-card-sub">PSO +${impPso}% vs 贪心基线</div>
                 </div>`;
             }
             div.innerHTML = cards;
+            // 指标图例（给小白解释卡片里每个缩写）
+            const legend = document.createElement('div');
+            legend.className = 'sched-metric-legend';
+            legend.innerHTML = '<b>指标说明</b>：完工时间(s)=最晚收工时刻，越小越好 | 适应度=综合得分，越小越优 | 超时=延误交货惩罚 | 失衡=各AGV工作量偏差 | 超限=超载订单数(应为0)。'
+                + '<b>怎么比</b>：先比适应度总分，再看完工时间；IGA/PSO 相对贪心提升越多说明智能算法越有效。';
+            div.appendChild(legend);
         }
 
         function renderMap(data) {
@@ -865,11 +1960,11 @@
             const scaleX = canvas.width / W, scaleY = canvas.height / H;
 
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#f8f9fa';
+            ctx.fillStyle = '#0a0a12';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // 网格
-            ctx.strokeStyle = '#ddd';
+            // 网格线
+            ctx.strokeStyle = '#1a1a3e';
             ctx.lineWidth = 0.5;
             for (let x = 0; x <= W; x++) {
                 ctx.beginPath(); ctx.moveTo(x*scaleX, 0); ctx.lineTo(x*scaleX, canvas.height); ctx.stroke();
@@ -878,102 +1973,284 @@
                 ctx.beginPath(); ctx.moveTo(0, y*scaleY); ctx.lineTo(canvas.width, y*scaleY); ctx.stroke();
             }
 
-            // 取料站 (蓝色方块)
-            for (const s of cfg.stations.pickup) {
-                ctx.fillStyle = '#3498db';
-                ctx.fillRect(s.x*scaleX-6, s.y*scaleY-6, 12, 12);
-                ctx.fillStyle = '#fff';
-                ctx.font = 'bold 10px Arial';
-                ctx.textAlign = 'center';
-                ctx.fillText(s.name.slice(-1), s.x*scaleX, s.y*scaleY+4);
-            }
-            // 卸料站 (绿色三角)
-            for (const s of cfg.stations.delivery) {
-                ctx.fillStyle = '#2ecc71';
-                ctx.beginPath();
-                ctx.moveTo(s.x*scaleX, s.y*scaleY-7);
-                ctx.lineTo(s.x*scaleX-7, s.y*scaleY+5);
-                ctx.lineTo(s.x*scaleX+7, s.y*scaleY+5);
-                ctx.closePath();
-                ctx.fill();
-                ctx.fillStyle = '#fff';
-                ctx.font = 'bold 9px Arial';
-                ctx.textAlign = 'center';
-                ctx.fillText(s.name.slice(-1), s.x*scaleX, s.y*scaleY+2);
-            }
+            const bestKey = getDisplayAlgoKey(data);
+            const routes = data[bestKey]?.agv_routes || {};
+            const algoLabels = { greedy: '贪心基线', iga: 'IGA', pso: 'PSO', auto: '自动最优' };
+            const mapTag = document.getElementById('sched-map-algo-tag');
+            if (mapTag) mapTag.textContent = algoLabels[bestKey] || bestKey;
 
-            // 绘制最佳方案路线 (默认展示IGA)
-            const bestKey = data.iga ? 'iga' : (data.pso ? 'pso' : 'greedy');
-            const routes = data[bestKey]?.agv_routes;
+            // ---- ① 先画路线（底层，被站点盖住更清晰）----
+            // _schedMapFilter 是 Set：空=全部，非空=只看选中的AGV
+            const filterSet = window._schedMapFilter;
+            const showAll = filterSet.size === 0;
+            const visibleAgvs = new Set(showAll
+                ? Object.keys(routes)
+                : [...filterSet]);
 
-            // 图例
-            const legendEl = document.getElementById('sched-map-legend');
-            let legendHTML = `<span style="font-weight:bold;">${bestKey.toUpperCase()} 路线: </span>`;
-            for (let a = 0; a < cfg.num_agvs; a++) {
-                legendHTML += `<span style="color:${cfg.agv_colors[a]};margin-right:12px;">■ AGV-${a+1}</span>`;
-            }
-            legendEl.innerHTML = legendHTML;
+            for (const agvId of Object.keys(routes)) {
+                if (!visibleAgvs.has(agvId)) continue;
+                const segments = routes[agvId];
+                const color = cfg.agv_colors[parseInt(agvId)];
+                const isSelected = showAll || filterSet.has(agvId);
+                const alpha = isSelected ? 0.6 : 0.2;
 
-            if (routes) {
-                for (const [agvId, segments] of Object.entries(routes)) {
-                    const color = cfg.agv_colors[parseInt(agvId)];
-                    ctx.strokeStyle = color;
-                    ctx.lineWidth = 2.5;
-                    ctx.globalAlpha = 0.7;
-                    for (const seg of segments) {
-                        // 空载虚线: 起始→取料站
-                        ctx.setLineDash([4, 4]);
-                        ctx.beginPath();
-                        ctx.moveTo(seg.from[0]*scaleX, seg.from[1]*scaleY);
-                        ctx.lineTo(seg.pickup[0]*scaleX, seg.pickup[1]*scaleY);
-                        ctx.stroke();
-                        // 满载实线: 取料站→卸料站
+                ctx.strokeStyle = color;
+                ctx.lineWidth = isSelected ? 2 : 1.2;
+                ctx.globalAlpha = alpha;
+
+                for (const seg of segments) {
+                    const fx = seg.from[0]*scaleX, fy = seg.from[1]*scaleY;
+                    const px = seg.pickup[0]*scaleX, py = seg.pickup[1]*scaleY;
+                    const dx = seg.delivery[0]*scaleX, dy = seg.delivery[1]*scaleY;
+
+                    // 返回充电区段: 整段空载，画虚线 (from -> delivery)
+                    if (seg.order_id === -1) {
+                        ctx.setLineDash([5, 4]);
+                        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(dx, dy); ctx.stroke();
                         ctx.setLineDash([]);
-                        ctx.beginPath();
-                        ctx.moveTo(seg.pickup[0]*scaleX, seg.pickup[1]*scaleY);
-                        ctx.lineTo(seg.delivery[0]*scaleX, seg.delivery[1]*scaleY);
-                        ctx.stroke();
+                        // 方向箭头
+                        if (isSelected) {
+                            const midX = (fx + dx) / 2, midY = (fy + dy) / 2;
+                            const angle = Math.atan2(dy - fy, dx - fx);
+                            ctx.save();
+                            ctx.translate(midX, midY);
+                            ctx.rotate(angle);
+                            ctx.fillStyle = color;
+                            ctx.beginPath();
+                            ctx.moveTo(5, 0); ctx.lineTo(-3, -3); ctx.lineTo(-3, 3);
+                            ctx.closePath(); ctx.fill();
+                            ctx.restore();
+                        }
+                        continue;
                     }
-                    ctx.globalAlpha = 1;
 
-                    // 标记AGV初始位置
-                    const agvPos = data.config.stations;
-                    // 使用默认位置
-                    const defaultPositions = [[8,6],[10,6],[12,6],[9,8],[11,8]];
-                    if (defaultPositions[parseInt(agvId)]) {
-                        const [ax, ay] = defaultPositions[parseInt(agvId)];
+                    // 空载段: 虚线 (当前位置 -> 取料点)
+                    ctx.setLineDash([5, 4]);
+                    ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(px, py); ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // 负载段: 实线 (取料点 -> 送达点)
+                    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(dx, dy); ctx.stroke();
+
+                    // 方向箭头
+                    if (isSelected) {
+                        const midX = (px + dx) / 2, midY = (py + dy) / 2;
+                        const angle = Math.atan2(dy - py, dx - px);
+                        ctx.save();
+                        ctx.translate(midX, midY);
+                        ctx.rotate(angle);
                         ctx.fillStyle = color;
                         ctx.beginPath();
-                        ctx.arc(ax*scaleX, ay*scaleY, 8, 0, 2*Math.PI);
-                        ctx.fill();
-                        ctx.fillStyle = '#fff';
-                        ctx.font = 'bold 9px Arial';
-                        ctx.textAlign = 'center';
-                        ctx.fillText('A'+(parseInt(agvId)+1), ax*scaleX, ay*scaleY+3);
+                        ctx.moveTo(5, 0); ctx.lineTo(-3, -3); ctx.lineTo(-3, 3);
+                        ctx.closePath(); ctx.fill();
+                        ctx.restore();
                     }
                 }
+                ctx.globalAlpha = 1;
             }
+
+            // ---- ② 画站点 (上层，始终可见) ----
+            // 工艺类型中文映射
+            const procMap = {cutting:'切割', welding:'焊接', assembly:'组装', painting:'喷涂'};
+            const matMap = {steel:'钢', aluminum:'铝', plastic:'塑'};
+
+            // 原料仓: 橙色圆形 + 站名标在旁边
+            if (cfg.stations.raw_materials) {
+                for (const s of cfg.stations.raw_materials) {
+                    const sx = s.x*scaleX, sy = s.y*scaleY;
+                    ctx.fillStyle = '#ff9f43';
+                    ctx.beginPath(); ctx.arc(sx, sy, 7, 0, 2*Math.PI); ctx.fill();
+                    ctx.fillStyle = '#0a0a12';
+                    ctx.font = 'bold 8px Consolas'; ctx.textAlign = 'center';
+                    ctx.fillText(matMap[s.material]||'?', sx, sy+3);
+                    // 站名标签 (半透明背景 + 中文名)
+                    const label = s.name;
+                    ctx.font = '10px Microsoft YaHei, sans-serif';
+                    ctx.textAlign = 'left';
+                    const tw = ctx.measureText(label).width;
+                    ctx.fillStyle = 'rgba(10,10,18,0.8)';
+                    ctx.fillRect(sx+9, sy-6, tw+6, 14);
+                    ctx.fillStyle = '#ff9f43';
+                    ctx.fillText(label, sx+12, sy+4);
+                }
+            }
+
+            // 加工区: 青色方形 + 站名标在旁边
+            if (cfg.stations.processing_areas) {
+                for (const s of cfg.stations.processing_areas) {
+                    const sx = s.x*scaleX, sy = s.y*scaleY;
+                    ctx.fillStyle = '#00f0ff';
+                    ctx.fillRect(sx-7, sy-7, 14, 14);
+                    ctx.fillStyle = '#0a0a12';
+                    ctx.font = 'bold 8px Consolas'; ctx.textAlign = 'center';
+                    ctx.fillText(procMap[s.process_type]||'?', sx, sy+3);
+                    // 站名标签
+                    const label = s.name;
+                    ctx.font = '10px Microsoft YaHei, sans-serif';
+                    ctx.textAlign = 'left';
+                    const tw = ctx.measureText(label).width;
+                    ctx.fillStyle = 'rgba(10,10,18,0.8)';
+                    ctx.fillRect(sx+9, sy-6, tw+6, 14);
+                    ctx.fillStyle = '#00f0ff';
+                    ctx.fillText(label, sx+12, sy+4);
+                }
+            }
+
+            // 存放区: 绿色菱形 + 站名标在旁边
+            if (cfg.stations.storage_areas) {
+                for (const s of cfg.stations.storage_areas) {
+                    const sx = s.x*scaleX, sy = s.y*scaleY;
+                    ctx.fillStyle = '#05d9a6';
+                    ctx.beginPath();
+                    ctx.moveTo(sx, sy-8); ctx.lineTo(sx-8, sy);
+                    ctx.lineTo(sx, sy+8); ctx.lineTo(sx+8, sy);
+                    ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#0a0a12';
+                    ctx.font = 'bold 7px Consolas'; ctx.textAlign = 'center';
+                    ctx.fillText(s.name.slice(-1), sx, sy+3);
+                    // 站名标签
+                    const label = s.name;
+                    ctx.font = '10px Microsoft YaHei, sans-serif';
+                    ctx.textAlign = 'left';
+                    const tw = ctx.measureText(label).width;
+                    ctx.fillStyle = 'rgba(10,10,18,0.8)';
+                    ctx.fillRect(sx+9, sy-6, tw+6, 14);
+                    ctx.fillStyle = '#05d9a6';
+                    ctx.fillText(label, sx+12, sy+4);
+                }
+            }
+
+            // 充电区: 矩形区域（左侧 x=1~5, y=3~12）+ 车位小点
+            const chargeCols = cfg.num_agvs > 40 ? 5 : 4;
+            const chargeMinX = 1, chargeMaxX = chargeCols;
+            const chargeMinY = 3, chargeMaxY = 12;
+            // 半透明矩形背景
+            ctx.fillStyle = 'rgba(241,196,15,0.08)';
+            ctx.fillRect(chargeMinX*scaleX, chargeMinY*scaleY,
+                         (chargeMaxX-chargeMinX+1)*scaleX, (chargeMaxY-chargeMinY+1)*scaleY);
+            ctx.strokeStyle = '#f1c40f';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([3,3]);
+            ctx.beginPath();
+            ctx.rect(chargeMinX*scaleX, chargeMinY*scaleY,
+                     (chargeMaxX-chargeMinX+1)*scaleX, (chargeMaxY-chargeMinY+1)*scaleY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            // 标签
+            ctx.font = '10px Microsoft YaHei, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#f1c40f';
+            ctx.fillText('充电区', (chargeMinX+chargeMaxX)/2*scaleX, chargeMinY*scaleY-4);
+            // 每个车位小点
+            for (let a = 0; a < cfg.num_agvs; a++) {
+                const sx = (1 + a % chargeCols) * scaleX;
+                const sy = (chargeMinY + Math.floor(a / chargeCols)) * scaleY;
+                ctx.fillStyle = '#f1c40f';
+                ctx.beginPath(); ctx.arc(sx + scaleX/2, sy + scaleY/2, 2, 0, 2*Math.PI); ctx.fill();
+            }
+
+            // ---- ③ 画AGV当前位置 (最上层) ----
+            // AGV起点 = 后端返回的路线第一段的from坐标（即充电区车位）
+            for (const agvId of Object.keys(routes)) {
+                if (!visibleAgvs.has(agvId)) continue;
+                const color = cfg.agv_colors[parseInt(agvId)];
+                const segs = routes[agvId];
+                const pos = (segs && segs.length > 0) ? segs[0].from : [3, 7];
+                const ax = pos[0]*scaleX, ay = pos[1]*scaleY;
+
+                // 白色外圈
+                ctx.fillStyle = '#0a0a12';
+                ctx.beginPath(); ctx.arc(ax, ay, 10, 0, 2*Math.PI); ctx.fill();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(ax, ay, 10, 0, 2*Math.PI); ctx.stroke();
+                // AGV圆圈
+                ctx.fillStyle = color;
+                ctx.beginPath(); ctx.arc(ax, ay, 7, 0, 2*Math.PI); ctx.fill();
+                ctx.fillStyle = '#0a0a12';
+                ctx.font = 'bold 9px Consolas';
+                ctx.textAlign = 'center';
+                ctx.fillText('A'+(parseInt(agvId)+1), ax, ay+3);
+            }
+
+            // ---- ④ AGV筛选按钮（多选） ----
+            const legendEl = document.getElementById('sched-map-legend');
+            const renderMapFn = () => renderMap(window._schedMapData);
+            const fSet = window._schedMapFilter;
+            const isAll = fSet.size === 0;
+            let html = `<span style="color:var(--cyber-neon-cyan);font:bold 11px var(--font-mono);margin-right:4px;">▼ 路线筛选</span>`;
+            html += `<span style="color:var(--cyber-text-dim);font:10px var(--font-mono);margin-right:10px;">（点击切换，可多选）</span>`;
+            // "全部"按钮
+            html += `<span data-agv-filter="all" style="cursor:pointer;padding:3px 10px;border-radius:4px;font:bold 11px var(--font-mono);margin-right:6px;border:1px solid ${isAll?'var(--cyber-neon-cyan)':'var(--cyber-border)'};color:${isAll?'#0a0a12':'var(--cyber-text-dim)'};background:${isAll?'var(--cyber-neon-cyan)':'transparent'};transition:all 0.15s;">全部</span>`;
+            for (let a = 0; a < cfg.num_agvs; a++) {
+                const agvKey = ''+a;
+                const isActive = fSet.has(agvKey);
+                const c = cfg.agv_colors[a];
+                html += `<span data-agv-filter="${agvKey}" style="cursor:pointer;padding:3px 10px;border-radius:4px;font:bold 11px var(--font-mono);margin-right:4px;border:1.5px solid ${isActive?c:'var(--cyber-border)'};color:${isActive?c:'var(--cyber-text-dim)'};background:${isActive?c+'33':'transparent'};transition:all 0.15s;">&#9632; AGV-${a+1}</span>`;
+            }
+            legendEl.innerHTML = html;
+
+            // 绑定点击事件（多选切换）
+            legendEl.querySelectorAll('[data-agv-filter]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const key = this.getAttribute('data-agv-filter');
+                    if (key === 'all') {
+                        // "全部"按钮：清空选中集 = 显示全部
+                        fSet.clear();
+                    } else {
+                        // 单个AGV：切换选中状态
+                        if (fSet.has(key)) {
+                            fSet.delete(key);
+                        } else {
+                            fSet.add(key);
+                        }
+                    }
+                    renderMapFn();
+                });
+            });
         }
 
         function renderGantt(data) {
-            const bestKey = data.iga ? 'iga' : (data.pso ? 'pso' : 'greedy');
+            const bestKey = getDisplayAlgoKey(data);
             const gantt = data[bestKey]?.gantt || [];
             const cfg = data.config;
+            const algoLabels = { greedy: '贪心基线', iga: 'IGA', pso: 'PSO', auto: '自动最优' };
+            const ganttTag = document.getElementById('sched-gantt-algo-tag');
+            if (ganttTag) ganttTag.textContent = algoLabels[bestKey] || bestKey;
             const ctx = document.getElementById('schedGanttChart');
             if (schedGanttChartInst) schedGanttChartInst.destroy();
 
-            const agvLabels = [...Array(cfg.num_agvs)].map((_,i) => 'AGV-'+(i+1));
-            const maxTime = Math.max(...gantt.map(g=>g.end_time), 1);
+            const numAgv = cfg.num_agvs || gantt.reduce((m,g)=>Math.max(m,g.agv_id+1),0);
+            const agvLabels = [...Array(numAgv)].map((_,i) => 'AGV-'+(i+1));
 
+            // 按AGV分组，每个AGV一个dataset，用stacked bar
             const datasets = [];
-            for (const g of gantt) {
-                datasets.push({
-                    label: `订单${g.order_id} (${g.pickup_name}→${g.delivery_name})`,
-                    data: [{ x: [g.start_time, g.end_time], y: 'AGV-'+(g.agv_id+1) }],
-                    backgroundColor: cfg.agv_colors[g.agv_id]+'cc',
-                    borderColor: cfg.agv_colors[g.agv_id],
-                    borderWidth: 1,
-                    barPercentage: 0.6,
+            for (let agv = 0; agv < numAgv; agv++) {
+                const tasks = gantt.filter(g => g.agv_id === agv).sort((a,b) => a.start_time - b.start_time);
+                const color = cfg.agv_colors[agv] || '#888';
+                // 空闲间隙 + 任务条: 用透明bar填充间隙，彩色bar表示任务
+                let cursor = 0;
+                const barData = [];
+                for (const t of tasks) {
+                    if (t.start_time > cursor) {
+                        barData.push({ x: [cursor, t.start_time], y: agvLabels[agv], bg: 'transparent' });
+                    }
+                    const isReturn = t.order_id === -1;
+                    barData.push({ x: [t.start_time, t.end_time], y: agvLabels[agv], bg: isReturn ? 'rgba(241,196,15,0.35)' : color+'dd',
+                                   tip: isReturn
+                                     ? `[返回] ${t.pickup_name}->${t.delivery_name} ${t.start_time}s-${t.end_time}s`
+                                     : `订单${t.order_id + 1} ${t.pickup_name}->${t.delivery_name} (${t.process_type||'送达'}) ${t.start_time}s-${t.end_time}s` });
+                    cursor = t.end_time;
+                }
+                 datasets.push({
+                    label: agvLabels[agv],
+                    data: barData.map(d => ({ x: d.x, y: d.y })),
+                    backgroundColor: barData.map(d => d.bg),
+                    borderColor: barData.map(d => d.bg === 'transparent' ? 'transparent' : (d.bg === 'rgba(241,196,15,0.35)' ? '#f1c40f' : color)),
+                    borderWidth: barData.map(d => d.bg === 'rgba(241,196,15,0.35)' ? 1 : 0),
+                    barPercentage: 0.7,
+                    categoryPercentage: 0.85,
+                    _tips: barData.map(d => d.tip || ''),
                 });
             }
 
@@ -986,11 +2263,26 @@
                     maintainAspectRatio: false,
                     plugins: {
                         legend: { display: false },
-                        tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw.x[0]}s - ${ctx.raw.x[1]}s` } }
+                        tooltip: { callbacks: {
+                            label: ctx2 => {
+                                const ds = datasets[ctx2.datasetIndex];
+                                return ds._tips?.[ctx2.dataIndex] || ctx2.dataset.label;
+                            }
+                        } }
                     },
                     scales: {
-                        x: { title: { display: true, text: '时间 (秒)' }, stacked: false, min: 0, ticks: { stepSize: 10 } },
-                        y: { stacked: false }
+                        x: {
+                            stacked: true,
+                            title: { display: true, text: '时间 (秒)', color: '#94a8c8' },
+                            min: 0,
+                            ticks: { stepSize: 10, color: '#94a8c8' },
+                            grid: { color: 'rgba(26,26,62,0.5)' }
+                        },
+                        y: {
+                            stacked: true,
+                            ticks: { color: '#94a8c8' },
+                            grid: { color: 'rgba(26,26,62,0.5)' }
+                        }
                     }
                 }
             });
@@ -1001,12 +2293,14 @@
             if (schedConvChartInst) schedConvChartInst.destroy();
 
             const datasets = [];
-            const colors = { iga: '#3498db', pso: '#e74c3c' };
+            const colors = { iga: '#00f0ff', pso: '#ff2a6d' };
             for (const key of ['iga','pso']) {
                 if (data[key]?.convergence) {
+                    // convergence现在直接记录makespan（秒），无需归一化
+                    const convData = data[key].convergence;
                     datasets.push({
                         label: key.toUpperCase(),
-                        data: data[key].convergence,
+                        data: convData,
                         borderColor: colors[key],
                         backgroundColor: 'transparent',
                         borderWidth: 2,
@@ -1020,14 +2314,35 @@
             const maxGen = Math.max(...datasets.map(d => d.data.length));
             schedConvChartInst = new Chart(ctx, {
                 type: 'line',
-                data: { labels: Array.from({length: maxGen}, (_,i)=>i+1), datasets },
+                // 收敛值: [0]=贪心基线, [1..120]=每代最优makespan
+                data: { labels: Array.from({length: maxGen}, (_,i)=>i), datasets },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { position: 'top' } },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { color: '#94a8c8', font: { family: "'Rajdhani','Microsoft YaHei',sans-serif" } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: items => `第 ${items[0].label} 代`,
+                                label: item => `${item.dataset.label}: ${item.raw}s`
+                            }
+                        }
+                    },
                     scales: {
-                        x: { title: { display: true, text: '迭代代数' } },
-                        y: { title: { display: true, text: 'Makespan (秒)' }, beginAtZero: false }
+                        x: {
+                            title: { display: true, text: '迭代代数', color: '#94a8c8' },
+                            ticks: { color: '#94a8c8', maxTicksLimit: 20 },
+                            grid: { color: 'rgba(26,26,62,0.3)' }
+                        },
+                        y: {
+                            title: { display: true, text: '完工时间 (秒)', color: '#94a8c8' },
+                            beginAtZero: false,
+                            ticks: { color: '#94a8c8' },
+                            grid: { color: 'rgba(26,26,62,0.3)' }
+                        }
                     }
                 }
             });
@@ -1035,30 +2350,123 @@
 
         function renderDetailTable(data) {
             const div = document.getElementById('sched-detail-table');
-            const bestKey = data.iga ? 'iga' : (data.pso ? 'pso' : 'greedy');
+            const bestKey = getDisplayAlgoKey(data);
             const r = data[bestKey];
             if (!r) { div.innerHTML = ''; return; }
+            const algoLabels = { greedy: '贪心基线', iga: 'IGA', pso: 'PSO', auto: '自动最优' };
+            const tableTag = document.getElementById('sched-table-algo-tag');
+            if (tableTag) tableTag.textContent = algoLabels[bestKey] || bestKey;
 
-            // 按AGV分组展示
             const cfg = data.config;
-            let html = '<table style="width:100%;border-collapse:collapse;font-size:13px;">';
-            html += '<tr style="background:#f0f0f0;"><th>AGV</th><th>分配订单数</th><th>总耗时</th><th>订单详情(取料→卸料)</th></tr>';
+            const makespan = r.makespan;
+
+            // ---- AGV筛选按钮（多选，与地图独立） ----
+            if (!window._schedDetailFilter) window._schedDetailFilter = new Set();
+            const filterEl = document.getElementById('sched-detail-filter');
+            const fSet = window._schedDetailFilter;
+            const isAll = fSet.size === 0;
+            let fhtml = '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 10px;background:var(--cyber-bg-card);border:1px solid var(--cyber-border);border-radius:4px;">';
+            fhtml += '<span style="color:var(--cyber-neon-cyan);font:bold 11px var(--font-mono);margin-right:4px;">▼ AGV筛选</span>';
+            fhtml += '<span style="color:var(--cyber-text-dim);font:10px var(--font-mono);margin-right:10px;">（点击切换，可多选）</span>';
+            fhtml += `<span data-detail-filter="all" style="cursor:pointer;padding:4px 12px;border-radius:4px;font:bold 12px var(--font-mono);margin-right:6px;border:1px solid ${isAll?'var(--cyber-neon-cyan)':'var(--cyber-border)'};color:${isAll?'#0a0a12':'var(--cyber-text-dim)'};background:${isAll?'var(--cyber-neon-cyan)':'transparent'};transition:all 0.15s;">全部</span>`;
             for (let a = 0; a < cfg.num_agvs; a++) {
+                const agvKey = ''+a;
+                const isActive = fSet.has(agvKey);
+                const c = cfg.agv_colors[a];
+                fhtml += `<span data-detail-filter="${agvKey}" style="cursor:pointer;padding:4px 12px;border-radius:4px;font:bold 12px var(--font-mono);margin-right:4px;border:1.5px solid ${isActive?c:'var(--cyber-border)'};color:${isActive?c:'var(--cyber-text-dim)'};background:${isActive?c+'33':'transparent'};transition:all 0.15s;">&#9632; AGV-${a+1}</span>`;
+            }
+            fhtml += '</div>';
+            filterEl.innerHTML = fhtml;
+
+            // 绑定筛选事件
+            filterEl.querySelectorAll('[data-detail-filter]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const key = this.getAttribute('data-detail-filter');
+                    if (key === 'all') {
+                        fSet.clear();
+                    } else {
+                        if (fSet.has(key)) fSet.delete(key);
+                        else fSet.add(key);
+                    }
+                    renderDetailTable(window._schedMapData);
+                });
+            });
+
+            // ---- 生成AGV卡片 ----
+            const showAll = fSet.size === 0;
+            let html = '<div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">';
+
+            for (let a = 0; a < cfg.num_agvs; a++) {
+                const agvKey = ''+a;
+                if (!showAll && !fSet.has(agvKey)) continue;
+
+                const color = cfg.agv_colors[a];
                 const agvGantt = (r.gantt||[]).filter(g=>g.agv_id===a).sort((x,y)=>x.start_time-y.start_time);
                 const totalTime = agvGantt.length>0 ? agvGantt[agvGantt.length-1].end_time : 0;
-                const detail = agvGantt.map(g=>`#${g.order_id}:${g.pickup_name}→${g.delivery_name}(${g.start_time}s-${g.end_time}s)`).join('<br>');
-                html += `<tr>
-                    <td style="color:${cfg.agv_colors[a]};font-weight:bold;">AGV-${a+1}</td>
-                    <td>${agvGantt.length}</td>
-                    <td>${totalTime}s</td>
-                    <td style="font-size:12px;">${detail||'-'}</td>
-                </tr>`;
+                const workTime = agvGantt.reduce((s,g) => s + (g.end_time - g.start_time), 0);
+                const idleTime = totalTime - workTime;
+                const util = totalTime > 0 ? Math.round(workTime / totalTime * 100) : 0;
+                const agvLoad = r.agv_loads ? r.agv_loads[a] : '-';
+
+                // 卡片容器
+                html += `<div style="background:var(--cyber-bg-card);border:1px solid ${color}55;border-left:3px solid ${color};border-radius:4px;overflow:hidden;">`;
+
+                // 卡片头部：AGV名称 + 指标
+                html += `<div style="display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding:10px 14px;background:${color}11;border-bottom:1px solid var(--cyber-border);">`;
+                html += `<span style="color:${color};font:bold 15px var(--font-display);letter-spacing:1px;">AGV-${a+1}</span>`;
+                html += `<span style="font:12px var(--font-mono);color:var(--cyber-text-dim);">任务数</span>`;
+                html += `<span style="font:bold 16px var(--font-mono);color:var(--cyber-text-primary);">${agvGantt.length}</span>`;
+                html += `<span style="font:12px var(--font-mono);color:var(--cyber-text-dim);">总耗时</span>`;
+                html += `<span style="font:bold 16px var(--font-mono);color:var(--cyber-neon-cyan);">${totalTime}s</span>`;
+                html += `<span style="font:12px var(--font-mono);color:var(--cyber-text-dim);">负载</span>`;
+                html += `<span style="font:bold 14px var(--font-mono);color:${agvLoad>cfg.agv_capacity?'var(--cyber-neon-red)':'var(--cyber-neon-green)'};">${agvLoad}/${cfg.agv_capacity||10}</span>`;
+                html += `<span style="font:12px var(--font-mono);color:var(--cyber-text-dim);">利用率</span>`;
+                html += `<span style="font:bold 14px var(--font-mono);color:var(--cyber-neon-yellow);">${util}%</span>`;
+                if (idleTime > 0) {
+                    html += `<span style="font:11px var(--font-mono);color:var(--cyber-text-dim);">(空闲${Math.round(idleTime)}s)</span>`;
+                }
+                html += `</div>`;
+
+                // 卡片内容：任务列表
+                if (agvGantt.length === 0) {
+                    html += '<div style="padding:14px;color:var(--cyber-text-dim);font:13px var(--font-ui);">// 无任务</div>';
+                } else {
+                    html += '<div style="padding:8px 14px;">';
+                    // 表头
+                    html += '<div style="display:grid;grid-template-columns:50px 1fr 1fr 110px 60px;gap:8px;padding:4px 0;border-bottom:1px solid var(--cyber-border);font:bold 11px var(--font-mono);color:var(--cyber-text-dim);text-transform:uppercase;">';
+                    html += '<span>#</span><span>路线</span><span>产品</span><span>时间</span><span>耗时</span>';
+                    html += '</div>';
+                    // 任务行
+                    for (let i = 0; i < agvGantt.length; i++) {
+                        const g = agvGantt[i];
+                        const isReturn = g.order_id === -1;
+                        const dur = Math.round(g.end_time - g.start_time);
+                        const oid = isReturn ? '' : '订单' + (g.order_id + 1);
+                        const route = isReturn
+                            ? `<span style="color:var(--cyber-neon-yellow);">[返回]</span> ${g.pickup_name||''} &rarr; ${g.delivery_name||''}`
+                            : `${g.pickup_name||''} &rarr; ${g.delivery_name||''}`;
+                        const product = isReturn ? '<span style="color:var(--cyber-text-dim);">空车返回</span>' : (g.product_name || '-');
+                        const timeStr = `${g.start_time}s-${g.end_time}s`;
+                        const rowBg = isReturn ? 'rgba(241,196,15,0.06)' : (i % 2 === 0 ? 'transparent' : 'rgba(0,240,255,0.02)');
+
+                        html += `<div style="display:grid;grid-template-columns:50px 1fr 1fr 110px 60px;gap:8px;padding:6px 0;border-bottom:1px solid rgba(26,26,62,0.3);background:${rowBg};font-size:13px;align-items:center;">`;
+                        html += `<span style="font:bold 12px var(--font-mono);color:${color};">${oid}</span>`;
+                        html += `<span style="font:13px var(--font-ui);color:var(--cyber-text-primary);">${route}</span>`;
+                        html += `<span style="font:12px var(--font-ui);color:var(--cyber-text-secondary);">${product}</span>`;
+                        html += `<span style="font:12px var(--font-mono);color:var(--cyber-text-dim);">${timeStr}</span>`;
+                        html += `<span style="font:bold 12px var(--font-mono);color:${isReturn?'var(--cyber-neon-yellow)':'var(--cyber-neon-cyan)'};">${dur}s</span>`;
+                        html += '</div>';
+                    }
+                    html += '</div>';
+                }
+
+                html += '</div>'; // 卡片结束
             }
-            html += '</table>';
+
+            html += '</div>';
             div.innerHTML = html;
         }
 
-        // 切换到调度页面时自动触发一次优化
         const origSwitchPage = switchPage;
         switchPage = function(pageId) {
             origSwitchPage(pageId);
@@ -1067,40 +2475,791 @@
             }
         };
 
-        // ======================= AI 助手聊天逻辑 =======================
         const aiBubble = document.getElementById('ai-chat-bubble');
         const aiWindow = document.getElementById('ai-chat-window');
         const aiClose = document.getElementById('ai-chat-close');
         const aiInput = document.getElementById('ai-chat-input');
         const aiSend = document.getElementById('ai-chat-send');
         const aiMessages = document.getElementById('ai-chat-messages');
+        const cyberPet = document.getElementById('cyber-pet');
+        const petStatus = document.getElementById('pet-status-indicator');
+        const petTooltip = document.getElementById('pet-tooltip');
 
         let aiChatHistory = [];
         let aiIsSending = false;
 
+        const petAvatarSvg = '<svg class="ai-msg-avatar" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="ava-face-grad" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#f5d6a8"/><stop offset="100%" stop-color="#b8864a"/></radialGradient><radialGradient id="ava-eye-grad" cx="40%" cy="35%" r="50%"><stop offset="0%" stop-color="#ff9f43"/><stop offset="100%" stop-color="#c45e10"/></radialGradient></defs><ellipse cx="40" cy="44" rx="24" ry="22" fill="url(#ava-face-grad)" stroke="#ff9f43" stroke-width="0.6"/><circle cx="40" cy="22" r="3.5" fill="#ff9f43"/><ellipse cx="33" cy="40" rx="4.5" ry="5" fill="url(#ava-eye-grad)"/><ellipse cx="31.8" cy="38.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.85"/><ellipse cx="47" cy="40" rx="4.5" ry="5" fill="url(#ava-eye-grad)"/><ellipse cx="45.8" cy="38.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.85"/><path d="M 36 50 Q 40 54 44 50" stroke="#ff9f43" stroke-width="1" fill="none" opacity="0.7"/></svg>';
+
+        function setPetState(state) {
+            cyberPet.classList.remove('state-thinking', 'state-responding', 'state-clicked');
+            petStatus.classList.remove('thinking', 'responding');
+            if (state === 'thinking') {
+                cyberPet.classList.add('state-thinking');
+                petStatus.classList.add('thinking');
+                petTooltip.textContent = '// 思考中...';
+            } else if (state === 'responding') {
+                cyberPet.classList.add('state-responding');
+                petStatus.classList.add('responding');
+                petTooltip.textContent = '// 回复中...';
+            } else if (state === 'clicked') {
+                cyberPet.classList.add('state-clicked');
+                petTooltip.textContent = '// AI 助手在线';
+                setTimeout(() => cyberPet.classList.remove('state-clicked'), 500);
+            } else {
+                petTooltip.textContent = '// AI 助手在线';
+            }
+        }
+
         aiBubble.addEventListener('click', () => {
-            aiWindow.classList.remove('ai-chat-hidden');
-            aiWindow.classList.add('ai-chat-visible');
-            aiBubble.style.display = 'none';
-            aiInput.focus();
+            setPetState('clicked');
+            // Hide welcome bubble
+            const welcomeBubble = document.getElementById('ai-welcome-bubble');
+            if (welcomeBubble) {
+                welcomeBubble.classList.remove('ai-welcome-bubble-visible');
+                welcomeBubble.classList.add('ai-welcome-bubble-hidden');
+            }
+            setTimeout(() => {
+                aiWindow.classList.remove('ai-chat-hidden');
+                aiWindow.classList.add('ai-chat-visible');
+                aiBubble.style.display = 'none';
+                aiInput.focus();
+            }, 200);
         });
 
         aiClose.addEventListener('click', () => {
             aiWindow.classList.remove('ai-chat-visible');
             aiWindow.classList.add('ai-chat-hidden');
-            aiBubble.style.display = 'flex';
+            aiBubble.style.display = 'block';
+            setPetState('idle');
         });
+
+        // ==================== AI聊天窗口缩放 ====================
+        (function() {
+            const resizeHandle = document.getElementById('ai-chat-resize-handle');
+            const fullscreenBtn = document.getElementById('ai-chat-fullscreen');
+            let isResizing = false;
+            let isFullscreen = false;
+            let savedState = null;
+
+            // 从localStorage恢复尺寸
+            const savedW = localStorage.getItem('ai_chat_w');
+            const savedH = localStorage.getItem('ai_chat_h');
+            if (savedW && savedH) {
+                aiWindow.style.width = savedW + 'px';
+                aiWindow.style.height = savedH + 'px';
+            }
+
+            // 拖拽缩放
+            resizeHandle.addEventListener('mousedown', (e) => {
+                isResizing = true;
+                const startX = e.clientX;
+                const startY = e.clientY;
+                const startW = aiWindow.offsetWidth;
+                const startH = aiWindow.offsetHeight;
+                document.body.style.userSelect = 'none';
+                document.body.style.cursor = 'nwse-resize';
+
+                function onMouseMove(ev) {
+                    if (!isResizing) return;
+                    // 左上角拖拽：鼠标向左→变宽，向上→变高
+                    const newW = Math.max(320, startW + (startX - ev.clientX));
+                    const newH = Math.max(400, startH + (startY - ev.clientY));
+                    // 限制不超过视口
+                    const maxW = window.innerWidth - 60;
+                    const maxH = window.innerHeight - 60;
+                    aiWindow.style.width = Math.min(newW, maxW) + 'px';
+                    aiWindow.style.height = Math.min(newH, maxH) + 'px';
+                }
+                function onMouseUp() {
+                    isResizing = false;
+                    document.body.style.userSelect = '';
+                    document.body.style.cursor = '';
+                    localStorage.setItem('ai_chat_w', aiWindow.offsetWidth);
+                    localStorage.setItem('ai_chat_h', aiWindow.offsetHeight);
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.removeEventListener('mouseup', onMouseUp);
+                }
+                document.addEventListener('mousemove', onMouseMove);
+                document.addEventListener('mouseup', onMouseUp);
+                e.preventDefault();
+            });
+
+            // 全屏切换
+            fullscreenBtn.addEventListener('click', () => {
+                if (!isFullscreen) {
+                    savedState = {
+                        width: aiWindow.style.width,
+                        height: aiWindow.style.height,
+                        bottom: aiWindow.style.bottom,
+                        right: aiWindow.style.right
+                    };
+                    aiWindow.style.width = '100vw';
+                    aiWindow.style.height = '100vh';
+                    aiWindow.style.bottom = '0';
+                    aiWindow.style.right = '0';
+                    aiWindow.style.borderRadius = '0';
+                    fullscreenBtn.textContent = '⤡';
+                    isFullscreen = true;
+                } else {
+                    if (savedState) {
+                        aiWindow.style.width = savedState.width || '520px';
+                        aiWindow.style.height = savedState.height || '620px';
+                    } else {
+                        aiWindow.style.width = '520px';
+                        aiWindow.style.height = '620px';
+                    }
+                    aiWindow.style.bottom = '30px';
+                    aiWindow.style.right = '30px';
+                    aiWindow.style.borderRadius = '4px';
+                    fullscreenBtn.textContent = '⤢';
+                    isFullscreen = false;
+                }
+            });
+        })();
+
+        // Welcome bubble logic
+        const welcomeBubble = document.getElementById('ai-welcome-bubble');
+        const welcomeText = document.getElementById('ai-welcome-text');
+
+        // Click welcome bubble to open chat
+        welcomeBubble.addEventListener('click', () => {
+            welcomeBubble.classList.remove('ai-welcome-bubble-visible');
+            welcomeBubble.classList.add('ai-welcome-bubble-hidden');
+            setPetState('clicked');
+            setTimeout(() => {
+                aiWindow.classList.remove('ai-chat-hidden');
+                aiWindow.classList.add('ai-chat-visible');
+                aiBubble.style.display = 'none';
+                aiInput.focus();
+            }, 200);
+        });
+
+        // Show welcome bubble after page load with username
+        function showWelcomeBubble() {
+            fetch('http://localhost:8000/api/users/me', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            })
+            .then(res => res.ok ? res.json() : { username: '用户' })
+            .then(user => {
+                welcomeText.textContent = `${user.username}你好，我是网页智能管理助手豆包，请点击我开始与我交流吧`;
+                setTimeout(() => {
+                    welcomeBubble.classList.remove('ai-welcome-bubble-hidden');
+                    welcomeBubble.classList.add('ai-welcome-bubble-visible');
+                }, 500);
+            })
+            .catch(() => {
+                welcomeText.textContent = '你好，我是网页智能管理助手豆包，请点击我开始与我交流吧';
+                setTimeout(() => {
+                    welcomeBubble.classList.remove('ai-welcome-bubble-hidden');
+                    welcomeBubble.classList.add('ai-welcome-bubble-visible');
+                }, 500);
+            });
+        }
+
+        showWelcomeBubble();
+
+        // ==================== 轻量级 Markdown 渲染 ====================
+        function renderMarkdown(text) {
+            if (!text) return '';
+            // 先转义HTML特殊字符
+            let html = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+            // 代码块 (```...```)
+            html = html.replace(/```([\s\S]*?)```/g, function(m, code) {
+                return '<pre class="md-code-block"><code>' + code.trim() + '</code></pre>';
+            });
+
+            // 行内代码 (`code`)
+            html = html.replace(/`([^`]+)`/g, '<code class="md-code-inline">$1</code>');
+
+            // 表格处理 (| col1 | col2 | \n |---|---| \n | val1 | val2 |)
+            const lines = html.split('\n');
+            let result = [];
+            let i = 0;
+            while (i < lines.length) {
+                const line = lines[i].trim();
+                // 检测表格起始行（包含|且不是分隔线）
+                if (line.startsWith('|') && line.endsWith('|') && line.split('|').length >= 3) {
+                    // 检查下一行是否是分隔线 |---|---|
+                    if (i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
+                        // 解析表格
+                        const headerCells = line.slice(1, -1).split('|').map(c => c.trim());
+                        let tableHtml = '<table class="md-table"><thead><tr>';
+                        headerCells.forEach(cell => {
+                            tableHtml += '<th>' + cell + '</th>';
+                        });
+                        tableHtml += '</tr></thead><tbody>';
+                        i += 2; // 跳过表头和分隔线
+                        while (i < lines.length && lines[i].trim().startsWith('|') && lines[i].trim().endsWith('|')) {
+                            const rowCells = lines[i].trim().slice(1, -1).split('|').map(c => c.trim());
+                            tableHtml += '<tr>';
+                            rowCells.forEach(cell => {
+                                // 还原加粗等内联格式
+                                tableHtml += '<td>' + cell + '</td>';
+                            });
+                            tableHtml += '</tr>';
+                            i++;
+                        }
+                        tableHtml += '</tbody></table>';
+                        result.push(tableHtml);
+                        continue;
+                    }
+                }
+
+                // 标题 (### / ## / #)
+                if (/^###\s+/.test(line)) {
+                    result.push('<h4 class="md-h4">' + line.replace(/^###\s+/, '') + '</h4>');
+                    i++; continue;
+                }
+                if (/^##\s+/.test(line)) {
+                    result.push('<h3 class="md-h3">' + line.replace(/^##\s+/, '') + '</h3>');
+                    i++; continue;
+                }
+                if (/^#\s+/.test(line)) {
+                    result.push('<h3 class="md-h3">' + line.replace(/^#\s+/, '') + '</h3>');
+                    i++; continue;
+                }
+
+                // 无序列表 (- item 或 * item)
+                if (/^[-*]\s+/.test(line)) {
+                    let listHtml = '<ul class="md-list">';
+                    while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+                        listHtml += '<li>' + lines[i].trim().replace(/^[-*]\s+/, '') + '</li>';
+                        i++;
+                    }
+                    listHtml += '</ul>';
+                    result.push(listHtml);
+                    continue;
+                }
+
+                // 有序列表 (1. item)
+                if (/^\d+\.\s+/.test(line)) {
+                    let listHtml = '<ol class="md-list">';
+                    while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+                        listHtml += '<li>' + lines[i].trim().replace(/^\d+\.\s+/, '') + '</li>';
+                        i++;
+                    }
+                    listHtml += '</ol>';
+                    result.push(listHtml);
+                    continue;
+                }
+
+                // 分隔线 (---)
+                if (/^---+$/.test(line)) {
+                    result.push('<hr class="md-hr">');
+                    i++; continue;
+                }
+
+                // 普通段落
+                result.push(line);
+                i++;
+            }
+
+            html = result.join('\n');
+
+            // 加粗 (**text**)
+            html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            // 斜体 (*text*)
+            html = html.replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>');
+
+            // 换行处理：连续两个换行→段落分隔，单个换行→<br>
+            // 先保护表格、列表、代码块、标题内部的换行
+            html = html.replace(/\n/g, '§§BREAK§§');
+            // 表格、列表、pre内部不换行
+            html = html.replace(/(<table[\s\S]*?<\/table>)/g, function(m) { return m.replace(/§§BREAK§§/g, ''); });
+            html = html.replace(/(<ul[\s\S]*?<\/ul>)/g, function(m) { return m.replace(/§§BREAK§§/g, ''); });
+            html = html.replace(/(<ol[\s\S]*?<\/ol>)/g, function(m) { return m.replace(/§§BREAK§§/g, ''); });
+            html = html.replace(/(<pre[\s\S]*?<\/pre>)/g, function(m) { return m.replace(/§§BREAK§§/g, ''); });
+            html = html.replace(/(<h[34][\s\S]*?<\/h[34]>)/g, function(m) { return m.replace(/§§BREAK§§/g, ''); });
+            html = html.replace(/(<hr[^>]*>)/g, function(m) { return m.replace(/§§BREAK§§/g, ''); });
+
+            // 连续两个换行→段落分隔
+            html = html.replace(/§§BREAK§§§§BREAK§§/g, '</p><p class="md-p">');
+            // 单个换行→<br>
+            html = html.replace(/§§BREAK§§/g, '<br>');
+            // 移除段落标签周围的空段落
+            html = html.replace(/<br>\s*<\/p>/g, '</p>');
+            html = html.replace(/<p class="md-p">\s*<\/p>/g, '');
+
+            // 包装在段落中
+            html = '<p class="md-p">' + html + '</p>';
+            // 修复表格等块级元素不被p标签包裹
+            html = html.replace(/<p class="md-p">(\s*<(?:table|ul|ol|pre|h[34]|hr))/g, '$1');
+            html = html.replace(/(<\/(?:table|ul|ol|pre|h[34]|hr)>)\s*<\/p>/g, '$1');
+
+            return html;
+        }
 
         function appendAiMessage(content, isUser) {
             const msgDiv = document.createElement('div');
             msgDiv.className = isUser ? 'ai-msg ai-msg-user' : 'ai-msg ai-msg-bot';
+            if (!isUser) {
+                const avatarWrap = document.createElement('span');
+                avatarWrap.innerHTML = petAvatarSvg;
+                msgDiv.appendChild(avatarWrap.firstElementChild);
+            }
             const contentDiv = document.createElement('div');
             contentDiv.className = 'ai-msg-content';
-            contentDiv.innerHTML = content;
+            contentDiv.innerHTML = isUser ? content : renderMarkdown(content);
             msgDiv.appendChild(contentDiv);
+
+            // 为AI消息添加喇叭按钮
+            if (!isUser) {
+                const speakBtn = document.createElement('button');
+                speakBtn.className = 'ai-speak-btn';
+                speakBtn.title = '朗读此消息';
+                speakBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+                speakBtn.addEventListener('click', () => {
+                    const text = contentDiv.innerText || contentDiv.textContent;
+                    speakText(text, speakBtn);
+                });
+                msgDiv.appendChild(speakBtn);
+            }
+
             aiMessages.appendChild(msgDiv);
             aiMessages.scrollTop = aiMessages.scrollHeight;
             return contentDiv;
+        }
+
+        // ==================== TTS 语音播放 ====================
+        let currentTtsAudio = null;
+
+        // --- 自定义下拉框 ---
+        const mimoVoiceTrigger = document.getElementById('mimo-voice-trigger');
+        const mimoVoicePanel = document.getElementById('mimo-voice-panel');
+        const mimoCloneArea = document.getElementById('mimo-clone-area');
+        const mimoCloneStatus = document.getElementById('mimo-clone-status');
+        const mimoCloneClear = document.getElementById('mimo-clone-clear');
+        const mimoCloneFile = document.getElementById('mimo-clone-file');
+        const ttsProviderSelect = document.getElementById('tts-provider-select');
+        const mimoStyleRow = document.getElementById('mimo-style-row');
+        const savedProvider = localStorage.getItem('tts_provider') || 'volc';
+        const savedVoice = localStorage.getItem('mimo_voice') || '冰糖';
+        let currentMimoVoice = savedVoice;
+
+        ttsProviderSelect.value = savedProvider;
+        if (savedProvider === 'mimo') mimoStyleRow.style.display = 'flex';
+
+        // 初始化下拉显示
+        updateVoiceTrigger();
+        if (savedVoice === '__clone__') { mimoCloneArea.style.display = 'flex'; checkCloneStatus(); }
+
+        ttsProviderSelect.addEventListener('change', () => {
+            const provider = ttsProviderSelect.value;
+            localStorage.setItem('tts_provider', provider);
+            mimoStyleRow.style.display = provider === 'mimo' ? 'flex' : 'none';
+        });
+
+        // 下拉打开/关闭
+        mimoVoiceTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const open = mimoVoicePanel.style.display === 'block';
+            mimoVoicePanel.style.display = open ? 'none' : 'block';
+        });
+        document.addEventListener('click', () => {
+            mimoVoicePanel.style.display = 'none';
+        });
+
+        // 选项点击
+        mimoVoicePanel.querySelectorAll('.mimo-voice-option').forEach(opt => {
+            opt.addEventListener('click', (e) => {
+                e.stopPropagation();
+                currentMimoVoice = opt.dataset.value;
+                localStorage.setItem('mimo_voice', currentMimoVoice);
+                updateVoiceTrigger();
+                mimoVoicePanel.style.display = 'none';
+
+                // 显示/隐藏克隆区域
+                if (currentMimoVoice === '__clone__') {
+                    mimoCloneArea.style.display = 'flex';
+                    checkCloneStatus();
+                } else {
+                    mimoCloneArea.style.display = 'none';
+                }
+            });
+        });
+
+        function updateVoiceTrigger() {
+            const v = currentMimoVoice;
+            if (v === '__clone__') {
+                mimoVoiceTrigger.innerHTML = '🎤 自定义复刻 ▾';
+                mimoVoiceTrigger.classList.add('mimo-clone-active');
+            } else {
+                mimoVoiceTrigger.innerHTML = v + ' ▾';
+                mimoVoiceTrigger.classList.remove('mimo-clone-active');
+            }
+            // 高亮当前选中项
+            mimoVoicePanel.querySelectorAll('.mimo-voice-option').forEach(o => {
+                o.classList.toggle('mimo-voice-active', o.dataset.value === v);
+            });
+        }
+
+        // --- 克隆音频上传 ---
+        async function checkCloneStatus() {
+            try {
+                const resp = await fetch('http://localhost:8000/api/ai/tts/clone-voice', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await resp.json();
+                if (data.has_clone) {
+                    mimoCloneStatus.textContent = '已上传';
+                    mimoCloneStatus.style.color = 'var(--cyber-neon-green)';
+                    mimoCloneClear.style.display = 'inline-block';
+                } else {
+                    mimoCloneStatus.textContent = '未上传';
+                    mimoCloneStatus.style.color = 'var(--cyber-text-dim)';
+                    mimoCloneClear.style.display = 'none';
+                }
+            } catch (e) {
+                mimoCloneStatus.textContent = '检查失败';
+            }
+        }
+
+        mimoCloneFile.addEventListener('change', async () => {
+            const file = mimoCloneFile.files[0];
+            if (!file) return;
+            mimoCloneStatus.textContent = '上传中...';
+            const formData = new FormData();
+            formData.append('file', file);
+            try {
+                const resp = await fetch('http://localhost:8000/api/ai/tts/clone-voice', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+                const data = await resp.json();
+                if (resp.ok) {
+                    mimoCloneStatus.textContent = '已上传';
+                    mimoCloneStatus.style.color = 'var(--cyber-neon-green)';
+                    mimoCloneClear.style.display = 'inline-block';
+                } else {
+                    mimoCloneStatus.textContent = data.detail || '上传失败';
+                    mimoCloneStatus.style.color = 'var(--cyber-neon-red)';
+                }
+            } catch (e) {
+                mimoCloneStatus.textContent = '上传失败';
+                mimoCloneStatus.style.color = 'var(--cyber-neon-red)';
+            }
+        });
+
+        mimoCloneClear.addEventListener('click', async () => {
+            try {
+                await fetch('http://localhost:8000/api/ai/tts/clone-voice', {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                mimoCloneStatus.textContent = '未上传';
+                mimoCloneStatus.style.color = 'var(--cyber-text-dim)';
+                mimoCloneClear.style.display = 'none';
+            } catch (e) {
+                console.error('清除失败', e);
+            }
+        });
+
+        function stopTts() {
+            if (currentTtsAudio) {
+                currentTtsAudio.pause();
+                currentTtsAudio = null;
+            }
+        }
+
+        function getTtsProvider() {
+            return localStorage.getItem('tts_provider') || 'volc';
+        }
+
+        function getMimoStyle() {
+            const input = document.getElementById('mimo-style-input');
+            return input ? input.value.trim() : '';
+        }
+
+        function getMimoVoice() {
+            return localStorage.getItem('mimo_voice') || '冰糖';
+        }
+
+        async function speakText(text, btnElement) {
+            stopTts();
+            if (!text.trim()) return;
+
+            const provider = getTtsProvider();
+            const style = getMimoStyle();
+            const voice = getMimoVoice();
+
+            const originalHtml = btnElement ? btnElement.innerHTML : null;
+            if (btnElement) {
+                btnElement.classList.add('speaking');
+                btnElement.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+            }
+
+            try {
+                let url = `http://localhost:8000/api/ai/tts?text=${encodeURIComponent(text)}&provider=${provider}`;
+                if (provider === 'mimo') {
+                    url += `&voice=${encodeURIComponent(voice)}`;
+                    if (style) {
+                        url += `&style=${encodeURIComponent(style)}`;
+                    }
+                }
+                const resp = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!resp.ok) {
+                    const err = await resp.json().catch(() => ({}));
+                    console.error('TTS错误:', err.detail || resp.statusText);
+                    return;
+                }
+                const blob = await resp.blob();
+                const audioUrl = URL.createObjectURL(blob);
+                currentTtsAudio = new Audio(audioUrl);
+                currentTtsAudio.onended = () => {
+                    currentTtsAudio = null;
+                    if (btnElement) {
+                        btnElement.classList.remove('speaking');
+                        btnElement.innerHTML = originalHtml;
+                    }
+                };
+                currentTtsAudio.onerror = () => {
+                    currentTtsAudio = null;
+                    if (btnElement) {
+                        btnElement.classList.remove('speaking');
+                        btnElement.innerHTML = originalHtml;
+                    }
+                };
+                await currentTtsAudio.play();
+            } catch (e) {
+                console.error('TTS播放失败:', e);
+                if (btnElement) {
+                    btnElement.classList.remove('speaking');
+                    btnElement.innerHTML = originalHtml;
+                }
+            }
+        }
+
+        // ==================== 语音输入（ASR） ====================
+        const voiceBtn = document.getElementById('ai-voice-btn');
+        let isRecording = false;
+        let audioContext = null;
+        let scriptProcessor = null;
+        let mediaStream = null;
+        let pcmChunks = [];
+        const SAMPLE_RATE = 16000; // 16kHz，ASR最佳采样率
+        const NUM_CHANNELS = 1;    // 单声道
+        const BITS_PER_SAMPLE = 16;
+        const MAX_RECORD_DURATION = 30000; // 最长30秒
+
+        let recordTimer = null;
+        let recordStartMs = 0;
+        const MIN_RECORD_MS = 600; // 最短录音时长（太短ASR无法识别）
+
+        voiceBtn.addEventListener('click', async () => {
+            if (isRecording) {
+                stopRecording();
+                return;
+            }
+            // 防止 AudioContext 还在关闭中就创建新的
+            if (audioContext) {
+                aiInput.placeholder = '请稍候...';
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                startRecording(stream);
+            } catch (e) {
+                console.error('麦克风权限获取失败:', e);
+                alert('无法访问麦克风，请检查浏览器权限设置');
+            }
+        });
+
+        function pcmToWavBlob(pcmBuffer, sampleRate, numChannels, bitsPerSample) {
+            const byteRate = sampleRate * numChannels * bitsPerSample / 8;
+            const blockAlign = numChannels * bitsPerSample / 8;
+            const dataSize = pcmBuffer.byteLength;
+            const fileSize = 36 + dataSize;
+            const buf = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buf);
+
+            // RIFF header
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, fileSize, true);
+            writeString(view, 8, 'WAVE');
+
+            // fmt chunk (PCM format)
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, bitsPerSample, true);
+
+            // data chunk
+            writeString(view, 36, 'data');
+            view.setUint32(40, dataSize, true);
+
+            // PCM samples
+            const dst = new Uint8Array(buf, 44);
+            dst.set(new Uint8Array(pcmBuffer));
+
+            return new Blob([buf], { type: 'audio/wav' });
+        }
+
+        function writeString(view, offset, str) {
+            for (let i = 0; i < str.length; i++) {
+                view.setUint8(offset + i, str.charCodeAt(i));
+            }
+        }
+
+        function float32ToInt16(float32Array) {
+            const buf = new Int16Array(float32Array.length);
+            for (let i = 0; i < float32Array.length; i++) {
+                const s = Math.max(-1, Math.min(1, float32Array[i]));
+                buf[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+            }
+            return buf;
+        }
+
+        function startRecording(stream) {
+            isRecording = true;
+            pcmChunks = [];
+            mediaStream = stream;
+            voiceBtn.classList.add('recording');
+            aiInput.placeholder = '正在录音...';
+
+            audioContext = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: SAMPLE_RATE });
+            const source = audioContext.createMediaStreamSource(stream);
+
+            // 输入增益：提升音量（避免过大导致削波）
+            const inputGain = audioContext.createGain();
+            inputGain.gain.value = 2.0;
+
+            // 静音输出：ScriptProcessor 必须连到 destination 才触发回调，但不要让声音从喇叭出来
+            const muteOut = audioContext.createGain();
+            muteOut.gain.value = 0;
+
+            scriptProcessor = audioContext.createScriptProcessor(4096, 1, 1);
+            let downSampleResidual = [];
+
+            scriptProcessor.onaudioprocess = (e) => {
+                const input = e.inputBuffer.getChannelData(0);
+                const inputRate = audioContext.sampleRate;
+                const ratio = inputRate / SAMPLE_RATE;
+
+                // 降采样，带线性插值
+                downSampleResidual.push(...input);
+                while (downSampleResidual.length >= ratio) {
+                    const outLen = Math.floor(downSampleResidual.length / ratio);
+                    const resampled = new Float32Array(outLen);
+                    for (let i = 0; i < outLen; i++) {
+                        const pos = i * ratio;
+                        const idx = Math.floor(pos);
+                        const frac = pos - idx;
+                        // 线性插值
+                        const a = downSampleResidual[idx] || 0;
+                        const b = downSampleResidual[idx + 1] || a;
+                        resampled[i] = a + frac * (b - a);
+                    }
+                    pcmChunks.push(float32ToInt16(resampled));
+                    downSampleResidual = downSampleResidual.slice(Math.floor(outLen * ratio));
+                }
+            };
+
+            source.connect(inputGain);
+            inputGain.connect(scriptProcessor);
+            scriptProcessor.connect(muteOut);
+            muteOut.connect(audioContext.destination);
+
+            recordStartMs = Date.now();
+            recordTimer = setTimeout(() => {
+                if (isRecording) stopRecording();
+            }, MAX_RECORD_DURATION);
+        }
+
+        async function stopRecording() {
+            if (!isRecording) return;
+            isRecording = false;
+            clearTimeout(recordTimer);
+            const durMs = Date.now() - recordStartMs;
+
+            if (scriptProcessor) {
+                scriptProcessor.disconnect();
+                scriptProcessor = null;
+            }
+            // 等待 AudioContext 完全关闭后再允许下次录音
+            if (audioContext) {
+                const ctx = audioContext;
+                audioContext = null;
+                try { await ctx.close(); } catch (_) {}
+            }
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(t => t.stop());
+                mediaStream = null;
+            }
+
+            voiceBtn.classList.remove('recording');
+
+            // 录音太短，不发送
+            if (durMs < MIN_RECORD_MS) {
+                aiInput.placeholder = '说话时间太短，请重试';
+                setTimeout(() => { aiInput.placeholder = '输入指令...'; }, 2000);
+                pcmChunks = [];
+                return;
+            }
+
+            if (pcmChunks.length === 0) {
+                aiInput.placeholder = '未录制到音频';
+                setTimeout(() => { aiInput.placeholder = '输入指令...'; }, 2000);
+                return;
+            }
+
+            // 合并PCM片段并生成WAV Blob
+            const totalLen = pcmChunks.reduce((sum, c) => sum + c.length, 0);
+            const merged = new Int16Array(totalLen);
+            let offset = 0;
+            for (const chunk of pcmChunks) {
+                merged.set(chunk, offset);
+                offset += chunk.length;
+            }
+            const wavBlob = pcmToWavBlob(merged.buffer, SAMPLE_RATE, NUM_CHANNELS, BITS_PER_SAMPLE);
+            pcmChunks = [];
+            sendAsrRequest(wavBlob);
+        }
+
+        async function sendAsrRequest(blob) {
+            const formData = new FormData();
+            formData.append('file', blob, 'recording.wav');
+
+            voiceBtn.classList.add('processing');
+            aiInput.placeholder = '识别中...';
+
+            try {
+                const resp = await fetch('http://localhost:8000/api/ai/asr?language=zh', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+
+                if (!resp.ok) {
+                    const err = await resp.json().catch(() => ({}));
+                    console.error('ASR错误:', err.detail || resp.statusText);
+                    aiInput.placeholder = '识别失败，请重试';
+                    setTimeout(() => { aiInput.placeholder = '输入指令...'; }, 2000);
+                    return;
+                }
+
+                const data = await resp.json();
+                if (data.text && data.text.trim()) {
+                    aiInput.value = data.text.trim();
+                    aiInput.focus();
+                } else {
+                    aiInput.placeholder = '未识别到语音';
+                    setTimeout(() => { aiInput.placeholder = '输入指令...'; }, 2000);
+                }
+            } catch (e) {
+                console.error('ASR请求失败:', e);
+                aiInput.placeholder = '识别失败，请重试';
+                setTimeout(() => { aiInput.placeholder = '输入指令...'; }, 2000);
+            } finally {
+                voiceBtn.classList.remove('processing');
+            }
         }
 
         async function sendAiMessage() {
@@ -1115,7 +3274,8 @@
             appendAiMessage(text, true);
             aiChatHistory.push({ role: 'user', content: text });
 
-            const botContentDiv = appendAiMessage('思考中...', false);
+            setPetState('thinking');
+            const botContentDiv = appendAiMessage('处理中...', false);
             botContentDiv.classList.add('ai-typing');
 
             try {
@@ -1135,9 +3295,11 @@
                     aiChatHistory.pop();
                     aiIsSending = false;
                     aiSend.disabled = false;
+                    setPetState('idle');
                     return;
                 }
 
+                setPetState('responding');
                 const reader = response.body.getReader();
                 const decoder = new TextDecoder();
                 let fullText = '';
@@ -1159,18 +3321,28 @@
                             const data = JSON.parse(jsonStr);
                             if (data.token) {
                                 fullText += data.token;
-                                botContentDiv.innerHTML = fullText;
+                                botContentDiv.innerHTML = renderMarkdown(fullText);
                                 aiMessages.scrollTop = aiMessages.scrollHeight;
                             } else if (data.error) {
                                 fullText += '\n[错误: ' + data.error + ']';
-                                botContentDiv.innerHTML = fullText;
+                                botContentDiv.innerHTML = renderMarkdown(fullText);
                             }
                         } catch (e) {}
                     }
                 }
 
                 botContentDiv.classList.remove('ai-typing');
+                // 过滤模型输出中的内部错误文本
+                fullText = fullText.replace(/\[错误:\s*[^\]]*\]/g, '').trim();
+                fullText = fullText.replace(/\[Error:\s*[^\]]*\]/g, '').trim();
                 aiChatHistory.push({ role: 'assistant', content: fullText });
+
+                // 自动朗读
+                const autoToggle = document.getElementById('tts-auto-toggle');
+                if (autoToggle && autoToggle.checked && fullText.trim()) {
+                    const speakBtn = botContentDiv.parentElement.querySelector('.ai-speak-btn');
+                    speakText(fullText, speakBtn);
+                }
 
             } catch (error) {
                 botContentDiv.innerHTML = '网络错误，请检查后端是否启动';
@@ -1179,6 +3351,7 @@
 
             aiIsSending = false;
             aiSend.disabled = false;
+            setPetState('idle');
             aiInput.focus();
         }
 

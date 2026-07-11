@@ -1,6 +1,6 @@
-# AGV 物流管理系统
+# AGV 机械臂集成管理系统
 
-基于前后端分离架构的 AGV（自动导引小车）物流管理系统，支持订单管理、实时监控、AGV 调度优化和 AI 智能助手功能。
+基于前后端分离架构的 AGV（自动导引小车）+ 并联机械臂集成管理系统，支持订单管理、实时监控、AGV 调度优化、机械臂 3D 可视化与关节控制。
 
 ## 功能特性
 
@@ -19,10 +19,54 @@
 - 轨迹可视化
 - 多 AGV 协同调度优化（IGA/PSO 算法）
 
-### AI 智能助手
-- 自然语言交互
-- 语音下单、查询订单
-- 支持 DeepSeek / Ollama 等大模型
+### 机械臂 3D 可视化
+- URDF 模型加载与渲染（Three.js + GLTFLoader）
+- STL → GLB 格式自动转换管道
+- 关节实时控制滑块（独立关节独立控制）
+- **Mimic 关节级联同步**：主动关节拖动后，所有从动 mimic 关节自动跟随
+- **四元数叠加旋转**：保留 URDF 中装配倾角（rpy），在初始姿态上叠加关节旋转，不会散架
+- 坐标系自动适配：CAD 软件（Z-up）→ Three.js（Y-up），绕 X 轴旋转 -90° 自动扶正
+
+### 机械臂逆运动学（IK）解算
+- **解析法余弦定理解算**：输入世界坐标 (X, Y, Z) → 输出底座/大臂/小臂三关节角度
+- **坐标系自动标定**（📐 标定零位）：一键采集机械臂零位末端坐标，自动计算 IK 偏置
+- **手爪间距补偿**（GRIP_OFFSET = 5 cm）：IK 目标自动回缩，使手爪闭合处对齐目标
+- **方向自动校正**：自动检测关节旋转方向，大臂/小臂角度取反以对齐 3D 模型
+- **目标标记（黄球）**：IK 面板输入的期望位置在 3D 场景中实时显示
+- **末端标记（红球）**：机械臂末端 link + 5 cm 手爪偏移位置实时跟随
+- **红黄偏差实时显示**：末端 link 坐标、手爪位置、红黄球重合距离三项数据
+- **随机测试**（🎲 随机移动）：在合法工作空间内随机生成目标点自动解算，快速验证精度
+- **预设位置**：初始位 / 低抓取 / 远伸位 / 中位 四个快捷位置
+
+### 机械臂复位与姿态保存
+- **复位所有关节**（↺）：回到用户自定义的复位姿态
+- **全部归零**（⟲）：所有关节归零（CAD 导出位），保留
+- **💾 保存当前为复位位**：将当前关节角度存入 localStorage，复位时恢复
+- 复位数据跨会话持久化（浏览器 localStorage）
+
+### AI 助手（精灵萌宠「奇奇」）
+- **精灵萌宠形象**：赛博朋克风格的可爱精灵「奇奇」，融合科技感与萌系元素（大眼、天线、霓虹光环）
+- **交互响应动画**：
+  - 待机：缓慢浮动 + 眨眼 + 天线脉冲呼吸
+  - 悬停：弹跳旋转 + 快速眨眼 + 嘴角上扬 + 霓虹发光增强
+  - 点击：跳跃旋转特技动画后打开聊天窗口
+  - 思考中：左右摇摆 + 眼球移动 + 天线黄色急闪 + 扁平嘴
+  - 回答中：微弹 + 嘴巴开合说话 + 天线青色脉冲
+- **状态指示**：右上角状态灯（绿色=在线 / 黄色=思考 / 青色=回答）
+- **悬浮提示**：显示当前 AI 状态文字（`// AI 助手在线` / `// 思考中...` / `// 回复中...`）
+- **聊天头像**：每条 AI 回复前显示迷你奇奇头像
+- **纯 SVG + CSS3 实现**：零额外依赖，GPU 加速动画，60fps 流畅运行
+
+### 机械臂 URDF 模型说明（hybird_robot2）
+
+模型为 4 自由度并联机械臂构型，仅 4 个独立主动关节，其余为 mimic 从动关节：
+
+| 主动关节 | 从动 mimic 关节 | 关系 |
+|---------|----------------|------|
+| `p1l1joint` | p1l2joint, p1l3joint, p2l2joint, p2l3joint, p3l1joint, p3l2joint | 并联臂链 |
+| `p2l1joint` | p2l2joint, p2l3joint, p3l1joint, p3l2joint | 并联臂链 |
+| `p4l1joint` | p4l2joint, p5l1joint | 夹爪链 |
+| `p5l1joint` | p5l2joint, p5l3joint | 夹爪链 |
 
 ## 技术栈
 
@@ -32,10 +76,13 @@
 - Pydantic
 - JWT (python-jose)
 - WebSocket
+- robot_api.py（URDF 解析 / GLB 网格服务 / 关节状态管理）
 
 **前端**
 - HTML5 + CSS3 + 原生 JavaScript
-- Canvas 实时绘图
+- Three.js r160（3D 渲染）
+- GLTFLoader（模型加载）
+- OrbitControls（视角控制）
 - WebSocket 客户端
 
 ## 快速开始
@@ -60,13 +107,13 @@ source venv/bin/activate
 ### 3. 安装依赖
 
 ```bash
-cd code
-pip install -r requirements.txt
+pip install -r code/requirements.txt
 ```
 
 ### 4. 初始化数据库
 
 ```bash
+cd code
 python init_db.py
 ```
 
@@ -78,7 +125,9 @@ uvicorn app:app --reload --host 0.0.0.0 --port 8000
 
 ### 6. 访问系统
 
-浏览器打开 http://localhost:8000
+- 主控制台：http://localhost:8000/dashboard.html
+- 机械臂 3D 可视化：http://localhost:8000/robot_viewer.html
+- API 文档：http://localhost:8000/docs
 
 ### 默认账户
 
@@ -92,42 +141,59 @@ uvicorn app:app --reload --host 0.0.0.0 --port 8000
 ```
 our_web/
 ├── code/
-│   ├── app.py                 # FastAPI 主入口
-│   ├── api.py                 # REST API 路由
-│   ├── agv.py                 # AGV 专用 API
-│   ├── auth.py                # 认证模块
-│   ├── database.py            # 数据库配置
-│   ├── models.py              # ORM 模型
-│   ├── schemas.py             # Pydantic 模型
-│   ├── ai_agent.py            # AI 智能助手
-│   ├── multi_agv_scheduler.py # 多 AGV 调度算法
-│   ├── prediction.py          # 订单预测
-│   ├── init_db.py             # 数据库初始化
-│   ├── dashboard.html         # 主控制台
-│   ├── login.html             # 登录页
-│   ├── register.html          # 注册页
-│   ├── index.html             # 首页
-│   └── style.css              # 样式文件
-├── 多agv调度方案/              # 调度算法研究文档
-├── start_app.bat              # Windows 快速启动脚本
-└── requirements.txt           # Python 依赖
+│   ├── app.py                    # FastAPI 主入口（CORS / WebSocket / 静态文件）
+│   ├── api.py                    # REST API 路由（用户 / 订单 / AGV）
+│   ├── ai_agent.py               # AI 助手核心逻辑（Function Calling / 流式输出）
+│   ├── robot_api.py              # 机械臂专用 API（URDF 解析 / GLB 网格 / 关节状态）
+│   ├── auth.py                   # JWT 认证模块
+│   ├── database.py               # SQLAlchemy + SQLite 配置
+│   ├── models.py                 # ORM 数据模型
+│   ├── schemas.py                # Pydantic 模型
+│   ├── init_db.py                # 数据库初始化
+│   ├── dashboard.html            # 主控制台（订单 + AGV 实时监控 + AI 精灵萌宠助手）
+│   ├── robot_viewer.html         # 机械臂 3D 可视化（Three.js + IK 解算 + BLE）
+│   ├── login.html                # 登录页
+│   ├── register.html             # 注册页
+│   ├── index.html                # 首页
+│   ├── convert_stl_to_glb.py     # STL → GLB 格式转换脚本
+│   ├── robot_meshes/             # 原始 STL 网格文件
+│   ├── robot_meshes_glb/         # 转换后的 GLB 格式文件
+│   └── style.css                 # 全局样式（赛博朋克2077风格 + 精灵萌宠动画）
+├── hybird_robot2 (2)/             # ROS 风格机械臂模型包（SolidWorks 导出）
+│   ├── urdf/
+│   │   └── hybird_robot2.urdf   # 机器人 URDF 描述文件
+│   ├── meshes/                   # 原始 STL 网格
+│   ├── config/                   # 关节名称配置
+│   ├── launch/                   # ROS launch 启动文件
+│   └── scripts/
+│       └── parallelogram_solver.py  # 并联臂运动学求解器
+├── 多agv调度方案/                 # 调度算法研究文档
+├── CLAUDE.md                     # 开发者上下文文档
+├── start_app.bat                 # Windows 快速启动脚本
+└── requirements.txt              # Python 依赖
 ```
 
-## AI 助手配置
+## 机械臂前端关节控制实现说明
 
-如需启用 AI 助手功能，编辑 `code/.env` 文件：
+`robot_viewer.html` 中涉及 URDF mimic 关节联动与 IK 解算的核心实现：
 
-```env
-# 方案1: DeepSeek API (推荐)
-AI_API_KEY=your-deepseek-api-key
-AI_BASE_URL=https://api.deepseek.com
-AI_MODEL=deepseek-chat
+**递归级联 Mimic 更新**（`applyMimicRecursive`）：拖动主动关节后，自动递归更新所有从动关节的角度，覆盖多层 mimic 依赖链。
 
-# 方案2: Ollama 本地模型
-# AI_API_KEY=ollama
-# AI_BASE_URL=http://localhost:11434/v1
-# AI_MODEL=qwen3:8b
-```
+**四元数叠加旋转**（`applyJointRotation`）：
+- 建链时：将 URDF 的 `rpy` 转为初始四元数 `initialQuat` 并备份到 `userData`
+- 更新时：`finalQuat = initialQuat × jointRotation`，保留装配倾角的同时叠加关节旋转
+
+**逆运动学解算**（`ikSolve` + `ikMoveTo`）：
+- 纯余弦定理求解：已知大臂 14.8 cm、小臂 16.0 cm、底座高度 34.5 cm、臂向偏移 14.6 cm
+- 输入目标 (X, Y, Z) → 输出底座角 / 大臂角 / 小臂角（弧度）
+- 通过 `ZERO_CALIB` 零位标定点抵消 URDF 关节零位与 IK 参考位之间的偏置
+- 大臂/小臂角度取反（`-`）以适配关节轴方向
+- 目标坐标自动减去 `GRIP_OFFSET`（5 cm），使手爪闭合处（红球）对准目标
+
+**零位标定**（`autoCalibZero`）：
+- 关节归零后一键采集 3D 场景中末端 link 的世界坐标
+- 自动计算 ikSolve 在该标定点对应的角度，作为 `ZERO_IK` 偏置
+- 标定数据保存至 localStorage，刷新不丢
 
 ## API 文档
 
@@ -138,7 +204,8 @@ AI_MODEL=deepseek-chat
 ## 开发说明
 
 - 数据库文件: `agv.db`（SQLite，自动生成）
-- 静态文件: `code/` 目录直接映射到根路径
+- 静态文件: `code/` 目录映射到根路径
+- 机械臂网格：优先使用 `robot_meshes_glb/` 下的 GLB 文件
 - CORS 已配置，允许跨域访问
 
 ## 许可证

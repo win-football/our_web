@@ -32,5 +32,8 @@ typing-inspection==0.4.2
 typing_extensions==4.15.0
 urllib3==2.6.3
 uvicorn==0.42.0
+websockets>=10.0
+wsproto>=1.0.0
 openai>=1.0.0
 python-dotenv>=1.0.0
+httpx>=0.24.0

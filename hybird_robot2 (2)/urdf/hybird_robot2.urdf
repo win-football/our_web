@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="hybird_robot2">
+  <link name="car_body">
+    <inertial>
+      <origin xyz="-0.00162629503369938 0.00422155255539663 -0.0205695915988022" rpy="0 0 0" />
+      <mass value="1.26749036376113" />
+      <inertia ixx="0.00277457083414079" ixy="1.76178783939489E-05" ixz="1.25133378686376E-13" iyy="0.00567806863969704" iyz="-4.99415561687312E-07" izz="0.00818824354155372" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/car_body.STL" /></geometry>
+      <material name=""><color rgba="0.741176470588235 0.901960784313726 0.956862745098039 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/car_body.STL" /></geometry>
+    </collision>
+  </link>
+
+  <link name="wheel_lf">
+    <inertial>
+      <origin xyz="5.25478966950654E-06 -0.000941981181279972 2.99586920471384E-06" rpy="0 0 0" />
+      <mass value="0.700490752018416" />
+      <inertia ixx="0.0012608251979915" ixy="4.29026309303145E-08" ixz="1.61913599159199E-08" iyy="0.00230181518124041" iyz="2.44610453359432E-08" izz="0.00126081815082429" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/wheel_lf.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/wheel_lf.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="lfwheel_joint" type="continuous">
+    <origin xyz="0.155173795472682 0.168465158111684 -0.0399999999999998" rpy="0 0 0" />
+    <parent link="car_body" />
+    <child link="wheel_lf" />
+    <axis xyz="0 -1 0" />
+  </joint>
+
+  <link name="wheel_lr">
+    <inertial>
+      <origin xyz="5.52610726767266E-06 -0.000941981181280027 2.4597124281267E-06" rpy="0 0 0" />
+      <mass value="0.700490752018416" />
+      <inertia ixx="0.00126082832573807" ixy="4.51179300791489E-08" ixz="1.51768107404901E-08" iyy="0.00230181518124041" iyz="2.00835969139507E-08" izz="0.00126081502307772" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/wheel_lr.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/wheel_lr.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="lrwheel_joint" type="continuous">
+    <origin xyz="-0.157526204524888 0.168165158114384 -0.0409999999999999" rpy="0 0 0" />
+    <parent link="car_body" />
+    <child link="wheel_lr" />
+    <axis xyz="0 -1 0" />
+  </joint>
+
+  <link name="wheel_rf">
+    <inertial>
+      <origin xyz="8.88017774043626E-07 0.000941981181279999 -5.98326593054255E-06" rpy="0 0 0" />
+      <mass value="0.700490752018417" />
+      <inertia ixx="0.00126080510947223" ixy="-7.24915984395042E-09" ixz="4.22709925359069E-10" iyy="0.00230181518124041" iyz="4.88510814775763E-08" izz="0.00126083823934357" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/wheel_rf.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/wheel_rf.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="rfwheel_joint" type="continuous">
+    <origin xyz="0.155173795472682 -0.167130753292364 -0.04" rpy="0 0 0" />
+    <parent link="car_body" />
+    <child link="wheel_rf" />
+    <axis xyz="0 1 0" />
+  </joint>
+
+  <link name="wheel_rr">
+    <inertial>
+      <origin xyz="2.89983338119804E-07 0.000941981181279986 -6.04185041411243E-06" rpy="0 0 0" />
+      <mass value="0.700490752018417" />
+      <inertia ixx="0.0012608055190828" ixy="-2.36644280032951E-09" ixz="3.6852745330305E-09" iyy="0.00230181518124041" iyz="4.93292857065702E-08" izz="0.00126083782973299" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/wheel_rr.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/wheel_rr.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="rrwheel_joint" type="continuous">
+    <origin xyz="-0.157526204524888 -0.166830753295034 -0.041" rpy="0 0 0" />
+    <parent link="car_body" />
+    <child link="wheel_rr" />
+    <axis xyz="0 1 0" />
+  </joint>
+
+  <link name="camera">
+    <inertial>
+      <origin xyz="-0.0152890294894494 -0.012418963027636 -0.00354594308770675" rpy="0 0 0" />
+      <mass value="0.05598551654383" />
+      <inertia ixx="0.000130811378188099" ixy="1.19331425241083E-07" ixz="1.62351494848682E-06" iyy="1.91158377917673E-05" iyz="-2.8535050333741E-08" izz="0.000131386952704039" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/camera.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/camera.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="0.176123800800084 0.0131672024039703 0.02824999999912" rpy="0 0 0" />
+    <parent link="car_body" />
+    <child link="camera" />
+    <axis xyz="0 0 0" />
+  </joint>
+
+  <link name="laser">
+    <inertial>
+      <origin xyz="-0.00241600694781004 6.00747303292071E-09 -0.00813233589337716" rpy="0 0 0" />
+      <mass value="0.0391789737826609" />
+      <inertia ixx="2.82347045096103E-05" ixy="8.75667202141146E-12" ixz="-1.07092743772095E-06" iyy="3.37967387615538E-05" iyz="8.47457831276182E-13" izz="4.5095137783666E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/laser.STL" /></geometry>
+      <material name=""><color rgba="0.376470588235294 0.376470588235294 0.376470588235294 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/laser.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <origin xyz="0.0911475964414538 0.000667202399283431 0.0586970828124216" rpy="0 0 0" />
+    <parent link="car_body" />
+    <child link="laser" />
+    <axis xyz="0 0 0" />
+  </joint>
+
+  <link name="pan_tilt">
+    <inertial>
+      <origin xyz="0.00113340073827023 -0.00184660725175946 0.026107892972978" rpy="0 0 0" />
+      <mass value="0.163594238609046" />
+      <inertia ixx="0.000226959886315233" ixy="2.31855367916819E-10" ixz="3.27309317072607E-10" iyy="0.000134652295975257" iyz="-6.59384709485676E-09" izz="0.000351252819649802" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/pan_tilt.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/pan_tilt.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="pantilt_joint" type="fixed">
+    <origin xyz="0.140448417909031 0.000667162518446604 0.105" rpy="0 0 0" />
+    <parent link="car_body" />
+    <child link="pan_tilt" />
+    <axis xyz="0 0 0" />
+  </joint>
+
+  <link name="arm_base">
+    <inertial>
+      <origin xyz="-0.00877907378381085 0.000129284725315704 0.0348294574936824" rpy="0 0 0" />
+      <mass value="0.524035481020767" />
+      <inertia ixx="0.00030158179914266" ixy="1.18915419125193E-07" ixz="1.55138528135222E-05" iyy="0.000330525534309483" iyz="7.2919802721096E-12" izz="0.00035376229638443" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/arm_base.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/arm_base.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="armbase_joint" type="continuous">
+    <origin xyz="0.00174004767386024 0 0.0760000000000008" rpy="0 0 0" />
+    <parent link="pan_tilt" />
+    <child link="arm_base" />
+    <axis xyz="0 0 -1" />
+  </joint>
+
+  <link name="p1link1">
+    <inertial>
+      <origin xyz="0.0298384244311773 -0.0295677788113306 0.0441384404042136" rpy="0 0 0" />
+      <mass value="0.0585843120170617" />
+      <inertia ixx="5.71679009529683E-05" ixy="2.37504335801325E-14" ixz="-3.4771580853317E-05" iyy="8.44136354013189E-05" iyz="-2.6633419977776E-15" izz="2.92383468597701E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p1link1.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p1link1.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p1l1joint" type="revolute">
+    <origin xyz="0.032527 0.0476 0.045" rpy="0 0 0" />
+    <parent link="arm_base" />
+    <child link="p1link1" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="1" />
+  </joint>
+
+  <link name="p2link1">
+    <inertial>
+      <origin xyz="-0.00264570279473154 -0.000282795467118055 0.00450032489738091" rpy="0 0 0" />
+      <mass value="0.0219451992608702" />
+      <inertia ixx="4.37179136969754E-06" ixy="5.39814428134652E-13" ixz="2.55543181311714E-07" iyy="8.29338099450614E-06" iyz="-1.40606459250447E-14" izz="4.08735086387553E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p2link1.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p2link1.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p2l1joint" type="revolute">
+    <origin xyz="0.032635 -0.028 0.044816" rpy="0 0 0" />
+    <parent link="arm_base" />
+    <child link="p2link1" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="1" />
+  </joint>
+
+  <link name="p1link3">
+    <inertial>
+      <origin xyz="-0.000100751865450215 -0.0298357739788187 0.0268447225509714" rpy="0 0 0" />
+      <mass value="0.0398777522603683" />
+      <inertia ixx="6.87052598979885E-06" ixy="3.03974437214323E-12" ixz="9.80265726280042E-10" iyy="2.94821846155985E-05" iyz="-1.31793736204318E-16" izz="2.39792770114027E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p1link3.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p1link3.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p1l3joint" type="continuous">
+    <origin xyz="0.082888 -0.0136 0.12261" rpy="0 0 0" />
+    <parent link="p1link1" />
+    <child link="p1link3" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.57" effort="30" velocity="1" />
+    <mimic joint="p1l1joint" multiplier="-1.0" offset="0.0"/>
+  </joint>
+
+  <link name="p1link2">
+    <inertial>
+      <origin xyz="0.07399999999999 -0.0436000000000096 9.46465128492946E-15" rpy="0 0 0" />
+      <mass value="0.0343430440461139" />
+      <inertia ixx="1.02647428630931E-06" ixy="3.41663418751579E-21" ixz="-2.36560420300365E-19" iyy="7.40680235048615E-05" iyz="1.74497065563277E-22" izz="7.32476074828289E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p1link2.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p1link2.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p1l2joint" type="continuous">
+    <origin xyz="-0.012473 0.0476 0.085" rpy="0 -0.97636 0" />
+    <parent link="arm_base" />
+    <child link="p1link2" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.57" effort="30" velocity="1" />
+    <mimic joint="p1l1joint" multiplier="1.0" offset="0.0"/>
+  </joint>
+
+  <link name="p3link1">
+    <inertial>
+      <origin xyz="0.0779381129714118 -0.0300000000000024 1.55431223447522E-15" rpy="0 0 0" />
+      <mass value="0.062855044046114" />
+      <inertia ixx="6.52151428630938E-06" ixy="5.33197219429102E-19" ixz="-6.75508775435305E-20" iyy="0.000122465414798683" iyz="2.79492586275105E-22" izz="0.00012684455077665" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p3link1.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p3link1.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p3l1joint" type="continuous">
+    <origin xyz="0.045006 0 0.039996" rpy="0 1.0954 0" />
+    <parent link="p1link3" />
+    <child link="p3link1" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.57" effort="30" velocity="1" />
+    <mimic joint="p2l1joint" multiplier="1.0" offset="0.0"/>
+  </joint>
+
+  <link name="phantom_leveling_p2l2" />
+  <joint name="phantom_joint_p2l2" type="continuous">
+    <origin xyz="-0.02038 0.018 0.034666" rpy="0 -0.96954 0" />
+    <parent link="p2link1" />
+    <child link="phantom_leveling_p2l2" />
+    <axis xyz="0 1 0" />
+    <mimic joint="p2l1joint" multiplier="-1.0" offset="0.0"/> 
+  </joint>
+
+  <link name="p2link2">
+    <inertial>
+      <origin xyz="0.0761234875821994 -0.00267044364255982 -9.52016243616072E-15" rpy="0 0 0" />
+      <mass value="0.0149950839438434" />
+      <inertia ixx="4.02619587193711E-07" ixy="2.07666794228446E-21" ixz="-1.65436122510606E-21" iyy="3.01642368588079E-05" iyz="1.36423525632319E-23" izz="3.00238443534373E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p2link2.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p2link2.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p2l2joint" type="continuous">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="phantom_leveling_p2l2" />
+    <child link="p2link2" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.57" effort="30" velocity="1" />
+    <mimic joint="p1l1joint" multiplier="1.0" offset="0.0"/>
+  </joint>
+
+  <link name="phantom_leveling_p2l3" />
+  <joint name="phantom_joint_p2l3" type="continuous">
+    <origin xyz="0.082888 -0.0136 0.12261" rpy="0 1.0954 0" />
+    <parent link="p1link1" />
+    <child link="phantom_leveling_p2l3" />
+    <axis xyz="0 1 0" />
+    <mimic joint="p1l1joint" multiplier="-1.0" offset="0.0"/> 
+  </joint>
+
+  <link name="p2link3">
+    <inertial>
+      <origin xyz="0.0599937169647999 -0.0209620755995184 2.1094237467878E-15" rpy="0 0 0" />
+      <mass value="0.0600014334244041" />
+      <inertia ixx="1.46639307442697E-06" ixy="2.85663090670625E-19" ixz="1.2525499707523E-19" iyy="0.000219962720837023" iyz="2.36945845254029E-22" izz="0.000218859782226247" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p2link3.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p2link3.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p2l3joint" type="continuous">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="phantom_leveling_p2l3" />
+    <child link="p2link3" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.57" effort="30" velocity="1" />
+    <mimic joint="p2l1joint" multiplier="1.0" offset="0.0"/>
+  </joint>
+
+  <link name="p3link2">
+    <inertial>
+      <origin xyz="0.0442291608562777 -0.0298819676678794 0.00845453298678174" rpy="0 0 0" />
+      <mass value="0.0589933290302312" />
+      <inertia ixx="3.9704191081525E-05" ixy="2.50353830234911E-20" ixz="-1.90908790146287E-07" iyy="3.42348697782166E-05" iyz="1.43422025919256E-20" izz="5.75339878041997E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p3link2.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p3link2.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p3l2joint" type="continuous">
+    <origin xyz="0.16 0 0" rpy="0 -1.0953 0" />
+    <parent link="p2link3" />
+    <child link="p3link2" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.57" effort="0" velocity="1" />
+    <mimic joint="p2l1joint" multiplier="-1.0" offset="0.0"/>
+  </joint>
+
+  <link name="gripper_base">
+    <inertial>
+      <origin xyz="-0.00036872181449632 0.00166694369026747 0.0180765147308754" rpy="0 0 0" />
+      <mass value="0.0383473237593905" />
+      <inertia ixx="9.5217558835334E-06" ixy="8.11722105303751E-10" ixz="3.35897435269331E-10" iyy="5.85765564042347E-06" iyz="6.63017298123047E-09" izz="6.78539941308326E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/gripper_base.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/gripper_base.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="gripperbase_joint" type="fixed">
+    <origin xyz="0.099693 -0.027881 0.006" rpy="0 0 0" />
+    <parent link="p3link2" />
+    <child link="gripper_base" />
+    <axis xyz="0 0 0" />
+  </joint>
+
+  <link name="p4link1">
+    <inertial>
+      <origin xyz="0.00414582899358107 0.00414524413194242 -7.27687733272364E-05" rpy="0 0 0" />
+      <mass value="0.00235647928412871" />
+      <inertia ixx="2.2381348668177E-07" ixy="-1.21279296654942E-07" ixz="9.23828210742112E-12" iyy="1.67765848556149E-07" iyz="6.94883790370974E-12" izz="3.85050857332707E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p4link1.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p4link1.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p4l1joint" type="revolute">
+    <origin xyz="-0.00013879 0.011631 -0.0065" rpy="0 -5.7296E-05 0" />
+    <parent link="gripper_base" />
+    <child link="p4link1" />
+    <axis xyz="-5.178E-05 0 1" />
+    <limit lower="-0.7" upper="0.5" effort="30" velocity="1" />
+  </joint>
+
+  <link name="p4link3">
+    <inertial>
+      <origin xyz="0.0211355096103366 0.00307275580994962 -0.003097448619283" rpy="0 0 0" />
+      <mass value="0.00297625390608977" />
+      <inertia ixx="8.09598710477521E-08" ixy="-1.76583237091609E-07" ixz="7.68383338298923E-24" iyy="7.33660660702389E-07" iyz="1.23059271988602E-23" izz="7.95104629229029E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p4link3.STL" /></geometry>
+      <material name=""><color rgba="1 1 1 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p4link3.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p4l3joint" type="continuous">
+    <origin xyz="0.019697 0.022628 0.0074989" rpy="-2.4952E-05 5.1577E-05 -0.45059" />
+    <parent link="p4link1" />
+    <child link="p4link3" />
+    <axis xyz="9.8189E-05 4.7503E-05 1" />
+    <limit lower="0" upper="1.57" effort="30" velocity="1" />
+    <mimic joint="p4l1joint" multiplier="-1.0" offset="0.0"/>
+  </joint>
+
+  <link name="p4link2">
+    <inertial>
+      <origin xyz="0.0149999999999864 -1.9151347174784E-14 -0.00650000000000157" rpy="0 0 0" />
+      <mass value="0.000397481098534458" />
+      <inertia ixx="1.13935293492885E-09" ixy="-1.04758426931215E-23" ixz="-2.55962644550148E-24" iyy="5.27853634455721E-08" iyz="3.33416794757092E-25" izz="5.33284947326993E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p4link2.STL" /></geometry>
+      <material name=""><color rgba="1 1 1 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p4link2.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p4l2joint" type="continuous">
+    <origin xyz="0.019861 0.0018812 0" rpy="0 0 0.86318" />
+    <parent link="gripper_base" />
+    <child link="p4link2" />
+    <axis xyz="-7.0902E-05 8.2889E-05 1" />
+    <limit lower="0" upper="1.57" effort="30" velocity="1" />
+    <mimic joint="p4l1joint" multiplier="1.0" offset="0.0"/>
+  </joint>
+
+  <link name="p5link1">
+    <inertial>
+      <origin xyz="0.005207649974902 -0.00397665748297692 -2.98378014074174E-07" rpy="0 0 0" />
+      <mass value="0.00210844275682402" />
+      <inertia ixx="1.9002630285224E-07" ixy="1.25737480814703E-07" ixz="1.13087897681014E-11" iyy="2.00536955409136E-07" iyz="-7.20427617113525E-12" izz="3.8740059283024E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p5link1.STL" /></geometry>
+      <material name=""><color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p5link1.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p5l1joint" type="revolute">
+    <origin xyz="-0.00013879 -0.015869 -0.0065" rpy="0 -5.7296E-05 0" />
+    <parent link="gripper_base" />
+    <child link="p5link1" />
+    <axis xyz="5.178E-05 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="1" />
+    <mimic joint="p4l1joint" multiplier="-1.0" offset="0.0"/>
+  </joint>
+
+  <link name="p5link3">
+    <inertial>
+      <origin xyz="0.0211355096103552 -0.00307275580995391 -0.00309744861928303" rpy="0 0 0" />
+      <mass value="0.00297625390608976" />
+      <inertia ixx="8.09598710477565E-08" ixy="1.76583237091617E-07" ixz="-1.10848336264505E-23" iyy="7.33660660702384E-07" iyz="1.39223221263198E-23" izz="7.95104629229028E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p5link3.STL" /></geometry>
+      <material name=""><color rgba="1 1 1 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p5link3.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p5l3joint" type="continuous">
+    <origin xyz="0.022527 -0.019813 0.0074987" rpy="2.4865E-05 5.1619E-05 0.4489" />
+    <parent link="p5link1" />
+    <child link="p5link3" />
+    <axis xyz="9.8269E-05 -4.7337E-05 1" />
+    <limit lower="0" upper="1.57" effort="30" velocity="1" />
+    <mimic joint="p5l1joint" multiplier="-1.0" offset="0.0"/>
+  </joint>
+
+  <link name="p5link2">
+    <inertial>
+      <origin xyz="0.014999999999996 1.76803016671556E-14 -0.00650000000000156" rpy="0 0 0" />
+      <mass value="0.00039748109853446" />
+      <inertia ixx="1.13935293492886E-09" ixy="-1.95803158307263E-23" ixz="4.05963599044837E-25" iyy="5.27853634455723E-08" iyz="1.38536596731293E-24" izz="5.33284947326995E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p5link2.STL" /></geometry>
+      <material name=""><color rgba="1 1 1 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://hybird_robot2/meshes/p5link2.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="p5l2joint" type="continuous">
+    <origin xyz="0.019861 -0.0061188 0" rpy="0 0 -0.73042" />
+    <parent link="gripper_base" />
+    <child link="p5link2" />
+    <axis xyz="-8.125E-05 -7.2774E-05 1" />
+    <limit lower="0" upper="1.57" effort="30" velocity="1" />
+    <mimic joint="p5l1joint" multiplier="1.0" offset="0.0"/>
+  </joint>
+
+</robot>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RDK 小车控制台</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0a0e14;
+    color: #c5d1de;
+    font-family: 'Courier New', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+  h1 {
+    color: #00f0ff;
+    font-size: 22px;
+    margin-bottom: 8px;
+    letter-spacing: 4px;
+  }
+  .subtitle {
+    color: rgba(0,240,255,0.4);
+    font-size: 12px;
+    margin-bottom: 30px;
+  }
+  .panel {
+    background: rgba(0,240,255,0.03);
+    border: 1px solid rgba(0,240,255,0.15);
+    border-radius: 12px;
+    padding: 30px;
+    width: 100%;
+    max-width: 560px;
+  }
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #888;
+    flex-shrink: 0;
+  }
+  .dot.online { background: #00f0a0; box-shadow: 0 0 8px #00f0a0; }
+  .dot.offline { background: #ff426d; }
+  .progress-bar {
+    margin-bottom: 20px;
+    padding: 10px 16px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+    font-size: 13px;
+    display: none;
+  }
+  .progress-bar.active { display: block; }
+  .progress-bar .label { color: rgba(0,240,255,0.5); font-size: 11px; letter-spacing: 1px; margin-bottom: 4px; }
+  .progress-bar .value { color: #00f0ff; }
+  .progress-bar .track {
+    margin-top: 6px;
+    height: 4px;
+    background: rgba(0,240,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-bar .fill {
+    height: 100%;
+    background: #00f0ff;
+    border-radius: 2px;
+    transition: width 0.5s;
+    width: 0%;
+  }
+  .coords {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .field label {
+    display: block;
+    font-size: 11px;
+    color: rgba(0,240,255,0.5);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .field input {
+    width: 100%;
+    padding: 10px 12px;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(0,240,255,0.2);
+    border-radius: 6px;
+    color: #00f0ff;
+    font-size: 18px;
+    font-family: monospace;
+    outline: none;
+    text-align: center;
+  }
+  .field input:focus {
+    border-color: #00f0ff;
+    box-shadow: 0 0 10px rgba(0,240,255,0.25);
+  }
+  .buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,240,255,0.3);
+    background: rgba(0,240,255,0.08);
+    color: #00f0ff;
+    font-size: 14px;
+    font-family: monospace;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  button:hover {
+    background: rgba(0,240,255,0.18);
+    box-shadow: 0 0 12px rgba(0,240,255,0.3);
+  }
+  button.stop {
+    border-color: rgba(255,66,109,0.4);
+    background: rgba(255,66,109,0.1);
+    color: #ff426d;
+  }
+  button.stop:hover {
+    background: rgba(255,66,109,0.2);
+    box-shadow: 0 0 12px rgba(255,66,109,0.3);
+  }
+  button.refresh {
+    border-color: rgba(0,240,255,0.15);
+    background: rgba(0,240,255,0.04);
+    color: rgba(0,240,255,0.5);
+    flex: 0.5;
+  }
+  .log-box {
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(0,240,255,0.1);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+  .log-title {
+    color: rgba(0,240,255,0.35);
+    margin-bottom: 10px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .log-line { margin: 3px 0; line-height: 1.5; }
+  .log-line.ok { color: #00f0a0; }
+  .log-line.err { color: #ff426d; }
+  .log-line.info { color: rgba(0,240,255,0.7); }
+  .log-line.warn { color: #f0c040; }
+  .log-line .ts { color: rgba(255,255,255,0.25); margin-right: 6px; }
+  .quick-btns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .quick-btns button {
+    padding: 8px;
+    font-size: 12px;
+    flex: unset;
+  }
+  .state-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-left: 8px;
+  }
+  .state-badge.idle { background: rgba(0,240,160,0.15); color: #00f0a0; }
+  .state-badge.navigating { background: rgba(0,240,255,0.15); color: #00f0ff; animation: pulse 1.5s infinite; }
+  .state-badge.stopped { background: rgba(255,66,109,0.15); color: #ff426d; }
+  .state-badge.nav_failed { background: rgba(255,66,109,0.2); color: #ff426d; }
+  .state-badge.following_waypoints { background: rgba(0,180,255,0.15); color: #00b4ff; animation: pulse 1.5s infinite; }
+  .state-badge.goal_rejected { background: rgba(240,192,64,0.15); color: #f0c040; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  .nav2-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 8px;
+    border: 1px solid rgba(0,240,255,0.1);
+  }
+  .nav2-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .nav2-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .nav2-start {
+    padding: 6px 16px !important;
+    font-size: 12px !important;
+    flex: unset !important;
+    border-color: rgba(0,240,160,0.4) !important;
+    background: rgba(0,240,160,0.1) !important;
+    color: #00f0a0 !important;
+  }
+  .nav2-start:hover {
+    background: rgba(0,240,160,0.2) !important;
+    box-shadow: 0 0 12px rgba(0,240,160,0.3) !important;
+  }
+  .nav2-start:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .nav2-stop {
+    padding: 6px 16px !important;
+    font-size: 12px !important;
+    flex: unset !important;
+    border-color: rgba(255,66,109,0.4) !important;
+    background: rgba(255,66,109,0.1) !important;
+    color: #ff426d !important;
+  }
+  .nav2-stop:hover {
+    background: rgba(255,66,109,0.2) !important;
+    box-shadow: 0 0 12px rgba(255,66,109,0.3) !important;
+  }
+</style>
+</head>
+<body>
+
+<h1>// RDK CONTROL</h1>
+<div class="subtitle">智能物流管理系统 // 运动控制台</div>
+
+<div class="panel">
+  <div class="status-bar">
+    <div class="dot offline" id="dot"></div>
+    <span id="statusText">未连接</span>
+    <span class="state-badge idle" id="stateBadge" style="display:none"></span>
+  </div>
+
+  <div class="progress-bar" id="progressBar">
+    <div class="label">// 导航进度</div>
+    <div class="value" id="progressText">--</div>
+    <div class="track"><div class="fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="nav2-bar" id="nav2Bar">
+    <div class="nav2-status">
+      <div class="dot offline" id="nav2Dot"></div>
+      <span id="nav2Text">Nav2 未启动</span>
+    </div>
+    <div class="nav2-btns">
+      <button class="nav2-start" id="btnLaunchNav2" onclick="launchNav2()">&#9654; 启动导航</button>
+      <button class="nav2-stop" id="btnStopNav2" onclick="stopNav2()" style="display:none">&#9632; 停止导航</button>
+    </div>
+  </div>
+
+  <div class="coords">
+    <div class="field">
+      <label>X (m)</label>
+      <input type="number" id="x" value="0.0" step="0.1">
+    </div>
+    <div class="field">
+      <label>Y (m)</label>
+      <input type="number" id="y" value="0.0" step="0.1">
+    </div>
+    <div class="field">
+      <label>朝向 (rad)</label>
+      <input type="number" id="theta" value="0.0" step="0.1">
+    </div>
+    <div class="field">
+      <label>速度 m/s</label>
+      <input type="number" id="speed" value="0.5" step="0.1" min="0.1" max="2.0">
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button onclick="move()">&#9654; 导航到目标</button>
+    <button class="stop" onclick="stop()">&#9632; 急停</button>
+    <button class="refresh" onclick="refresh()">&#8635;</button>
+  </div>
+
+  <div class="quick-btns">
+    <button onclick="quickGo(0, 0)">原点</button>
+    <button onclick="quickGo(2, 0)">(2,0)</button>
+    <button onclick="quickGo(0, 2)">(0,2)</button>
+    <button onclick="quickGo(2, 2)">(2,2)</button>
+    <button onclick="quickGo(-2, 0)">(-2,0)</button>
+    <button onclick="quickGo(0, -2)">(0,-2)</button>
+  </div>
+
+  <div class="log-box">
+    <div class="log-title">// 操作日志</div>
+    <div id="log"><em style="color:#555">等待指令...</em></div>
+  </div>
+</div>
+
+<script>
+var logEl = document.getElementById('log');
+var _lastState = '';
+
+function log(msg, type) {
+  var d = document.createElement('div');
+  d.className = 'log-line ' + (type || 'info');
+  var t = new Date().toLocaleTimeString();
+  d.innerHTML = '<span class="ts">' + t + '</span>' + msg;
+  logEl.appendChild(d);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function stateLabel(s) {
+  var map = {
+    'idle': '待机',
+    'navigating': '导航中',
+    'stopped': '已停止',
+    'nav_failed': '导航失败',
+    'following_waypoints': '航点导航',
+    'goal_rejected': '目标被拒'
+  };
+  return map[s] || s;
+}
+
+function updateProgress(state, progress) {
+  var bar = document.getElementById('progressBar');
+  var text = document.getElementById('progressText');
+  var fill = document.getElementById('progressFill');
+  var badge = document.getElementById('stateBadge');
+
+  // 更新状态徽章
+  badge.style.display = 'inline-block';
+  badge.textContent = stateLabel(state);
+  badge.className = 'state-badge ' + state;
+
+  var isNav = (state === 'navigating' || state === 'following_waypoints');
+  if (isNav || progress) {
+    bar.className = 'progress-bar active';
+    text.textContent = progress || '导航中...';
+    // 尝试从 progress 文本中提取距离来估算进度
+    var distMatch = progress && progress.match(/([\d.]+)m/);
+    if (distMatch) {
+      var dist = parseFloat(distMatch[1]);
+      var pct = Math.max(0, Math.min(100, (1 - dist / 10) * 100));
+      fill.style.width = pct + '%';
+    } else if (isNav) {
+      fill.style.width = '50%';
+    }
+  } else {
+    bar.className = 'progress-bar';
+    fill.style.width = '0%';
+  }
+
+  // 状态变化时记录日志
+  if (state !== _lastState && _lastState !== '') {
+    if (state === 'idle' && (_lastState === 'navigating' || _lastState === 'following_waypoints')) {
+      log('导航完成: ' + (progress || '已到达目标'), 'ok');
+    } else if (state === 'stopped') {
+      log('小车已停止', 'warn');
+    } else if (state === 'nav_failed') {
+      log('导航失败: ' + (progress || ''), 'err');
+    } else if (state === 'goal_rejected') {
+      log('导航目标被Nav2拒绝', 'err');
+    }
+  }
+  _lastState = state;
+}
+
+async function refresh() {
+  try {
+    var r = await fetch('/api/rdk/status');
+    var d = await r.json();
+    document.getElementById('dot').className = 'dot online';
+    var yawStr = d.yaw !== undefined ? (' yaw=' + d.yaw.toFixed(2)) : '';
+    document.getElementById('statusText').textContent =
+      '在线 | x=' + d.x + ' y=' + d.y + yawStr + ' | 电量:' + d.battery + '%';
+    updateProgress(d.state, d.progress);
+    updateNav2Status(d.nav2_running, d.nav2_launching);
+  } catch (e) {
+    document.getElementById('dot').className = 'dot offline';
+    document.getElementById('statusText').textContent = '连接失败';
+    document.getElementById('stateBadge').style.display = 'none';
+    document.getElementById('progressBar').className = 'progress-bar';
+    document.getElementById('nav2Dot').className = 'dot offline';
+    document.getElementById('nav2Text').textContent = 'Nav2 未知';
+    log('连接失败: ' + e.message, 'err');
+  }
+}
+
+var _lastNav2Running = false;
+
+function updateNav2Status(running, launching) {
+  var nav2Dot = document.getElementById('nav2Dot');
+  var nav2Text = document.getElementById('nav2Text');
+  var btnLaunch = document.getElementById('btnLaunchNav2');
+  var btnStop = document.getElementById('btnStopNav2');
+
+  if (launching) {
+    nav2Dot.className = 'dot online';
+    nav2Dot.style.background = '#f0c040';
+    nav2Dot.style.boxShadow = '0 0 8px #f0c040';
+    nav2Text.textContent = 'Nav2 启动中...';
+    btnLaunch.disabled = true;
+    btnStop.style.display = 'none';
+  } else if (running) {
+    nav2Dot.className = 'dot online';
+    nav2Dot.style.background = '';
+    nav2Dot.style.boxShadow = '';
+    nav2Text.textContent = 'Nav2 运行中';
+    btnLaunch.style.display = 'none';
+    btnStop.style.display = '';
+  } else {
+    nav2Dot.className = 'dot offline';
+    nav2Dot.style.background = '';
+    nav2Dot.style.boxShadow = '';
+    nav2Text.textContent = 'Nav2 未启动';
+    btnLaunch.style.display = '';
+    btnLaunch.disabled = false;
+    btnStop.style.display = 'none';
+  }
+
+  // 状态变化日志
+  if (running !== _lastNav2Running && _lastNav2Running !== false) {
+    if (running) log('Nav2 导航栈已启动', 'ok');
+    else log('Nav2 导航栈已停止', 'warn');
+  }
+  _lastNav2Running = running;
+}
+
+async function launchNav2() {
+  var btn = document.getElementById('btnLaunchNav2');
+  btn.disabled = true;
+  log('正在远程启动 Nav2 导航栈...', 'info');
+  try {
+    var r = await fetch('/api/rdk/launch_nav2', {method: 'POST'});
+    var d = await r.json();
+    if (r.ok) {
+      log('Nav2 启动指令已发送, 预计 15-20 秒就绪', 'ok');
+    } else {
+      log('启动失败: ' + (d.detail || r.status), 'err');
+      btn.disabled = false;
+    }
+  } catch (e) {
+    log('网络错误: ' + e.message, 'err');
+    btn.disabled = false;
+  }
+}
+
+async function stopNav2() {
+  log('正在远程停止 Nav2 导航栈...', 'warn');
+  try {
+    var r = await fetch('/api/rdk/stop_nav2', {method: 'POST'});
+    var d = await r.json();
+    if (r.ok) {
+      log('Nav2 停止指令已发送', 'ok');
+    } else {
+      log('停止失败: ' + (d.detail || r.status), 'err');
+    }
+  } catch (e) { log('网络错误: ' + e.message, 'err'); }
+}
+
+async function move() {
+  var x = parseFloat(document.getElementById('x').value);
+  var y = parseFloat(document.getElementById('y').value);
+  var theta = parseFloat(document.getElementById('theta').value);
+  var speed = parseFloat(document.getElementById('speed').value);
+  log('下发导航: (' + x + ', ' + y + ') theta=' + theta + ' v=' + speed, 'info');
+  try {
+    var r = await fetch('/api/rdk/move_to', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({x: x, y: y, theta: theta, speed: speed})
+    });
+    var d = await r.json();
+    if (r.ok) {
+      log('导航指令已下发, Nav2正在规划路径...', 'ok');
+    } else {
+      log('失败: ' + (d.detail || r.status), 'err');
+    }
+  } catch (e) { log('网络错误: ' + e.message, 'err'); }
+}
+
+async function stop() {
+  log('下发急停指令', 'warn');
+  try {
+    var r = await fetch('/api/rdk/stop', {method: 'POST'});
+    var d = await r.json();
+    if (r.ok) { log('急停指令已下发', 'ok'); }
+    else { log('急停失败: ' + (d.detail || r.status), 'err'); }
+  } catch (e) { log('网络错误: ' + e.message, 'err'); }
+}
+
+function quickGo(x, y) {
+  document.getElementById('x').value = x;
+  document.getElementById('y').value = y;
+  move();
+}
+
+window.addEventListener('load', refresh);
+setInterval(refresh, 2000);
+</script>
+
+</body>
+</html>

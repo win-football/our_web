@@ -1,0 +1,1 @@
+controller_joint_names: ['', 'lfwheel_joint', 'lrwheel_joint', 'rfwheel_joint', 'rrwheel_joint', 'armbase_joint', 'p1l1joint', 'p1l3joint', 'p3l1joint', 'p2l3joint', 'p3l2joint', 'p4l1joint', 'p4l3joint', 'p4l2joint', 'p5l1joint', 'p5l3joint', 'p5l2joint', 'p1l2joint', 'p2l1joint', 'p2l2joint', ]

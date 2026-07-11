@@ -1,5 +1,5 @@
 ========================================
-    AGV物流管理系统 - 项目文档
+    AGV机械臂集成管理系统 - 项目文档
 ========================================
 
 一、搭建原理
@@ -28,6 +28,8 @@
 - CSS3 (样式设计)
 - 原生JavaScript (交互逻辑)
 - LocalStorage (本地存储JWT令牌)
+- Three.js r160 (3D渲染引擎)
+- GLTFLoader (GLB模型加载)
 
 三、网站功能
 ----------------------------------------
@@ -58,7 +60,7 @@
    - 完成当前工序（自动推进下一工序或完成订单）
    - 取消订单
 
-5. 多AGV调度优化（新增）
+5. 多AGV调度优化
    - 基于改进遗传算法(IGA)的多AGV协同调度
    - 基于粒子群算法(PSO)的多AGV协同调度
    - 贪心基线算法对比
@@ -66,6 +68,21 @@
    - 甘特图：展示每台AGV的任务执行时序
    - 收敛曲线：对比IGA与PSO的迭代优化过程
    - 算法对比卡片：直观对比各方案的完工时间与优化提升
+
+6. 机械臂3D可视化与逆运动学（robot_viewer.html）
+   - URDF模型加载与渲染（Three.js + GLTFLoader）
+   - STL → GLB 格式自动转换管道（convert_stl_to_glb.py）
+   - 关节实时控制滑块（仅4个独立主动关节，其余自动跟随）
+   - **Mimic关节级联同步**：拖动主动关节后，所有从动mimic关节自动递归跟随
+   - **四元数叠加旋转**：保留URDF中装配倾角（rpy），在初始姿态上叠加关节旋转，不会散架
+   - 坐标系自动适配：CAD软件（Z-up）→ Three.js（Y-up），绕X轴旋转-90°自动扶正
+   - **逆运动学（IK）解算**：输入世界坐标(X,Y,Z)，余弦定理求解底座/大臂/小臂三关节角度
+   - **坐标自动标定**：一键采集关节零位末端坐标，自动计算IK坐标系偏置
+   - **手爪间距补偿**：目标自动回缩5cm，使手爪闭合处（红球）对齐目标（黄球）
+   - **实时精度显示**：末端link坐标 / 手爪位置 / 红黄球重合距离三项数据
+   - **随机测试**：在(X:-40~40, Y:25~45, Z:25~45)范围内随机生成目标点自动解算
+   - **姿态管理**：自定义复位姿态保存/恢复，全部归零保留
+   - BLE蓝牙通信：关节角度实时同步至STM32硬件
 
 四、代码文件功能说明
 ----------------------------------------
@@ -76,6 +93,7 @@
   * 注册API路由（/api）
   * 注册AGV路由（/api/agv）
   * 注册多AGV调度路由（/api/multi-agv）
+  * 注册机械臂路由（/api/robot）
   * 挂载静态文件服务
   * 创建数据库表
   * WebSocket端点（/ws/agv_status）
@@ -128,7 +146,13 @@
   * 获取待处理订单（含完整工艺信息：BOM、工艺路线、当前工序）
   * 订单状态转换（开始处理→完成工序自动推进→全部完成）
 
-- multi_agv_scheduler.py：多AGV调度优化模块（新增）
+- robot_api.py：机械臂专用API
+  * GET /api/robot/urdf：解析URDF并返回关节树结构（含parent/child/link/joint信息）
+  * GET /api/robot/mesh/{filename}：提供GLB格式网格文件
+  * POST /api/robot/joints：接收前端滑块控制的关节角度，同步到后端状态
+  * 内部维护 current_joint_state 字典，追踪所有关节当前角度
+
+- multi_agv_scheduler.py：多AGV调度优化模块
   * 车间环境配置（20×15网格、4取料站、5卸料站）
   * 调度仿真引擎：曼哈顿距离+AGV速度计算makespan
   * IGA改进遗传算法：整数编码、轮盘赌选择、两点交叉、自适应变异、负载均衡局部搜索
@@ -163,6 +187,40 @@
   * 多AGV调度优化（车间地图+甘特图+收敛曲线+算法对比）
   * 页面切换功能
 
+- robot_viewer.html：机械臂3D可视化页面
+  * Three.js场景初始化（光照、阴影、轨道控制器、坐标轴标注）
+  * 从 /api/robot/urdf 获取URDF结构并解析
+  * 从 /api/robot/mesh 加载GLB格式网格
+  * 建立Three.js父子层级（与URDF树结构一致）
+  * 构建关节控制滑块面板（仅显示is_independent=true的主动关节）
+  * 拖动滑块时通过 applyJointRotation 更新关节旋转
+  * 递归级联mimic更新（applyMimicRecursive）保证从动关节自动跟随
+  * 四元数叠加旋转（initialQuat × jointRotation）保证装配姿态不丢失
+  * 自动居中与缩放适配
+
+  【逆运动学（IK）解算系统】
+  * 解析法余弦定理解算（ikSolve/ikMoveTo）：输入(X,Y,Z) → 底座/大臂/小臂角度
+  * 坐标系自动标定（autoCalibZero）：一键采集零位末端坐标，计算IK偏置量
+  * 手爪间距补偿（GRIP_OFFSET=5cm）：目标自动回缩使闭合处对齐
+  * 关节方向自动校正：大臂/小臂角度取反适配3D模型关节轴
+  * 目标标记（黄色小球）：IK面板输入坐标在3D场景中可视化
+  * 末端标记（红色小球）：link末端+5cm手爪偏移位置实时跟随
+  * 红黄偏差实时显示：末端link坐标/手爪位置/红黄球重合距离
+  * 随机测试（🎲 随机移动）：X(-40~40), Y(25~45), Z(25~45)范围内随机解算
+  * 预设位置：初始位/低抓取/远伸位/中位四种快捷目标
+  * 零位标定数据保存至localStorage，刷新不丢
+
+  【姿态管理】
+  * 复位所有关节（goHome）：回到用户保存的自定义复位姿态
+  * 全部归零（resetAllJoints）：所有关节置0°（CAD导出位）
+  * 保存复位位（saveHomePosition）：将当前关节角度保存至localStorage
+  * 复位位未设置时自动降级为全部归零
+
+  【BLE蓝牙通信】
+  * JOINT_CMD_MAP 将关节名映射到蓝牙指令（PAN/BIG/SMALL/GRIP）
+  * 底座+/−方向自动映射
+  * 支持手爪开合独立控制
+
 - style.css：样式文件
   * 统一的页面样式
   * 响应式布局
@@ -177,9 +235,42 @@
   * 创建默认管理员账户和测试用户
   * 创建示例订单
 
+- convert_stl_to_glb.py：STL转GLB格式转换脚本
+  * 读取 robot_meshes/ 下的所有STL文件
+  * 使用trimesh库转换为GLB格式
+  * 输出到 robot_meshes_glb/ 目录
+  * 前端GLTFLoader加载GLB性能优于直接加载STL
+
 - requirements.txt：Python依赖包列表
 
 - agv.db：SQLite数据库文件（自动生成）
+
+【机械臂模型说明（hybird_robot2）】
+本系统集成了hybird_robot2并联机械臂URDF模型，模型文件位于 hybird_robot2 (2)/ 目录。
+模型由SolidWorks导出，包含完整的link、joint、mesh、material、inertia信息。
+
+URDF模型结构（26个link，24个joint）：
+- 车体：car_body
+- 轮子：wheel_lf / wheel_lr / wheel_rf / wheel_rr（4个continuous关节）
+- 传感器：camera（fixed）、laser（fixed）
+- 云台：pan_tilt（fixed）
+- 机械臂底座：arm_base（continuous，关节轴 Z轴）
+- 并联臂组1：p1link1 / p1link2 / p1link3（p1l1joint主动，其余mimic）
+- 并联臂组2：p2link1 / p2link2 / p2link3（p2l1joint主动，其余mimic）
+- 并联臂组3：p3link1 / p3link2（mimic链）
+- 夹爪：gripper_base / p4link1 / p4link2 / p5link1 / p5link2 / p5link3
+
+独立主动关节（仅4个，有滑块控制）：
+  p1l1joint → 控制 p1l2joint(p1l1×1), p1l3joint(p1l1×-1), p2l2joint(p1l1×1), p2l3joint(p1l1×-1), p3l1joint(p2l1×1), p3l2joint(p2l1×-1)
+  p2l1joint → 控制 p2l2joint, p2l3joint, p3l1joint, p3l2joint
+  p4l1joint → 控制 p4l2joint(p4l1×1), p5l1joint(p4l1×-1)
+  p5l1joint → 控制 p5l2joint(p5l1×1), p5l3joint(p5l1×-1)
+
+前端关键实现：
+- applyMimicRecursive：递归遍历mimic链，保证多层从动关节全部更新
+- applyJointRotation：从userData.initialQuat取出URDF原始rpy姿态，
+  用 finalQuat = initialQuat.clone().multiply(jointRotation) 叠加旋转，
+  避免 setFromAxisAngle 直接覆盖导致零件散架
 
 【数据库表清单（共9张表）】
 - users: 用户表
@@ -201,15 +292,6 @@
   支架          | 钢板×1            | 切割→焊接
   防护罩        | 铝材×2+塑料颗粒×1 | 切割→焊接→组装→喷涂
 
-【测试与辅助文件】
-- test_login.py：登录功能测试脚本
-- test_update_password.py：密码更新测试脚本
-- check_user_hash.py：用户哈希检查工具
-- check_users.py：用户查询工具
-- reset_admin_password.py：管理员密码重置工具
-- reset_password.py：密码重置工具
-- reset_password_venv.py：虚拟环境密码重置工具
-
 五、AI 助手功能
 ----------------------------------------
 本系统集成了AI助手，用户可以通过自然语言与AI对话，让AI帮忙完成下单、查询等操作。
@@ -224,9 +306,9 @@
    - 通用问答：AI会礼貌地回答与物流管理相关的问题
 
 2. 使用方式
-   - 登录后，在仪表盘页面右下角可以看到一个绿色的悬浮气泡
-   - 点击气泡即可打开AI聊天窗口
-   - 在输入框中输入自然语言消息，按回车或点击"发送"按钮
+   - 登录后，在仪表盘页面右下角可以看到赛博朋克风格的精灵萌宠「奇奇」
+   - 点击萌宠即可打开AI聊天窗口
+   - 在输入框中输入自然语言消息，按回车或点击"SEND"按钮
    - AI会流式输出回复，支持多轮对话
 
 3. 配置方法（重要！）
@@ -266,21 +348,53 @@
      * DeepSeek/本地模型调用逻辑
      * 流式输出支持
    - app.py（修改）：新增 /api/ai/chat 流式接口
-   - dashboard.html（修改）：新增右下角悬浮气泡聊天框
-   - style.css（修改）：新增聊天框样式
+   - dashboard.html（修改）：新增右下角精灵萌宠AI助手组件（含状态动画、聊天头像）
+   - style.css（修改）：新增赛博朋克2077全局风格 + 精灵萌宠动画系统 + 聊天框样式
    - requirements.txt（修改）：新增 openai、python-dotenv 依赖
 
 5. 首次使用步骤
    (1) 安装新依赖：pip install openai python-dotenv
    (2) 编辑 .env 文件，填入你的 API Key
    (3) 启动后端：python app.py
-   (4) 登录网站，点击右下角绿色气泡开始对话
+   (4) 登录网站，点击右下角精灵萌宠「奇奇」开始对话
 
 6. 注意事项
    - .env 文件包含 API Key，请勿提交到公开仓库
    - AI 助手需要用户已登录才能使用（需要 JWT Token）
    - 创建订单时 AI 会自动验证物品/加工区/存放区是否存在
    - 普通用户只能查看和取消自己的订单，管理员可以操作所有订单
+
+7. 精灵萌宠「奇奇」交互组件
+   AI助手入口已从简单圆形气泡升级为赛博朋克风格的精灵萌宠形象，融合科技感与可爱元素。
+
+   【视觉设计】
+   - 萌宠形象「奇奇」：圆形暗色渐变身体 + 霓虹青描边 + 大眼睛 + 头顶天线 + 发光球
+   - 品红色腮红增添可爱感，三色浮动粒子（青/品红/黄）环绕
+   - 底部椭圆光环呼吸脉冲，右上角状态指示灯
+   - 鼠标悬停显示状态文字提示（`// AI 助手在线` / `// 思考中...` / `// 回复中...`）
+   - 纯 SVG + CSS3 动画实现，零额外前端依赖，GPU 加速保证 60fps
+
+   【交互响应】
+   - 待机状态：缓慢上下浮动 + 周期性眨眼 + 天线脉冲呼吸 + 绿色状态灯
+   - 鼠标悬停：弹跳旋转 + 快速眨眼 + 嘴角上扬 + 霓虹发光增强
+   - 鼠标点击：跳跃旋转特技动画，0.2秒后打开聊天窗口
+   - AI思考中：身体左右摇摆 + 眼球左右移动 + 天线黄色急闪 + 扁平嘴 + 黄色状态灯
+   - AI回答中：身体微弹 + 嘴巴开合说话动画 + 天线青色脉冲 + 青色状态灯
+
+   【状态指示灯】
+   - 绿色呼吸：AI 在线待机
+   - 黄色急闪：AI 正在思考
+   - 青色闪烁：AI 正在回复
+
+   【聊天窗口增强】
+   - 窗口标题显示 `QI-QI // AI` + 迷你奇奇头像
+   - 每条 AI 回复前显示迷你奇奇 SVG 头像
+   - 欢迎语：`你好！我是奇奇，AGV物流管理系统的AI助手。`
+
+   【技术实现】
+   - 状态管理：setPetState(state) 函数控制 idle/hover/thinking/responding/clicked 五种状态
+   - 动画方案：全部使用 transform + opacity 属性，避免非标准 CSS 属性动画，确保跨浏览器兼容
+   - 响应式：移动端自动缩小至 64px，聊天窗口全屏适配
 
 ========================================
     项目文档结束

@@ -48,3 +48,26 @@ testai.py
 *.egg-info/
 dist/
 build/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files
+_tmp_*
+*.tmp
+
+# Memory folder (local AI agent memory)
+.trae-cn/
+
+# Large mesh files (STL not needed, GLB versions in code/robot_meshes_glb/)
+hybird_robot2 (2)/meshes/
+
+# ROS build artifacts
+hybird_robot2 (2)/build/
+hybird_robot2 (2)/devel/
+
+# Logs
+*.log
