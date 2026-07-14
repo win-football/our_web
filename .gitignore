@@ -71,3 +71,8 @@ hybird_robot2 (2)/devel/
 
 # Logs
 *.log
+
+# Non-project docs
+docs/夏令营/
+kz/
+非our_web项目/

@@ -539,22 +539,42 @@ def simulate(assignment: List[int], orders: List[dict],
 
 # ==================== 适应度函数 ====================
 
-def fitness(sim_result: dict, weights: dict = None) -> float:
+def fitness(sim_result: dict, weights: dict = None) -> tuple:
     """
     字典序多目标适应度 (越小越好)
+
+    返回元组，Python 元组比较天然为字典序:
+      (makespan, tardiness, load_imbalance, total_distance, capacity_violations)
 
     优化顺序严格为:
       1. makespan (完工时间) ← 第一优先级，算法不可为其他指标牺牲此目标
       2. tardiness (超时惩罚) ← 完工时间相同时比此项
       3. load_imbalance (负载均衡) ← 前两项相同时比此项
       4. total_distance (行驶距离) ← 最后参考
-      5. capacity_violations × 100 (超限硬惩罚)
+      5. capacity_violations ← 硬约束
 
-    实现方式: makespan 乘以极大系数，使1秒完工时间差异 >> 所有其他指标的总和。
+    元组比较等价于:
+      if a.makespan != b.makespan: return a.makespan < b.makespan
+      if a.tardiness != b.tardiness: return a.tardiness < b.tardiness
+      ...
+    """
+    return (
+        sim_result["makespan"],
+        sim_result["tardiness"],
+        sim_result["load_imbalance"],
+        sim_result["total_distance"],
+        sim_result["capacity_violations"],
+    )
+
+
+def fitness_scalar(sim_result: dict, weights: dict = None) -> float:
+    """
+    将字典序适应度映射为标量，仅用于结果展示（如前端显示一个数值）。
+    算法内部比较使用 fitness() 元组比较，不使用此函数。
     """
     if weights is None:
         weights = {
-            "w_makespan": 1000000.0,  # 极大权重: 确保1s完工时间差 > 所有其他指标总和
+            "w_makespan": 1000000.0,
             "w_tardiness": 1.0,
             "w_imbalance": 0.0001,
             "w_distance": 0.00001,
@@ -774,7 +794,7 @@ def iga_optimize(orders: List[dict], agv_positions: List[Tuple[float,float]],
         "load_imbalance": best_sim["load_imbalance"],
         "total_distance": best_sim["total_distance"],
         "capacity_violations": best_sim["capacity_violations"],
-        "fitness": round(final_scores[best_idx], 2),
+        "fitness": round(fitness_scalar(best_sim), 2),
         "assignment": best_assign,
         "gantt": best_sim["gantt"],
         "agv_routes": best_sim["agv_routes"],
@@ -926,7 +946,7 @@ def pso_optimize(orders: List[dict], agv_positions: List[Tuple[float,float]],
         "load_imbalance": best_sim["load_imbalance"],
         "total_distance": best_sim["total_distance"],
         "capacity_violations": best_sim["capacity_violations"],
-        "fitness": round(global_best_score, 2),
+        "fitness": round(fitness_scalar(best_sim), 2),
         "assignment": best_assign,
         "gantt": best_sim["gantt"],
         "agv_routes": best_sim["agv_routes"],
@@ -1380,7 +1400,7 @@ def iga_fjsp(orders: List[dict], agv_positions: List[Tuple[float, float]],
         population = new_pop
         population.sort(key=lambda x: x[2])
 
-        if population[0][2] < best_individual[2] - 0.01:
+        if population[0][2] < best_individual[2] and best_individual[2][0] - population[0][2][0] > 0.01:
             best_individual = population[0]
             best_sim = simulate_fjsp(best_individual[0], best_individual[1], orders, agv_positions, use_capacity, use_priority)
             best_makespan = best_sim["makespan"]
@@ -1401,7 +1421,7 @@ def iga_fjsp(orders: List[dict], agv_positions: List[Tuple[float, float]],
         "load_imbalance": best_sim["load_imbalance"],
         "total_distance": best_sim["total_distance"],
         "capacity_violations": best_sim["capacity_violations"],
-        "fitness": round(fitness(best_sim, weights), 2),
+        "fitness": round(fitness_scalar(best_sim, weights), 2),
         "gantt": best_sim["gantt"],
         "agv_routes": best_sim["agv_routes"],
         "agv_loads": best_sim["agv_loads"],
@@ -1563,7 +1583,7 @@ def pso_fjsp(orders: List[dict], agv_positions: List[Tuple[float, float]],
         "load_imbalance": best_sim["load_imbalance"],
         "total_distance": best_sim["total_distance"],
         "capacity_violations": best_sim["capacity_violations"],
-        "fitness": round(fitness(best_sim, weights), 2),
+        "fitness": round(fitness_scalar(best_sim, weights), 2),
         "gantt": best_sim["gantt"],
         "agv_routes": best_sim["agv_routes"],
         "agv_loads": best_sim["agv_loads"],
@@ -1657,7 +1677,7 @@ async def run_optimization(req: ScheduleRequest):
             "load_imbalance": greedy_result["load_imbalance"],
             "total_distance": greedy_result["total_distance"],
             "capacity_violations": greedy_result["capacity_violations"],
-            "fitness": round(fitness(greedy_result), 2),
+            "fitness": round(fitness_scalar(greedy_result), 2),
             "gantt": greedy_result["gantt"],
             "agv_routes": greedy_result["agv_routes"],
             "agv_loads": greedy_result["agv_loads"],

@@ -51,9 +51,9 @@ IGA_SVG = r'''<?xml version="1.0" encoding="UTF-8"?>
   <rect x="240" y="371" width="460" height="82" rx="6" fill="url(#ge)" stroke="#DD6B20" stroke-width="1.5" filter="url(#sh)"/>
   <text x="470" y="393" text-anchor="middle" font-size="14" font-weight="bold" fill="#7B341E">适应度评估: simulate() → fitness()</text>
   <line x1="280" y1="400" x2="660" y2="400" stroke="#DD6B20" stroke-width="0.5" opacity="0.4"/>
-  <text x="470" y="417" text-anchor="middle" font-size="11" fill="#9C4221">字典序: makespan×10⁶ + tardiness×1 + imbalance×10⁻⁴</text>
-  <text x="470" y="432" text-anchor="middle" font-size="11" fill="#9C4221">+ distance×10⁻⁵ + violations×100</text>
-  <text x="470" y="447" text-anchor="middle" font-size="10" fill="#9C4221">→ 严格保证 makespan 为第一优先级</text>
+  <text x="470" y="417" text-anchor="middle" font-size="11" fill="#9C4221">字典序元组: (makespan, tardiness, imbalance, distance, violations)</text>
+  <text x="470" y="432" text-anchor="middle" font-size="11" fill="#9C4221">Python 元组比较: 先比 makespan, 相同再比 tardiness, ...</text>
+  <text x="470" y="447" text-anchor="middle" font-size="10" fill="#9C4221">→ 严格保证 makespan 为第一优先级, 无需权重标定</text>
   <line x1="470" y1="453" x2="470" y2="481" stroke="#4A5568" stroke-width="1.5" marker-end="url(#a)"/>
 
   <!-- 5. 记录收敛 -->
@@ -168,13 +168,13 @@ IGA_SVG = r'''<?xml version="1.0" encoding="UTF-8"?>
   <text x="830" y="448" font-size="10" fill="#6B46C1">OS: 任务执行优先级</text>
 
   <rect x="810" y="475" width="220" height="125" rx="8" fill="url(#gside)" stroke="#805AD5" stroke-width="1" filter="url(#sh)"/>
-  <text x="920" y="498" text-anchor="middle" font-size="13" font-weight="bold" fill="#44337A">适应度函数 (字典序)</text>
+  <text x="920" y="498" text-anchor="middle" font-size="13" font-weight="bold" fill="#44337A">适应度函数 (字典序元组)</text>
   <line x1="830" y1="505" x2="1010" y2="505" stroke="#805AD5" stroke-width="0.5" opacity="0.4"/>
-  <text x="830" y="523" font-size="10" fill="#6B46C1">① makespan × 10⁶ (第一优先)</text>
-  <text x="830" y="538" font-size="10" fill="#6B46C1">② tardiness × 1.0 (超时惩罚)</text>
-  <text x="830" y="553" font-size="10" fill="#6B46C1">③ imbalance × 10⁻⁴ (负载均衡)</text>
-  <text x="830" y="568" font-size="10" fill="#6B46C1">④ distance × 10⁻⁵ (行驶距离)</text>
-  <text x="830" y="583" font-size="10" fill="#6B46C1">⑤ violations × 100 (硬惩罚)</text>
+  <text x="830" y="523" font-size="10" fill="#6B46C1">① makespan (第一优先级)</text>
+  <text x="830" y="538" font-size="10" fill="#6B46C1">② tardiness (超时惩罚)</text>
+  <text x="830" y="553" font-size="10" fill="#6B46C1">③ imbalance (负载均衡)</text>
+  <text x="830" y="568" font-size="10" fill="#6B46C1">④ distance (行驶距离)</text>
+  <text x="830" y="583" font-size="10" fill="#6B46C1">⑤ violations (硬约束)</text>
 
   <rect x="810" y="615" width="220" height="125" rx="8" fill="url(#gside)" stroke="#805AD5" stroke-width="1" filter="url(#sh)"/>
   <text x="920" y="638" text-anchor="middle" font-size="13" font-weight="bold" fill="#44337A">仿真引擎 simulate()</text>
@@ -259,7 +259,7 @@ PSO_SVG = r'''<?xml version="1.0" encoding="UTF-8"?>
   <line x1="280" y1="410" x2="680" y2="410" stroke="#DD6B20" stroke-width="0.5" opacity="0.4"/>
   <text x="480" y="428" text-anchor="middle" font-size="11" fill="#9C4221">解码: argmax(particle[i]) → assignment[i] (每行取最大概率对应AGV)</text>
   <text x="480" y="443" text-anchor="middle" font-size="11" fill="#9C4221">评估: simulate(assignment) → fitness(sim_result)</text>
-  <text x="480" y="458" text-anchor="middle" font-size="10" fill="#9C4221">字典序多目标: makespan×10⁶ + tardiness×1 + ... (同IGA)</text>
+  <text x="480" y="458" text-anchor="middle" font-size="10" fill="#9C4221">字典序元组比较 (同IGA): (makespan, tardiness, ...)</text>
   <line x1="480" y1="463" x2="480" y2="491" stroke="#4A5568" stroke-width="1.5" marker-end="url(#a)"/>
 
   <!-- 5. 更新pbest/gbest + 记录收敛 -->
